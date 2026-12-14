@@ -5,15 +5,31 @@ import { ChevronDown, Menu, ShoppingBag, X, ArrowRight } from "lucide-react";
 import { navigation, siteConfig } from "@/data/site";
 import { useInquiryBag } from "@/components/context/InquiryBagContext";
 
+const brandSubtitles = [
+  "Plant-Based Atelier",
+  "Thoughtfully Crafted",
+  "Rooted in Nature",
+  "Made with Purpose",
+];
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSubOpen, setMobileSubOpen] = useState(false);
+  const [subtitleIndex, setSubtitleIndex] = useState(0);
   const megaRef = useRef(null);
 
   const { totalCount, setDrawerOpen } = useInquiryBag();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSubtitleIndex((index) => (index + 1) % brandSubtitles.length);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   const isActive = (to) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
@@ -65,7 +81,12 @@ export function Navbar() {
           />
           <span>
             <span className="gg-brand-wordmark">greatergood</span>
-            <span className="gg-brand-sub">Plant-Based Atelier</span>
+            <span
+              key={brandSubtitles[subtitleIndex]}
+              className="gg-brand-sub gg-brand-sub-rotating"
+            >
+              {brandSubtitles[subtitleIndex]}
+            </span>
           </span>
         </Link>
 

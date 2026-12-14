@@ -1,157 +1,611 @@
-/* ==========================================================================
-   Shared Layout Styles — Announcement Bar, Navbar, Inquiry Drawer, Footer
-   ========================================================================== */
 
-/* Announcement Bar */
-.gg-announcement {
-  background-color: var(--gg-garden-deep);
-  color: var(--gg-cream);
-  border-bottom: 1px solid rgba(241, 239, 231, 0.12);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+
+.gg-announcement,
+.gg-announcement *,
+.gg-navbar,
+.gg-navbar *,
+.gg-mobile-backdrop,
+.gg-mobile-drawer,
+.gg-mobile-drawer *,
+.gg-drawer-panel,
+.gg-drawer-panel *,
+.gg-footer,
+.gg-footer *,
+.gg-floating-wrap,
+.gg-floating-wrap * {
+  box-sizing: border-box;
 }
 
+.gg-navbar,
+.gg-mobile-drawer,
+.gg-drawer-panel,
+.gg-footer,
+.gg-floating-wrap {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   GREATERGOOD ECO — PREMIUM ANNOUNCEMENT BAR
+   Botanical Luxury | Animated | Responsive | Clean
+========================================================= */
+
+/* 1. MAIN ANNOUNCEMENT BAR
+--------------------------------------------------------- */
+
+.gg-announcement {
+  position: relative;
+  isolation: isolate;
+  z-index: 101;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -100%,
+      rgba(220, 183, 148, 0.16),
+      transparent 65%
+    ),
+    linear-gradient(
+      110deg,
+      #102f25 0%,
+      var(--gg-garden-deep, #153c30) 48%,
+      #1d4535 100%
+    );
+
+  color: var(--gg-cream, #f1efe7);
+
+  border-bottom: 1px solid rgba(241, 239, 231, 0.13);
+
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 650;
+
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+
+  box-shadow: 0 3px 12px rgba(13, 38, 31, 0.08);
+}
+
+/* 2. ANIMATED TOP ACCENT
+--------------------------------------------------------- */
+
+.gg-announcement::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 197, 191, 0.75),
+    rgba(215, 177, 141, 0.85),
+    transparent
+  );
+
+  opacity: 0.7;
+}
+
+/* 3. MOVING LIGHT EFFECT
+--------------------------------------------------------- */
+
+.gg-announcement::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -35%;
+
+  width: 25%;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.055),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  animation: ggAnnouncementShine 8s ease-in-out infinite;
+}
+
+@keyframes ggAnnouncementShine {
+  0%, 65% {
+    left: -35%;
+    opacity: 0;
+  }
+
+  72% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+/* 4. INNER CONTENT
+--------------------------------------------------------- */
+
 .gg-announcement-inner {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 36px;
-  padding-block: 0.35rem;
+
+  flex-wrap: wrap;
+
+  width: 100%;
+  max-width: 1500px;
+  min-height: 40px;
+
+  margin-inline: auto;
+
+  gap: 0.7rem;
+
+  padding: 0.45rem clamp(0.75rem, 2vw, 1.5rem);
+
   text-align: center;
 }
 
-.gg-announcement-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gg-tomato);
-  box-shadow: 0 0 0 3px rgba(116, 42, 39, 0.35);
-  flex-shrink: 0;
+
+/* 6. ANNOUNCEMENT TEXT
+--------------------------------------------------------- */
+
+.gg-announcement-inner > span {
+  min-width: 0;
+
+  color: rgba(241, 239, 231, 0.94);
+
+  font-weight: 600;
+
+  letter-spacing: 0.105em;
+  line-height: 1.6;
+
+  overflow-wrap: break-word;
 }
+
+/* 7. PREMIUM CTA LINK — NO UNDERLINE
+--------------------------------------------------------- */
 
 .gg-announcement-link {
-  color: var(--gg-cream);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-weight: 700;
-  transition: color 200ms ease;
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 0.4rem;
+
+  padding: 0.28rem 0.85rem;
+
+  border: 1px solid rgba(232, 197, 191, 0.34);
+  border-radius: 999px;
+
+  background: rgba(232, 197, 191, 0.09);
+
+  color: #f0cbc2;
+
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.65rem;
+  font-weight: 750;
+
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+
+  /* Completely remove underline */
+
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  text-underline-offset: 0;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    color 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
 }
+
+/* Animated arrow */
+
+.gg-announcement-link::after {
+  content: "↗";
+
+  display: inline-block;
+
+  font-size: 0.85rem;
+  line-height: 1;
+
+  transition: transform 250ms ease;
+}
+
+/* 8. LINK HOVER EFFECT
+--------------------------------------------------------- */
 
 .gg-announcement-link:hover {
-  color: #E7B3AD;
+  color: #ffffff;
+
+  background: rgba(232, 197, 191, 0.18);
+
+  border-color: rgba(232, 197, 191, 0.7);
+
+  text-decoration: none !important;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+  transform: translateY(-1px);
 }
 
-/* Sticky Navbar */
+.gg-announcement-link:hover::after {
+  transform: translate(2px, -2px);
+}
+
+/* 9. CLICK EFFECT
+--------------------------------------------------------- */
+
+.gg-announcement-link:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+/* 10. KEYBOARD ACCESSIBILITY
+--------------------------------------------------------- */
+
+.gg-announcement-link:focus-visible {
+  outline: 2px solid #f0cbc2;
+  outline-offset: 4px;
+
+  text-decoration: none !important;
+}
+
+/* =========================================================
+   11. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+  .gg-announcement {
+    font-size: 0.64rem;
+    letter-spacing: 0.085em;
+  }
+
+  .gg-announcement-inner {
+    min-height: 38px;
+    gap: 0.55rem;
+    padding-inline: 0.8rem;
+  }
+
+  .gg-announcement-link {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.61rem;
+  }
+}
+
+/* =========================================================
+   12. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 480px) {
+  .gg-announcement {
+    font-size: 0.6rem;
+    letter-spacing: 0.055em;
+  }
+
+  .gg-announcement-inner {
+    min-height: 38px;
+
+    gap: 0.45rem;
+
+    padding: 0.45rem 0.65rem;
+
+    line-height: 1.5;
+  }
+
+  .gg-announcement-inner > span {
+    letter-spacing: 0.06em;
+  }
+
+  .gg-announcement-dot {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+  }
+
+  .gg-announcement-link {
+    gap: 0.3rem;
+
+    padding: 0.22rem 0.6rem;
+
+    font-size: 0.57rem;
+    letter-spacing: 0.065em;
+  }
+}
+
+/* =========================================================
+   13. EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+  .gg-announcement {
+    font-size: 0.56rem;
+  }
+
+  .gg-announcement-inner {
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+  }
+
+  .gg-announcement-inner > span {
+    letter-spacing: 0.04em;
+  }
+
+  .gg-announcement-link {
+    font-size: 0.54rem;
+    padding-inline: 0.5rem;
+  }
+}
+
+/* =========================================================
+   14. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-announcement::before,
+  .gg-announcement-dot,
+  .gg-announcement-dot::after,
+  .gg-announcement-link,
+  .gg-announcement-link::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .gg-announcement-link:hover {
+    transform: none;
+  }
+}
+
+
+/* ========================================================================== 
+   2. STICKY NAVBAR
+   ========================================================================== */
+
 .gg-navbar {
   position: sticky;
   top: 0;
-  z-index: 60;
-  background-color: rgba(241, 239, 231, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--gg-border);
-  transition: box-shadow 260ms ease, background-color 260ms ease;
+  z-index: 100;
+  width: 100%;
+  isolation: isolate;
+  background: rgba(248, 247, 242, 0.94);
+  border-bottom: 1px solid rgba(36, 74, 59, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.gg-navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gg-tomato, #bd6658) 28%,
+    #d7b18d 52%,
+    #71896a 76%,
+    transparent 100%
+  );
+  opacity: 0.85;
 }
 
 .gg-navbar[data-scrolled="true"] {
-  background-color: rgba(248, 247, 242, 0.97);
-  box-shadow: 0 8px 28px rgba(20, 54, 44, 0.08);
+  background: rgba(250, 249, 244, 0.98);
+  border-bottom-color: rgba(36, 74, 59, 0.18);
+  box-shadow:
+    0 8px 28px rgba(20, 54, 44, 0.075),
+    0 2px 8px rgba(20, 54, 44, 0.035);
 }
 
 .gg-navbar-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  height: 76px;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+  height: 80px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 3rem);
+  transition: height 260ms ease;
 }
+
+.gg-navbar[data-scrolled="true"] .gg-navbar-shell {
+  height: 70px;
+}
+
+/* ========================================================================== 
+   3. BRAND / LOGO
+   ========================================================================== */
 
 .gg-brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  flex: 0 0 auto;
+  min-width: 0;
+  color: var(--gg-garden, #244a3b);
   text-decoration: none;
-  color: var(--gg-garden);
-  flex-shrink: 0;
+  transition: opacity 220ms ease, transform 260ms ease;
+}
+
+.gg-brand-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 50px;
+  object-fit: contain;
+  transition: transform 320ms ease, filter 320ms ease;
 }
 
 .gg-brand-wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  display: block;
+  margin: 0;
+  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--gg-garden);
+  letter-spacing: -0.04em;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .gg-brand-sub {
-  font-family: var(--font-sans);
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gg-tomato);
   display: block;
-  margin-top: 2px;
+  margin-top: 5px;
+  color: var(--gg-tomato, #bd6658);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.21em;
+  line-height: 1.25;
+  text-transform: uppercase;
 }
+
+.gg-brand-sub-rotating {
+  animation: ggBrandSubtitleIn 350ms ease both;
+}
+
+@keyframes ggBrandSubtitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gg-brand-logo:hover img { transform: scale(1.045); }
+}
+
+/* ========================================================================== 
+   4. DESKTOP NAVIGATION LINKS
+   ========================================================================== */
 
 .gg-nav-links {
   display: none;
   align-items: center;
-  gap: 0.25rem;
-  list-style: none;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: clamp(0.05rem, 0.25vw, 0.25rem);
   margin: 0;
   padding: 0;
-}
-
-@media (min-width: 1080px) {
-  .gg-nav-links {
-    display: flex;
-  }
+  list-style: none;
 }
 
 .gg-nav-item {
   position: relative;
+  flex: 0 0 auto;
+  list-style: none;
 }
 
 .gg-nav-link {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  padding: 0.55rem 0.85rem;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--gg-garden);
-  text-decoration: none;
-  background: transparent;
+  min-height: 44px;
+  padding: 0.62rem clamp(0.48rem, 0.75vw, 0.82rem);
   border: 0;
-  cursor: pointer;
-  position: relative;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-sans, Arial, sans-serif);
+    font-size: clamp(0.78rem, 0.9vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
-  transition: color 200ms ease;
+  cursor: pointer;
+  transition: color 220ms ease, background-color 220ms ease;
+}
+
+.gg-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 3px 1px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(189, 102, 88, 0.08);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .gg-nav-link::after {
   content: "";
   position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
-  bottom: 0.2rem;
-  height: 1.5px;
-  background-color: var(--gg-tomato);
+  left: 25%;
+  right: 25%;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--gg-tomato, #bd6658);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 240ms var(--ease-editorial);
+  transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .gg-nav-link:hover,
 .gg-nav-link[data-active="true"] {
-  color: var(--gg-tomato);
+  color: var(--gg-tomato, #bd6658);
+}
+
+.gg-nav-link:hover::before,
+.gg-nav-link[data-active="true"]::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .gg-nav-link:hover::after,
@@ -159,115 +613,206 @@
   transform: scaleX(1);
 }
 
-/* Mega Dropdown */
+/* Desktop navigation is enabled only when there is room for it. */
+@media (min-width: 1180px) {
+  .gg-nav-links { display: flex; }
+  .gg-mobile-trigger { display: none; }
+}
+
+/* ========================================================================== 
+   5. MEGA MENU / DROPDOWN
+   ========================================================================== */
+
 .gg-mega-wrap {
   position: absolute;
   top: 100%;
   left: 50%;
+  z-index: 115;
+  width: min(760px, 92vw);
+  padding-top: 0.85rem;
   transform: translateX(-50%);
-  padding-top: 0.75rem;
-  width: min(740px, 92vw);
-  z-index: 80;
+  transform-origin: top center;
+  animation: ggMegaEnter 260ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
 }
 
 .gg-mega-panel {
-  background: var(--gg-cream-soft);
-  border: 1px solid var(--gg-border-strong);
-  box-shadow: var(--shadow-lift);
-  padding: 1.5rem;
+  position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  gap: 1.25rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  overflow: hidden;
+  border: 1px solid var(--gg-border-strong, rgba(36, 74, 59, 0.2));
+  border-radius: 18px;
+  background: var(--gg-cream-soft, #f8f6ee);
+  box-shadow: var(--shadow-lift, 0 22px 55px rgba(20, 54, 44, 0.16));
+}
+
+.gg-mega-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gg-tomato, #bd6658), #d7b18d, #71896a);
 }
 
 .gg-mega-col-title {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  margin: 0 0 0.85rem;
+  color: var(--gg-tomato, #bd6658);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
   text-transform: uppercase;
-  color: var(--gg-tomato);
-  margin-bottom: 0.85rem;
 }
 
 .gg-mega-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .gg-mega-link {
   display: flex;
   flex-direction: column;
-  padding: 0.6rem 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
   border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--gg-garden, #244a3b);
   text-decoration: none;
-  color: var(--gg-garden);
-  transition: background-color 200ms ease, border-color 200ms ease;
-}
-
-.gg-mega-link:hover {
-  background-color: var(--gg-cream);
-  border-color: var(--gg-border);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
 }
 
 .gg-mega-link strong {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
+  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.04rem;
   font-weight: 600;
+  line-height: 1.25;
+  transition: color 220ms ease;
 }
 
 .gg-mega-link span {
-  font-family: var(--font-sans);
+  margin-top: 0.2rem;
+  color: var(--gg-muted, #718075);
+  font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.72rem;
-  color: var(--gg-muted);
-  margin-top: 0.15rem;
+  line-height: 1.5;
 }
 
+.gg-mega-link:hover {
+  background: var(--gg-cream, #f1efe7);
+  border-color: var(--gg-border, #dedbd1);
+  transform: translateX(3px);
+}
+
+.gg-mega-link:hover strong { color: var(--gg-tomato, #bd6658); }
+
 .gg-mega-feature {
-  background: var(--gg-garden);
-  color: var(--gg-cream);
-  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+  min-height: 205px;
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(220, 183, 148, 0.2), transparent 52%),
+    linear-gradient(145deg, var(--gg-garden, #244a3b), var(--gg-garden-deep, #153c30));
+  color: var(--gg-cream, #f1efe7);
 }
 
 .gg-mega-feature h4 {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
+  margin: 0.45rem 0 0.7rem;
+  color: var(--gg-cream, #f1efe7);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 500;
   line-height: 1.15;
-  margin-top: 0.5rem;
 }
 
-/* Navbar Actions */
+.gg-mega-feature p {
+  margin: 0;
+  color: rgba(241, 239, 231, 0.8);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.gg-mega-feature a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-top: 1.1rem;
+  color: #e8c5bf;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 220ms ease, gap 220ms ease;
+}
+
+.gg-mega-feature a:hover {
+  gap: 0.8rem;
+  color: #ffffff;
+}
+
+@keyframes ggMegaEnter {
+  from { opacity: 0; transform: translate(-50%, -7px) scale(0.985); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ========================================================================== 
+   6. NAVBAR ACTIONS / BAG / CTA / MOBILE TRIGGER
+   ========================================================================== */
+
 .gg-nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: clamp(0.4rem, 0.8vw, 0.7rem);
+  min-width: 0;
 }
 
 .gg-bag-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--gg-border-strong);
-  background: var(--gg-cream-soft);
-  color: var(--gg-garden);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
+  min-height: 43px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--gg-border-strong, #c9c7ba);
   border-radius: 999px;
-  transition: all 200ms ease;
+  background: rgba(255, 255, 255, 0.52);
+  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 .gg-bag-btn:hover {
-  border-color: var(--gg-tomato);
-  color: var(--gg-tomato);
+  transform: translateY(-2px);
+  border-color: var(--gg-garden, #244a3b);
+  background: var(--gg-garden, #244a3b);
+  color: #ffffff;
+  box-shadow: 0 7px 17px rgba(20, 54, 44, 0.14);
 }
 
 .gg-bag-count {
@@ -277,46 +822,116 @@
   height: 20px;
   padding-inline: 5px;
   border-radius: 999px;
-  background: var(--gg-tomato);
-  color: var(--gg-cream-soft);
-  font-size: 0.68rem;
-  font-weight: 700;
+  background: var(--gg-tomato, #bd6658);
+  color: var(--gg-cream-soft, #f8f6ee);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
 }
+
+.gg-nav-cta {
+  position: relative;
+  isolation: isolate;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.75rem 1.15rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gg-garden, #244a3b), var(--gg-garden-deep, #153c30));
+  color: #ffffff;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(20, 54, 44, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+}
+
+.gg-nav-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.23) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 650ms ease;
+}
+
+.gg-nav-cta:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(20, 54, 44, 0.2);
+}
+
+.gg-nav-cta:hover::before { transform: translateX(130%); }
 
 .gg-mobile-trigger {
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--gg-border-strong);
-  background: var(--gg-cream-soft);
-  color: var(--gg-garden);
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--gg-border-strong, #c9c7ba);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--gg-garden, #244a3b);
   cursor: pointer;
+  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
-@media (min-width: 1080px) {
-  .gg-mobile-trigger {
-    display: none;
-  }
+.gg-mobile-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--gg-garden, #244a3b);
+  background: var(--gg-garden, #244a3b);
+  color: #ffffff;
+  box-shadow: 0 6px 15px rgba(20, 54, 44, 0.14);
 }
 
-.gg-nav-cta {
-  display: none;
+.gg-mobile-trigger svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  transition: transform 220ms ease;
 }
 
-@media (min-width: 768px) {
+/* Keep desktop navigation and hamburger mutually exclusive. */
+@media (min-width: 1180px) {
+  .gg-mobile-trigger { display: none; }
+  .gg-nav-cta { display: inline-flex; }
+}
+
+@media (min-width: 768px) and (max-width: 1179px) {
   .gg-nav-cta {
     display: inline-flex;
+    min-height: 42px;
+    padding-inline: 0.85rem;
+    font-size: 0.62rem;
   }
 }
 
-/* Mobile Drawer */
+/* ========================================================================== 
+   7. MOBILE MENU BACKDROP AND DRAWER
+   ========================================================================== */
+
 .gg-mobile-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
-  background: rgba(13, 38, 31, 0.45);
+  z-index: 120;
+  background: rgba(13, 38, 31, 0.55);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: ggBackdropIn 220ms ease both;
 }
 
 .gg-mobile-drawer {
@@ -324,184 +939,310 @@
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 100;
-  width: min(86vw, 400px);
-  background: var(--gg-cream-soft);
-  border-left: 1px solid var(--gg-border-strong);
+  z-index: 130;
   display: flex;
   flex-direction: column;
+  width: min(88vw, 420px);
+  max-width: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.35rem max(1.25rem, env(safe-area-inset-bottom));
+  overflow-x: hidden;
   overflow-y: auto;
-  padding: 1.5rem;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--gg-border-strong, #c9c7ba);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(189, 102, 88, 0.075), transparent 36%),
+    var(--gg-cream-soft, #f8f6ee);
+  box-shadow: -20px 0 55px rgba(13, 38, 31, 0.2);
+  animation: ggDrawerIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gg-mobile-drawer-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--gg-border);
+  border-bottom: 1px solid var(--gg-border, #dedbd1);
+}
+
+.gg-mobile-drawer-head button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gg-border-strong, #c9c7ba);
+  border-radius: 11px;
+  background: #ffffff;
+  color: var(--gg-garden, #244a3b);
+  cursor: pointer;
+  transition: color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.gg-mobile-drawer-head button:hover {
+  transform: rotate(5deg);
+  background: var(--gg-garden, #244a3b);
+  color: #ffffff;
 }
 
 .gg-mobile-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-top: 1.25rem;
+  gap: 0.25rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
 }
+
+.gg-mobile-nav-list > * { min-width: 0; }
 
 .gg-mobile-nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 0.5rem;
-  border-bottom: 1px solid var(--gg-border);
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--gg-garden);
-  text-decoration: none;
+  width: 100%;
+  min-height: 55px;
+  gap: 0.8rem;
+  padding: 0.8rem 0.55rem;
+  border: 0;
+  border-bottom: 1px solid var(--gg-border, #dedbd1);
+  border-radius: 0;
   background: transparent;
-  border-left: 0;
-  border-right: 0;
-  border-top: 0;
+  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.18rem, 5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.3;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
+  transition: color 220ms ease, padding 220ms ease, background-color 220ms ease;
+}
+
+.gg-mobile-nav-link:hover {
+  padding-left: 0.9rem;
+  background: rgba(189, 102, 88, 0.045);
+  color: var(--gg-tomato, #bd6658);
 }
 
 .gg-mobile-sub-list {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  margin: 0;
   padding: 0.65rem 0 0.85rem 1rem;
-  border-bottom: 1px solid var(--gg-border);
+  border-bottom: 1px solid var(--gg-border, #dedbd1);
 }
 
 .gg-mobile-sub-link {
-  font-family: var(--font-sans);
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0;
+  color: var(--gg-muted, #718075);
+  font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.85rem;
-  color: var(--gg-muted);
+  line-height: 1.5;
   text-decoration: none;
-  padding-block: 0.25rem;
+  transition: color 200ms ease, padding 200ms ease;
 }
 
 .gg-mobile-sub-link:hover {
-  color: var(--gg-tomato);
+  padding-left: 5px;
+  color: var(--gg-tomato, #bd6658);
 }
 
-/* Inquiry Bag Slide-over Drawer */
+@keyframes ggBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ggDrawerIn {
+  from { opacity: 0.75; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ========================================================================== 
+   8. INQUIRY BAG SLIDE-OVER DRAWER
+   ========================================================================== */
+
 .gg-drawer-panel {
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 110;
-  width: min(92vw, 430px);
-  background: var(--gg-cream-soft);
-  border-left: 1px solid var(--gg-border-strong);
+  z-index: 140;
   display: flex;
   flex-direction: column;
-  box-shadow: -20px 0 50px rgba(13, 38, 31, 0.18);
+  width: min(92vw, 440px);
+  max-width: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  border-left: 1px solid var(--gg-border-strong, #c9c7ba);
+  background: var(--gg-cream-soft, #f8f6ee);
+  box-shadow: -20px 0 55px rgba(13, 38, 31, 0.2);
+  animation: ggDrawerIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gg-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--gg-border);
-  background: var(--gg-cream);
+  gap: 1rem;
+  flex: 0 0 auto;
+  padding: 1.15rem clamp(1rem, 4vw, 1.5rem);
+  border-bottom: 1px solid var(--gg-border, #dedbd1);
+  background: var(--gg-cream, #f1efe7);
+}
+
+.gg-drawer-header h2,
+.gg-drawer-header h3 {
+  margin: 0;
+  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.gg-drawer-header button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gg-border-strong, #c9c7ba);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--gg-garden, #244a3b);
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+
+.gg-drawer-header button:hover {
+  transform: rotate(5deg);
+  background: var(--gg-garden, #244a3b);
+  color: #ffffff;
 }
 
 .gg-drawer-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1.25rem 1.5rem;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 1rem;
+  min-height: 0;
+  padding: 1.2rem clamp(1rem, 4vw, 1.5rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .gg-drawer-item {
   display: grid;
-  grid-template-columns: 74px 1fr;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: start;
   gap: 0.9rem;
+  min-width: 0;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--gg-border);
+  border-bottom: 1px solid var(--gg-border, #dedbd1);
 }
 
 .gg-drawer-item img {
+  display: block;
   width: 74px;
-  height: 96px;
+  height: 92px;
   object-fit: cover;
-  border: 1px solid var(--gg-border);
+  object-position: center;
+  border: 1px solid var(--gg-border, #dedbd1);
+  border-radius: 5px;
 }
+
+.gg-drawer-item > * { min-width: 0; }
 
 .gg-drawer-footer {
-  padding: 1.25rem 1.5rem;
-  border-top: 1px solid var(--gg-border);
-  background: var(--gg-cream);
+  flex: 0 0 auto;
+  padding: 1.1rem clamp(1rem, 4vw, 1.5rem) max(1.1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--gg-border, #dedbd1);
+  background: var(--gg-cream, #f1efe7);
 }
 
-/* Footer — Inspired by homepage/image1.jpg & homepage.docx */
+/* ========================================================================== 
+   9. FOOTER
+   ========================================================================== */
+
 .gg-footer {
   position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(116, 42, 39, 0.22), transparent 42%),
-    linear-gradient(165deg, var(--gg-garden-deep) 0%, var(--gg-garden) 65%, #1A4236 100%);
-  color: var(--gg-cream);
-  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    radial-gradient(ellipse at 12% 10%, rgba(116, 42, 39, 0.2), transparent 42%),
+    radial-gradient(ellipse at 92% 28%, rgba(215, 177, 141, 0.09), transparent 34%),
+    linear-gradient(165deg, var(--gg-garden-deep, #153c30) 0%, var(--gg-garden, #244a3b) 65%, #1a4236 100%);
+  color: var(--gg-cream, #f1efe7);
+}
+
+.gg-footer::after {
+  content: "";
+  position: absolute;
+  right: -8rem;
+  bottom: 5rem;
+  z-index: -1;
+  width: clamp(13rem, 32vw, 30rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(241, 239, 231, 0.07);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(241, 239, 231, 0.018), 0 0 0 58px rgba(241, 239, 231, 0.014);
+  pointer-events: none;
 }
 
 .gg-footer-grid {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
-  gap: 2.5rem 1.75rem;
-  padding-bottom: 3rem;
-}
-
-@media (max-width: 1024px) {
-  .gg-footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .gg-footer-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3vw, 2.7rem) clamp(1.1rem, 2vw, 1.8rem);
+  width: min(1320px, calc(100% - 3rem));
+  margin-inline: auto;
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .gg-footer-col-title {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  margin: 0 0 1rem;
+  color: rgba(241, 239, 231, 0.62);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+  line-height: 1.4;
   text-transform: uppercase;
-  color: rgba(241, 239, 231, 0.6);
-  margin-bottom: 1rem;
 }
 
 .gg-footer-list {
-  list-style: none;
+  display: grid;
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.55rem;
+  list-style: none;
 }
 
 .gg-footer-link {
-  color: rgba(241, 239, 231, 0.88);
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  transition: color 200ms ease, transform 200ms ease;
   display: inline-block;
+  max-width: 100%;
+  color: rgba(241, 239, 231, 0.86);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: color 200ms ease, transform 200ms ease;
 }
 
 .gg-footer-link:hover {
-  color: #FFFFFF;
   transform: translateX(3px);
+  color: #ffffff;
 }
 
 .gg-footer-socials {
@@ -514,90 +1255,315 @@
 .gg-footer-social-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.85rem;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 0.45rem 0.8rem;
   border: 1px solid rgba(241, 239, 231, 0.25);
   border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gg-cream);
+  color: var(--gg-cream, #f1efe7);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  line-height: 1.3;
   text-decoration: none;
-  transition: all 200ms ease;
+  text-transform: uppercase;
+  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
 }
 
 .gg-footer-social-pill:hover {
-  background: var(--gg-tomato);
-  border-color: var(--gg-tomato);
+  transform: translateY(-2px);
+  border-color: var(--gg-tomato, #bd6658);
+  background: var(--gg-tomato, #bd6658);
+  color: #ffffff;
 }
 
-/* Oversized luxury watermark matching homepage/image1.jpg */
+/* Footer bottom / oversized wordmark */
+
 .gg-footer-watermark-band {
   position: relative;
   z-index: 1;
-  border-top: 1px solid rgba(241, 239, 231, 0.14);
-  padding-top: 1.25rem;
+  width: 100%;
+  padding-top: 1.15rem;
   overflow: hidden;
+  border-top: 1px solid rgba(241, 239, 231, 0.14);
 }
 
 .gg-footer-bottom-meta {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  width: min(1320px, calc(100% - 3rem));
+  margin: 0 auto 0.6rem;
   color: rgba(241, 239, 231, 0.68);
-  margin-bottom: 0.5rem;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.72rem;
+  line-height: 1.5;
 }
 
 .gg-footer-huge-wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(3.6rem, 15vw, 13.5rem);
+  margin: 0;
+  padding: 0 0.15rem 0.35rem;
+  color: rgba(241, 239, 231, 0.15);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(3.2rem, 14.5vw, 13rem);
   font-weight: 500;
-  line-height: 0.85;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
   text-align: center;
-  color: rgba(241, 239, 231, 0.16);
+  white-space: nowrap;
   user-select: none;
   pointer-events: none;
-  padding-bottom: 0.35rem;
 }
 
-/* Floating quick inquiry pill */
+/* ========================================================================== 
+   10. FLOATING QUICK INQUIRY BUTTON
+   ========================================================================== */
+
 .gg-floating-wrap {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 50;
+  right: max(1.1rem, env(safe-area-inset-right));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 90;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  align-items: flex-end;
+  gap: 0.55rem;
+  max-width: calc(100vw - 2rem);
+  animation: ggFloatingEnter 420ms ease both;
 }
 
 .gg-floating-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.7rem 1.1rem;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 0.72rem 1.05rem;
+  border: 1px solid rgba(241, 239, 231, 0.24);
   border-radius: 999px;
-  background: var(--gg-tomato);
-  color: var(--gg-cream-soft);
-  border: 1px solid rgba(241, 239, 231, 0.25);
-  box-shadow: var(--shadow-lift);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  background: var(--gg-tomato, #bd6658);
+  color: var(--gg-cream-soft, #f8f6ee);
+  box-shadow: var(--shadow-lift, 0 10px 28px rgba(13, 38, 31, 0.18));
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 200ms ease, background-color 200ms ease;
+  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
 .gg-floating-btn:hover {
-  transform: translateY(-2px);
-  background: var(--gg-tomato-deep);
+  transform: translateY(-3px);
+  background: var(--gg-tomato-deep, #742a27);
+  box-shadow: 0 12px 28px rgba(13, 38, 31, 0.22);
+}
+
+.gg-floating-btn:active { transform: translateY(-1px); }
+
+@keyframes ggFloatingEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================================== 
+   11. RESPONSIVE LAYOUT — TABLET
+   ========================================================================== */
+
+@media (max-width: 1179px) {
+  .gg-nav-links { display: none; }
+  .gg-mobile-trigger { display: inline-grid; }
+  .gg-navbar-shell { gap: 0.9rem; }
+}
+
+@media (max-width: 1024px) {
+  .gg-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.2rem 1.5rem;
+  }
+
+  .gg-footer-grid > :first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 850px) {
+  .gg-mega-panel { grid-template-columns: minmax(0, 1fr); }
+  .gg-mega-feature { min-height: 175px; }
+}
+
+/* ========================================================================== 
+   12. RESPONSIVE LAYOUT — MOBILE
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .gg-announcement {
+    font-size: 0.6rem;
+    letter-spacing: 0.075em;
+  }
+
+  .gg-announcement-inner {
+    min-height: 34px;
+    gap: 0.5rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .gg-navbar-shell {
+    height: 68px;
+    padding-inline: 0.9rem;
+    gap: 0.55rem;
+  }
+
+  .gg-navbar[data-scrolled="true"] .gg-navbar-shell { height: 62px; }
+
+  .gg-brand-logo { gap: 0.48rem; }
+  .gg-brand-logo img { max-height: 42px; }
+  .gg-brand-wordmark { font-size: 1.28rem; }
+  .gg-brand-sub { margin-top: 4px; font-size: 0.5rem; letter-spacing: 0.16em; }
+
+  .gg-nav-actions { gap: 0.4rem; }
+
+  .gg-bag-btn {
+    width: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    height: 42px;
+    gap: 0;
+    padding: 0;
+  }
+
+  .gg-bag-btn > span:not(.gg-bag-count) { display: none; }
+  .gg-bag-count { min-width: 18px; height: 18px; font-size: 0.6rem; }
+  .gg-mobile-trigger { width: 42px; height: 42px; }
+  .gg-nav-cta { display: none; }
+
+  .gg-mobile-drawer {
+    width: min(90vw, 400px);
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+  }
+
+  .gg-drawer-panel { width: min(94vw, 430px); }
+  .gg-drawer-header { padding-inline: 1rem; }
+  .gg-drawer-body { padding-inline: 1rem; }
+  .gg-drawer-footer { padding-inline: 1rem; }
+
+  .gg-footer { padding-top: 3.25rem; }
+
+  .gg-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.2rem;
+    width: calc(100% - 2rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .gg-footer-grid > :first-child { grid-column: 1 / -1; }
+
+  .gg-footer-col-title { margin-bottom: 0.8rem; font-size: 0.63rem; }
+  .gg-footer-link { font-size: 0.8rem; }
+  .gg-footer-bottom-meta { width: calc(100% - 2rem); font-size: 0.68rem; }
+  .gg-footer-huge-wordmark { font-size: clamp(3rem, 15vw, 6.5rem); }
+
+  .gg-floating-wrap {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .gg-floating-btn {
+    min-height: 43px;
+    padding: 0.68rem 0.9rem;
+    font-size: 0.63rem;
+  }
+}
+
+/* ========================================================================== 
+   13. RESPONSIVE LAYOUT — SMALL MOBILE
+   ========================================================================== */
+
+@media (max-width: 390px) {
+  .gg-navbar-shell { padding-inline: 0.7rem; }
+  .gg-brand-logo { gap: 0.38rem; }
+  .gg-brand-logo img { max-height: 38px; }
+  .gg-brand-wordmark { font-size: 1.12rem; }
+  .gg-brand-sub { font-size: 0.46rem; letter-spacing: 0.13em; }
+  .gg-bag-btn,
+  .gg-mobile-trigger { width: 39px; min-width: 39px; height: 39px; min-height: 39px; }
+  .gg-mobile-drawer { width: min(93vw, 380px); padding-inline: 1rem; }
+  .gg-footer-grid { gap: 1.7rem 0.9rem; }
+  .gg-footer-social-pill { font-size: 0.62rem; padding-inline: 0.65rem; }
+  .gg-floating-btn { min-height: 41px; font-size: 0.59rem; }
+}
+
+@media (max-width: 340px) {
+  .gg-brand-wordmark { font-size: 1.02rem; }
+  .gg-brand-sub { letter-spacing: 0.1em; }
+  .gg-footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .gg-footer-grid > :first-child { grid-column: auto; }
+}
+
+/* ========================================================================== 
+   14. FOCUS STATES / KEYBOARD ACCESSIBILITY
+   ========================================================================== */
+
+.gg-announcement-link:focus-visible,
+.gg-brand-logo:focus-visible,
+.gg-nav-link:focus-visible,
+.gg-mega-link:focus-visible,
+.gg-mega-feature a:focus-visible,
+.gg-bag-btn:focus-visible,
+.gg-nav-cta:focus-visible,
+.gg-mobile-trigger:focus-visible,
+.gg-mobile-drawer button:focus-visible,
+.gg-mobile-nav-link:focus-visible,
+.gg-mobile-sub-link:focus-visible,
+.gg-drawer-panel button:focus-visible,
+.gg-footer a:focus-visible,
+.gg-floating-btn:focus-visible {
+  outline: 3px solid var(--gg-tomato, #bd6658);
+  outline-offset: 3px;
+}
+
+/* ========================================================================== 
+   15. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-announcement-dot,
+  .gg-navbar *,
+  .gg-navbar *::before,
+  .gg-navbar *::after,
+  .gg-mobile-backdrop,
+  .gg-mobile-drawer,
+  .gg-drawer-panel,
+  .gg-footer *,
+  .gg-floating-wrap,
+  .gg-floating-btn {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .gg-brand-logo:hover,
+  .gg-brand-logo:hover img,
+  .gg-nav-link:hover,
+  .gg-nav-cta:hover,
+  .gg-bag-btn:hover,
+  .gg-mobile-trigger:hover,
+  .gg-mega-link:hover,
+  .gg-mobile-nav-link:hover,
+  .gg-mobile-sub-link:hover,
+  .gg-footer-link:hover,
+  .gg-footer-social-pill:hover,
+  .gg-floating-btn:hover {
+    transform: none !important;
+  }
 }

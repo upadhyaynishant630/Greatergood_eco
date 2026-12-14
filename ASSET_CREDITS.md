@@ -1,17 +1,12 @@
-# Asset credits
+# Greatergood Eco asset credits
 
-All imagery is AI-generated specifically for SmartEDGE. No stock, third-party or reference-site assets are used.
+This register covers assets referenced by the current Greatergood Eco storefront.
 
-| File | Source | Notes |
+| Asset | Credit / source | Notes |
 | --- | --- | --- |
-| src/assets/hero/hero-transformation.jpg | AI-generated | Hero slide 1 |
-| src/assets/hero/hero-connected.jpg | AI-generated | Hero slide 2, connectivity |
-| src/assets/hero/hero-secure.jpg | AI-generated | Hero slide 3, security |
-| src/assets/hero/hero-scale.jpg | AI-generated | Hero slide 4, scale |
-| src/assets/about/studio.jpg | AI-generated | About / consulting |
-| src/assets/services/cloud.jpg | AI-generated | Cloud service |
-| src/assets/services/data.jpg | AI-generated | Data & AI service |
-| src/assets/smartedge-logo.png | Supplied brand asset | SmartEdge Global Technologies logo |
+| Product, fabric, editorial, home, and sustainability photography | Greatergood Eco media library: [greatergoodeco.com](https://greatergoodeco.com/) | The site references images hosted under `https://greatergoodeco.com/wp-content/uploads/` from `src/data/home.js`, `src/data/products.js`, `src/data/fabrics.js`, `src/data/journal.js`, and `src/data/sustainability.js`. The repository does not include photographer or license metadata; confirm usage rights with Greatergood Eco or the relevant rights holder before reuse outside this site. |
+| Greatergood Eco logo and favicon | Greatergood Eco media library: [greatergoodeco.com](https://greatergoodeco.com/) | Referenced by `src/data/site.js` and `src/routes/__root.jsx`. |
+| Cormorant Garamond, EB Garamond, and Plus Jakarta Sans | [Google Fonts](https://fonts.google.com/) | Loaded by `src/routes/__root.jsx`; each font is distributed under the SIL Open Font License. |
+| Interface icons | [Lucide](https://lucide.dev/) via `lucide-react` | ISC-licensed icon library. |
 
-Icons: original SVG glyphs rendered by `src/components/ui/ThreeDIcon.tsx`; UI controls use lucide-react (ISC license).
-Fonts: Manrope and Sora via Google Fonts (SIL Open Font License).
+Image hosting identifies the source site, not necessarily the photographer or copyright owner. No AI-generated-image claim is made because the current image sources do not document that provenance.
