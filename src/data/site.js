@@ -1,58 +1,156 @@
 /**
- * Central brand configuration. Edit names, contact details and CTA labels here.
- * Environment variables can override the published contact details below.
- * See .env.example for deployment-specific overrides.
+ * Central Greatergood Eco brand configuration, navigation, and footer architecture.
+ * Matches homepage.docx header & footer flow and greatergoodeco.com metadata.
  */
+
 export const siteConfig = {
-  name: "SmartEDGE",
-  tagline: "Solar products and services, delivered with care.",
+  name: "greatergood",
+  legalName: "greatergood eco",
+  tagline: "Sustainable Fashion & Ethical Private Label Manufacturing from India, for the World.",
   description:
-  "Explore professional solar site surveys, solar product kits, components, installation, AMC and partnership opportunities with SmartEDGE.",
-  ctaLabel: "Become a partner",
-  ctaTo: "/contact",
-  contactEmail: import.meta.env["VITE_CONTACT_EMAIL"] || "info@domain.com",
-  contactPhone: import.meta.env["VITE_CONTACT_PHONE"] || "9152622242",
-  whatsappPhone: "919152622242",
-  address:
-    "Premises No. 8 & 9, 4th Floor, Sharee Kamdhenu Estate, Near Vibgyor School, Off Link Road, Chincholi Bunder, Malad West, Mumbai 400064",
+    "End-to-end sustainable apparel & private-label manufacturing using plant-based, GOTS-certified, and ahimsa fabrics inside a SMETA 4-Pillar audited facility.",
+  logoUrl:
+    "https://greatergoodeco.com/wp-content/uploads/2025/10/greater-good-new-logo-Photoroom.png",
+  contactEmail: import.meta.env["VITE_CONTACT_EMAIL"] || "hello@greatergoodeco.com",
+  grievanceEmail: "hello@greatergoodeco.com",
+  contactPhone: import.meta.env["VITE_CONTACT_PHONE"] || "+91 98200 00000",
+  country: "India",
   contactEndpoint: import.meta.env["VITE_CONTACT_ENDPOINT"] ?? "",
-  social: [],
+  ctaLabel: "Wholesale Enquiry",
+  ctaTo: "/contact",
+  social: [
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/greatergoodeco?igsh=enYxcWJ2d3Q0a3lj",
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      href: "https://youtube.com/@greatergoodeco?si=il9aldb_YJ3zZIRY",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/share/1CM5w6ps2e/?mibextid=wwXIfr",
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/greatergoodeco/",
+    },
+  ],
 };
 
 export const navigation = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Industries", to: "/industries" },
-  { label: "Our Services", to: "/services" },
-  { label: "Franchise", to: "/franchise" },
-  { label: "Gallery", to: "/gallery" },
-  { label: "Contact", to: "/contact" },
+  { label: "Shop", to: "/shop" },
+  {
+    label: "Sustainability",
+    to: "/certifications",
+    hasDropdown: true,
+    children: [
+      {
+        label: "Certifications",
+        summary: "8 international standards: GOTS, GRS, SA 8000, SMETA & ISO.",
+        to: "/certifications",
+      },
+      {
+        label: "Our Values",
+        summary: "Zero-waste intent, plant-based fibres, and mindful living.",
+        to: "/our-values",
+      },
+      {
+        label: "Fabrics",
+        summary: "Hemp, Kala Cotton, Vegan Silk, Bamboo, Eucalyptus & Wool.",
+        to: "/fabrics",
+      },
+      {
+        label: "Dyes",
+        summary: "Azo-free, vegetable & low-impact botanical dye baths.",
+        to: "/dyes",
+      },
+      {
+        label: "Impact",
+        summary: "Zero-waste pattern cutting, microplastic-free & compostable.",
+        to: "/impact",
+      },
+      {
+        label: "Ethical & Factory",
+        summary: "SMETA 4-Pillar audited production unit & artisan welfare.",
+        to: "/ethical",
+      },
+    ],
+  },
+  { label: "About Us", to: "/about" },
+  { label: "Private Label", to: "/private-label" },
+  { label: "Journal", to: "/journal" },
+  { label: "Contact Us", to: "/contact" },
 ];
 
-/** Rotating announcement bar: messages, timing and look in one place. */
+export const footerColumns = [
+  {
+    title: "Navigation",
+    links: [
+      { label: "Home", to: "/" },
+      { label: "Shop Wholesale", to: "/shop" },
+      { label: "Private Label", to: "/private-label" },
+      { label: "About Us", to: "/about" },
+      { label: "Fabrics Library", to: "/fabrics" },
+      { label: "Certifications", to: "/certifications" },
+      { label: "Journal", to: "/journal" },
+    ],
+  },
+  {
+    title: "Stockists",
+    links: [
+      { label: "All Stockists", to: "/stockists" },
+      { label: "Faire Marketplace", to: "/stockists" },
+      { label: "Wolf & Badger", to: "/stockists" },
+      { label: "The Iconic", to: "/stockists" },
+      { label: "Brown Living", to: "/stockists" },
+    ],
+  },
+  {
+    title: "Contact Us",
+    links: [
+      { label: "Wholesale Enquiry", to: "/contact" },
+      { label: "Private Label Brief", to: "/private-label" },
+      { label: "Wholesale & Trade FAQs", to: "/faq" },
+      { label: "hello@greatergoodeco.com", href: "mailto:hello@greatergoodeco.com" },
+    ],
+  },
+  {
+    title: "Policies & Legal",
+    links: [
+      { label: "Sustainability Guidelines", to: "/our-values" },
+      { label: "Return Policy", to: "/returns" },
+      { label: "Privacy Policy", to: "/privacy-policy" },
+      { label: "Terms & Conditions", to: "/terms-conditions" },
+    ],
+  },
+];
+
 export const announcementConfig = {
   intervalMs: 4500,
   showStatusDot: true,
-  /** "rise" (vertical slide) or "fade" */
-  animation: "rise",
   messages: [
     {
-      id: "practices",
-      text: "Solar products, installation and maintenance support for homes and businesses.",
-      linkLabel: "Explore services",
-      to: "/services",
+      id: "certified",
+      text: "GOTS-Certified Fabrics • SMETA 4-Pillar Audited Manufacturing Facility in India",
+      linkLabel: "View Certifications",
+      to: "/certifications",
     },
     {
-      id: "consult",
-      text: "Looking for a solar product or project partner?",
-      linkLabel: "Become a partner",
-      to: "/contact",
+      id: "private-label",
+      text: "Private Label & White Label MOQ 500 pcs / style • 2–3 Weeks Sampling",
+      linkLabel: "Start an Enquiry",
+      to: "/private-label",
     },
     {
-      id: "security",
-      text: "Residential and commercial solar enquiries welcome.",
-      linkLabel: "Contact us",
-      to: "/contact",
+      id: "wholesale",
+      text: "Explore 36 Plant-Based Apparel Styles Ready for Global Wholesale",
+      linkLabel: "Browse Catalog",
+      to: "/shop",
     },
   ],
 };

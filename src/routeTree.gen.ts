@@ -12,13 +12,24 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as FranchiseRouteImport } from './routes/franchise'
-import { Route as GalleryRouteImport } from './routes/gallery'
-import { Route as IndustriesRouteImport } from './routes/industries'
-import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
-import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as DyesRouteImport } from './routes/dyes'
+import { Route as EthicalRouteImport } from './routes/ethical'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ImpactRouteImport } from './routes/impact'
+import { Route as OurValuesRouteImport } from './routes/our-values'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PrivateLabelRouteImport } from './routes/private-label'
+import { Route as ReturnsRouteImport } from './routes/returns'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as StockistsRouteImport } from './routes/stockists'
+import { Route as TermsConditionsRouteImport } from './routes/terms-conditions'
+import { Route as CertificationsIndexRouteImport } from './routes/certifications.index'
+import { Route as CertificationsSlugRouteImport } from './routes/certifications.$slug'
+import { Route as FabricsIndexRouteImport } from './routes/fabrics.index'
+import { Route as FabricsSlugRouteImport } from './routes/fabrics.$slug'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
+import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,39 +46,94 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FranchiseRoute = FranchiseRouteImport.update({
-  id: '/franchise',
-  path: '/franchise',
+const DyesRoute = DyesRouteImport.update({
+  id: '/dyes',
+  path: '/dyes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GalleryRoute = GalleryRouteImport.update({
-  id: '/gallery',
-  path: '/gallery',
+const EthicalRoute = EthicalRouteImport.update({
+  id: '/ethical',
+  path: '/ethical',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndustriesRoute = IndustriesRouteImport.update({
-  id: '/industries',
-  path: '/industries',
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
-  id: '/case-studies/',
-  path: '/case-studies/',
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
-  id: '/case-studies/$slug',
-  path: '/case-studies/$slug',
+const OurValuesRoute = OurValuesRouteImport.update({
+  id: '/our-values',
+  path: '/our-values',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/services/',
-  path: '/services/',
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesSlugRoute = ServicesSlugRouteImport.update({
-  id: '/services/$slug',
-  path: '/services/$slug',
+const PrivateLabelRoute = PrivateLabelRouteImport.update({
+  id: '/private-label',
+  path: '/private-label',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StockistsRoute = StockistsRouteImport.update({
+  id: '/stockists',
+  path: '/stockists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsConditionsRoute = TermsConditionsRouteImport.update({
+  id: '/terms-conditions',
+  path: '/terms-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificationsIndexRoute = CertificationsIndexRouteImport.update({
+  id: '/certifications/',
+  path: '/certifications/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificationsSlugRoute = CertificationsSlugRouteImport.update({
+  id: '/certifications/$slug',
+  path: '/certifications/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FabricsIndexRoute = FabricsIndexRouteImport.update({
+  id: '/fabrics/',
+  path: '/fabrics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FabricsSlugRoute = FabricsSlugRouteImport.update({
+  id: '/fabrics/$slug',
+  path: '/fabrics/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/journal/$slug',
+  path: '/journal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -75,38 +141,71 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/franchise': typeof FranchiseRoute
-  '/gallery': typeof GalleryRoute
-  '/industries': typeof IndustriesRoute
-  '/case-studies/$slug': typeof CaseStudiesSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/case-studies/': typeof CaseStudiesIndexRoute
-  '/services/': typeof ServicesIndexRoute
+  '/dyes': typeof DyesRoute
+  '/ethical': typeof EthicalRoute
+  '/faq': typeof FaqRoute
+  '/impact': typeof ImpactRoute
+  '/our-values': typeof OurValuesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-label': typeof PrivateLabelRoute
+  '/returns': typeof ReturnsRoute
+  '/shop': typeof ShopRoute
+  '/stockists': typeof StockistsRoute
+  '/terms-conditions': typeof TermsConditionsRoute
+  '/certifications/$slug': typeof CertificationsSlugRoute
+  '/fabrics/$slug': typeof FabricsSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/certifications/': typeof CertificationsIndexRoute
+  '/fabrics/': typeof FabricsIndexRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/franchise': typeof FranchiseRoute
-  '/gallery': typeof GalleryRoute
-  '/industries': typeof IndustriesRoute
-  '/case-studies/$slug': typeof CaseStudiesSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/case-studies': typeof CaseStudiesIndexRoute
-  '/services': typeof ServicesIndexRoute
+  '/dyes': typeof DyesRoute
+  '/ethical': typeof EthicalRoute
+  '/faq': typeof FaqRoute
+  '/impact': typeof ImpactRoute
+  '/our-values': typeof OurValuesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-label': typeof PrivateLabelRoute
+  '/returns': typeof ReturnsRoute
+  '/shop': typeof ShopRoute
+  '/stockists': typeof StockistsRoute
+  '/terms-conditions': typeof TermsConditionsRoute
+  '/certifications/$slug': typeof CertificationsSlugRoute
+  '/fabrics/$slug': typeof FabricsSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/certifications': typeof CertificationsIndexRoute
+  '/fabrics': typeof FabricsIndexRoute
+  '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/franchise': typeof FranchiseRoute
-  '/gallery': typeof GalleryRoute
-  '/industries': typeof IndustriesRoute
-  '/case-studies/$slug': typeof CaseStudiesSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/case-studies/': typeof CaseStudiesIndexRoute
-  '/services/': typeof ServicesIndexRoute
+  '/dyes': typeof DyesRoute
+  '/ethical': typeof EthicalRoute
+  '/faq': typeof FaqRoute
+  '/impact': typeof ImpactRoute
+  '/our-values': typeof OurValuesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-label': typeof PrivateLabelRoute
+  '/returns': typeof ReturnsRoute
+  '/shop': typeof ShopRoute
+  '/stockists': typeof StockistsRoute
+  '/terms-conditions': typeof TermsConditionsRoute
+  '/certifications/$slug': typeof CertificationsSlugRoute
+  '/fabrics/$slug': typeof FabricsSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/certifications/': typeof CertificationsIndexRoute
+  '/fabrics/': typeof FabricsIndexRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,50 +213,94 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/franchise'
-    | '/gallery'
-    | '/industries'
-    | '/case-studies/$slug'
-    | '/services/$slug'
-    | '/case-studies/'
-    | '/services/'
+    | '/dyes'
+    | '/ethical'
+    | '/faq'
+    | '/impact'
+    | '/our-values'
+    | '/privacy-policy'
+    | '/private-label'
+    | '/returns'
+    | '/shop'
+    | '/stockists'
+    | '/terms-conditions'
+    | '/certifications/$slug'
+    | '/fabrics/$slug'
+    | '/journal/$slug'
+    | '/product/$slug'
+    | '/certifications/'
+    | '/fabrics/'
+    | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
-    | '/franchise'
-    | '/gallery'
-    | '/industries'
-    | '/case-studies/$slug'
-    | '/services/$slug'
-    | '/case-studies'
-    | '/services'
+    | '/dyes'
+    | '/ethical'
+    | '/faq'
+    | '/impact'
+    | '/our-values'
+    | '/privacy-policy'
+    | '/private-label'
+    | '/returns'
+    | '/shop'
+    | '/stockists'
+    | '/terms-conditions'
+    | '/certifications/$slug'
+    | '/fabrics/$slug'
+    | '/journal/$slug'
+    | '/product/$slug'
+    | '/certifications'
+    | '/fabrics'
+    | '/journal'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
-    | '/franchise'
-    | '/gallery'
-    | '/industries'
-    | '/case-studies/$slug'
-    | '/services/$slug'
-    | '/case-studies/'
-    | '/services/'
+    | '/dyes'
+    | '/ethical'
+    | '/faq'
+    | '/impact'
+    | '/our-values'
+    | '/privacy-policy'
+    | '/private-label'
+    | '/returns'
+    | '/shop'
+    | '/stockists'
+    | '/terms-conditions'
+    | '/certifications/$slug'
+    | '/fabrics/$slug'
+    | '/journal/$slug'
+    | '/product/$slug'
+    | '/certifications/'
+    | '/fabrics/'
+    | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  FranchiseRoute: typeof FranchiseRoute
-  GalleryRoute: typeof GalleryRoute
-  IndustriesRoute: typeof IndustriesRoute
-  CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
-  ServicesSlugRoute: typeof ServicesSlugRoute
-  CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
-  ServicesIndexRoute: typeof ServicesIndexRoute
+  DyesRoute: typeof DyesRoute
+  EthicalRoute: typeof EthicalRoute
+  FaqRoute: typeof FaqRoute
+  ImpactRoute: typeof ImpactRoute
+  OurValuesRoute: typeof OurValuesRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PrivateLabelRoute: typeof PrivateLabelRoute
+  ReturnsRoute: typeof ReturnsRoute
+  ShopRoute: typeof ShopRoute
+  StockistsRoute: typeof StockistsRoute
+  TermsConditionsRoute: typeof TermsConditionsRoute
+  CertificationsSlugRoute: typeof CertificationsSlugRoute
+  FabricsSlugRoute: typeof FabricsSlugRoute
+  JournalSlugRoute: typeof JournalSlugRoute
+  ProductSlugRoute: typeof ProductSlugRoute
+  CertificationsIndexRoute: typeof CertificationsIndexRoute
+  FabricsIndexRoute: typeof FabricsIndexRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -183,53 +326,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/franchise': {
-      id: '/franchise'
-      path: '/franchise'
-      fullPath: '/franchise'
-      preLoaderRoute: typeof FranchiseRouteImport
+    '/dyes': {
+      id: '/dyes'
+      path: '/dyes'
+      fullPath: '/dyes'
+      preLoaderRoute: typeof DyesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gallery': {
-      id: '/gallery'
-      path: '/gallery'
-      fullPath: '/gallery'
-      preLoaderRoute: typeof GalleryRouteImport
+    '/ethical': {
+      id: '/ethical'
+      path: '/ethical'
+      fullPath: '/ethical'
+      preLoaderRoute: typeof EthicalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries': {
-      id: '/industries'
-      path: '/industries'
-      fullPath: '/industries'
-      preLoaderRoute: typeof IndustriesRouteImport
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/case-studies/': {
-      id: '/case-studies/'
-      path: '/case-studies'
-      fullPath: '/case-studies/'
-      preLoaderRoute: typeof CaseStudiesIndexRouteImport
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/case-studies/$slug': {
-      id: '/case-studies/$slug'
-      path: '/case-studies/$slug'
-      fullPath: '/case-studies/$slug'
-      preLoaderRoute: typeof CaseStudiesSlugRouteImport
+    '/our-values': {
+      id: '/our-values'
+      path: '/our-values'
+      fullPath: '/our-values'
+      preLoaderRoute: typeof OurValuesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/': {
-      id: '/services/'
-      path: '/services'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/$slug': {
-      id: '/services/$slug'
-      path: '/services/$slug'
-      fullPath: '/services/$slug'
-      preLoaderRoute: typeof ServicesSlugRouteImport
+    '/private-label': {
+      id: '/private-label'
+      path: '/private-label'
+      fullPath: '/private-label'
+      preLoaderRoute: typeof PrivateLabelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stockists': {
+      id: '/stockists'
+      path: '/stockists'
+      fullPath: '/stockists'
+      preLoaderRoute: typeof StockistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-conditions': {
+      id: '/terms-conditions'
+      path: '/terms-conditions'
+      fullPath: '/terms-conditions'
+      preLoaderRoute: typeof TermsConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certifications/': {
+      id: '/certifications/'
+      path: '/certifications'
+      fullPath: '/certifications/'
+      preLoaderRoute: typeof CertificationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certifications/$slug': {
+      id: '/certifications/$slug'
+      path: '/certifications/$slug'
+      fullPath: '/certifications/$slug'
+      preLoaderRoute: typeof CertificationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fabrics/': {
+      id: '/fabrics/'
+      path: '/fabrics'
+      fullPath: '/fabrics/'
+      preLoaderRoute: typeof FabricsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fabrics/$slug': {
+      id: '/fabrics/$slug'
+      path: '/fabrics/$slug'
+      fullPath: '/fabrics/$slug'
+      preLoaderRoute: typeof FabricsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/$slug': {
+      id: '/journal/$slug'
+      path: '/journal/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -239,13 +459,24 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  FranchiseRoute: FranchiseRoute,
-  GalleryRoute: GalleryRoute,
-  IndustriesRoute: IndustriesRoute,
-  CaseStudiesSlugRoute: CaseStudiesSlugRoute,
-  ServicesSlugRoute: ServicesSlugRoute,
-  CaseStudiesIndexRoute: CaseStudiesIndexRoute,
-  ServicesIndexRoute: ServicesIndexRoute,
+  DyesRoute: DyesRoute,
+  EthicalRoute: EthicalRoute,
+  FaqRoute: FaqRoute,
+  ImpactRoute: ImpactRoute,
+  OurValuesRoute: OurValuesRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PrivateLabelRoute: PrivateLabelRoute,
+  ReturnsRoute: ReturnsRoute,
+  ShopRoute: ShopRoute,
+  StockistsRoute: StockistsRoute,
+  TermsConditionsRoute: TermsConditionsRoute,
+  CertificationsSlugRoute: CertificationsSlugRoute,
+  FabricsSlugRoute: FabricsSlugRoute,
+  JournalSlugRoute: JournalSlugRoute,
+  ProductSlugRoute: ProductSlugRoute,
+  CertificationsIndexRoute: CertificationsIndexRoute,
+  FabricsIndexRoute: FabricsIndexRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

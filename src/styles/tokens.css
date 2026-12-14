@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Greatergood Eco — Design System Tokens
+   Colors: PANTONE 11-4302 TCX Cannoli Cream, PANTONE 19-5220 TCX Botanical Garden,
+           PANTONE 19-1531 TCX Sun-Dried Tomato
+   Fonts:  The Seasons / Cormorant Garamond (Display), Garamond / EB Garamond (Editorial),
+           Plus Jakarta Sans (UI & Micro-typography)
+   ========================================================================== */
+
+:root {
+  /* Core Pantone Palette */
+  --gg-cream: #F1EFE7;           /* PANTONE 11-4302 TCX Cannoli Cream */
+  --gg-cream-soft: #F8F7F2;      /* Elevated porcelain cream */
+  --gg-cream-deep: #E5E1D5;      /* Warm stone border / secondary surface */
+  --gg-garden: #14362C;          /* PANTONE 19-5220 TCX Botanical Garden */
+  --gg-garden-deep: #0D261F;     /* Deepest forest shadow */
+  --gg-garden-mid: #1F4A3D;      /* Hover / elevated forest */
+  --gg-garden-moss: #485C4E;     /* Olive-moss botanical tone (FAQ inspiration) */
+  --gg-tomato: #742A27;          /* PANTONE 19-1531 TCX Sun-Dried Tomato */
+  --gg-tomato-deep: #5A1E1B;     /* Deep terracotta hover */
+  --gg-tomato-soft: #F2E6E5;     /* Warm blush tint */
+
+  /* Supporting Earth Neutrals (from shop palette inspiration) */
+  --gg-espresso: #321D0C;
+  --gg-sand: #DDD6C8;
+  --gg-obsidian: #171719;
+  --gg-white: #FEFEFE;
+  --gg-ink: #14221C;
+  --gg-muted: #5B635C;
+  --gg-border: rgba(20, 54, 44, 0.14);
+  --gg-border-strong: rgba(20, 54, 44, 0.28);
+
+  /* Semantic Tokens (compatible with Tailwind & .surface-dark) */
+  --radius: 0.75rem;
+  --background: var(--gg-cream);
+  --foreground: var(--gg-ink);
+  --card: var(--gg-cream-soft);
+  --card-foreground: var(--gg-ink);
+  --popover: var(--gg-cream-soft);
+  --popover-foreground: var(--gg-ink);
+  --primary: var(--gg-garden);
+  --primary-foreground: var(--gg-cream-soft);
+  --secondary: var(--gg-cream-deep);
+  --secondary-foreground: var(--gg-garden);
+  --muted: var(--gg-cream-deep);
+  --muted-foreground: var(--gg-muted);
+  --accent: var(--gg-tomato);
+  --accent-foreground: var(--gg-cream-soft);
+  --signal: var(--gg-tomato);
+  --signal-foreground: var(--gg-cream-soft);
+  --destructive: #9B2226;
+  --destructive-foreground: var(--gg-white);
+  --border: var(--gg-border);
+  --input: rgba(20, 54, 44, 0.22);
+  --ring: var(--gg-tomato);
+
+  /* Chart Palette */
+  --chart-1: var(--gg-garden);
+  --chart-2: var(--gg-tomato);
+  --chart-3: #5C7457;
+  --chart-4: #C7B9A5;
+  --chart-5: var(--gg-espresso);
+
+  /* Typography */
+  --font-display: "The Seasons", "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-serif: "EB Garamond", Garamond, "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion & Elevation */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-editorial: 0 14px 40px rgba(20, 54, 44, 0.08);
+  --shadow-card: 0 8px 24px rgba(20, 54, 44, 0.06);
+  --shadow-lift: 0 22px 52px rgba(13, 38, 31, 0.16);
+}
+
+.surface-dark {
+  --background: var(--gg-garden);
+  --foreground: var(--gg-cream);
+  --card: rgba(241, 239, 231, 0.06);
+  --card-foreground: var(--gg-cream);
+  --popover: var(--gg-garden-deep);
+  --popover-foreground: var(--gg-cream);
+  --secondary: rgba(241, 239, 231, 0.1);
+  --secondary-foreground: var(--gg-cream);
+  --muted: rgba(241, 239, 231, 0.08);
+  --muted-foreground: rgba(241, 239, 231, 0.78);
+  --border: rgba(241, 239, 231, 0.18);
+  --input: rgba(241, 239, 231, 0.24);
+  background-color: var(--gg-garden);
+  color: var(--gg-cream);
+}
+
+.surface-tomato {
+  --background: var(--gg-tomato);
+  --foreground: var(--gg-cream);
+  --muted-foreground: rgba(241, 239, 231, 0.85);
+  --border: rgba(241, 239, 231, 0.25);
+  background-color: var(--gg-tomato);
+  color: var(--gg-cream);
+}
+
+/* Subtle paper grain background used in luxury editorial sections */
+.gg-paper-texture {
+  background-color: var(--gg-cream);
+  background-image:
+    radial-gradient(rgba(20, 54, 44, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(116, 42, 39, 0.025) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.gg-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 4vw, 3rem);
+}
+
+.gg-section {
+  padding-block: clamp(3.75rem, 7vw, 6.5rem);
+}
+
+.gg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gg-tomato);
+}
+
+.surface-dark .gg-eyebrow,
+.surface-tomato .gg-eyebrow {
+  color: var(--gg-cream);
+}
+
+.gg-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.gg-display-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(2.35rem, 5.2vw, 4.5rem);
+}
+
+.gg-section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+  font-size: clamp(1.9rem, 3.6vw, 3.15rem);
+}
+
+.gg-serif-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.3vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.gg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.72rem 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial),
+    transform 240ms var(--ease-editorial),
+    box-shadow 240ms var(--ease-editorial);
+}
+
+.gg-btn:hover {
+  transform: translateY(-2px);
+}
+
+.gg-btn-primary {
+  background-color: var(--gg-garden);
+  color: var(--gg-cream-soft);
+  border-color: var(--gg-garden);
+}
+
+.gg-btn-primary:hover {
+  background-color: var(--gg-garden-mid);
+  border-color: var(--gg-garden-mid);
+  box-shadow: var(--shadow-card);
+}
+
+.gg-btn-tomato {
+  background-color: var(--gg-tomato);
+  color: var(--gg-cream-soft);
+  border-color: var(--gg-tomato);
+}
+
+.gg-btn-tomato:hover {
+  background-color: var(--gg-tomato-deep);
+  border-color: var(--gg-tomato-deep);
+}
+
+.gg-btn-outline {
+  background-color: transparent;
+  color: var(--gg-garden);
+  border-color: var(--gg-garden);
+}
+
+.gg-btn-outline:hover {
+  background-color: var(--gg-garden);
+  color: var(--gg-cream-soft);
+}
+
+.gg-btn-outline-light {
+  background-color: transparent;
+  color: var(--gg-cream);
+  border-color: rgba(241, 239, 231, 0.55);
+}
+
+.gg-btn-outline-light:hover {
+  background-color: var(--gg-cream);
+  color: var(--gg-garden);
+  border-color: var(--gg-cream);
+}
+
+.gg-btn-pill {
+  border-radius: 999px;
+}
+
+/* Ornamental hairline frame used across editorial cards */
+.gg-double-frame {
+  position: relative;
+  border: 1px solid var(--gg-border-strong);
+  padding: 0.45rem;
+}
+
+.gg-double-frame-inner {
+  border: 1px solid var(--gg-border);
+}

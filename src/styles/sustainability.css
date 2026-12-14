@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Sustainability, About Us, Fabrics, Dyes, Impact & Ethical Pages CSS
+   Inspired by about us/image1.jpg (tree sketch), image2.jpg (editorial strips),
+   inspiration photos/image3.jpg (WHO WE ARE split frame)
+   ========================================================================== */
+
+.gg-editorial-hero {
+  background: var(--gg-cream);
+  border-bottom: 1px solid var(--gg-border);
+  padding-block: clamp(3rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.gg-tree-sketch-wrap {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  color: var(--gg-espresso);
+  opacity: 0.88;
+}
+
+/* Split "WHO WE ARE" framed card (inspiration photos/image3.jpg) */
+.gg-who-split {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 460px;
+  border: 1px solid var(--gg-border-strong);
+  overflow: hidden;
+}
+
+@media (max-width: 780px) {
+  .gg-who-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-who-split-img {
+  position: relative;
+  min-height: 280px;
+}
+
+.gg-who-split-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.gg-who-center-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 88%);
+  background: var(--gg-cream);
+  border: 1px solid var(--gg-border-strong);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-lift);
+  z-index: 3;
+}
+
+.gg-who-center-inner {
+  border: 1px solid var(--gg-border);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+/* Founder Profile */
+.gg-founder-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .gg-founder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-founder-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--gg-border-strong);
+}
+
+.gg-founder-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Fabrics Hub Grid & Fabric Subpage */
+.gg-fabrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 980px) {
+  .gg-fabrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .gg-fabrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-fabric-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 280ms var(--ease-editorial), box-shadow 280ms var(--ease-editorial);
+}
+
+.gg-fabric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-editorial);
+}
+
+.gg-fabric-card-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--gg-cream-deep);
+}
+
+.gg-fabric-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-editorial);
+}
+
+.gg-fabric-card:hover .gg-fabric-card-img img {
+  transform: scale(1.06);
+}
+
+.gg-fabric-card-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.gg-fabric-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 780px) {
+  .gg-fabric-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-fabric-panel {
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  padding: 1.75rem;
+}
+
+.gg-fabric-panel ul {
+  margin-top: 0.85rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--gg-muted);
+}
+
+/* Dyes Swatch Grid */
+.gg-dye-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 960px) {
+  .gg-dye-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .gg-dye-swatches {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-dye-card {
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  padding: 1.25rem;
+}
+
+.gg-dye-swatch-block {
+  height: 120px;
+  border: 1px solid var(--gg-border);
+  margin-bottom: 1rem;
+}
+
+/* Impact Comparison Table */
+.gg-impact-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--gg-border-strong);
+  background: var(--gg-cream-soft);
+}
+
+.gg-impact-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.gg-impact-table th,
+.gg-impact-table td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--gg-border);
+}
+
+.gg-impact-table th {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--gg-garden);
+  color: var(--gg-cream);
+}

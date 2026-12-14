@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Contact Us & FAQ Styles
+   - Contact Us inspired by contact us/image1.jpg & image2.jpg (postcard motif)
+   - FAQ inspired by faq questions/image1.jpg (deep botanical olive surface)
+   ========================================================================== */
+
+/* Botanical Moss FAQ Surface (faq questions/image1.jpg) */
+.gg-faq-surface {
+  background-color: var(--gg-garden-moss);
+  background-image:
+    radial-gradient(rgba(241, 239, 231, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(20, 54, 44, 0.15) 1px, transparent 0);
+  background-size: 26px 26px;
+  color: var(--gg-cream);
+  min-height: 80vh;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.gg-faq-container {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.gg-faq-search {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: rgba(241, 239, 231, 0.1);
+  border: 1px solid rgba(241, 239, 231, 0.35);
+  color: var(--gg-cream);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.gg-faq-search::placeholder {
+  color: rgba(241, 239, 231, 0.65);
+}
+
+.gg-faq-list {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(241, 239, 231, 0.35);
+}
+
+.gg-faq-row {
+  border-bottom: 1px solid rgba(241, 239, 231, 0.28);
+}
+
+.gg-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  background: transparent;
+  border: 0;
+  color: var(--gg-cream);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gg-faq-answer {
+  padding-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(241, 239, 231, 0.88);
+}
+
+/* Contact Postcard Layout (contact us/image1.jpg & image2.jpg) */
+.gg-contact-postcard {
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border-strong);
+  padding: 0.6rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.gg-contact-postcard-inner {
+  border: 1px solid var(--gg-border);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 960px) {
+  .gg-contact-postcard-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-contact-divider-col {
+  border-right: 1px dashed var(--gg-border-strong);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 960px) {
+  .gg-contact-divider-col {
+    border-right: 0;
+    border-bottom: 1px dashed var(--gg-border-strong);
+    padding-right: 0;
+    padding-bottom: 2rem;
+  }
+}
+
+.gg-contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 620px) {
+  .gg-contact-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-field-line {
+  width: 100%;
+  padding: 0.7rem 0.25rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gg-border-strong);
+  color: var(--gg-ink);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.gg-field-line:focus {
+  border-bottom-color: var(--gg-tomato);
+}
+
+.gg-field-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gg-garden);
+  margin-bottom: 0.2rem;
+}

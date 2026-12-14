@@ -1,0 +1,345 @@
+/* ==========================================================================
+   Shop Page Styles — Inspired by shop page.docx & shop mockups
+   - "all categories mentioned above in shop page"
+   - "shop by category", "shop by fabrics"
+   - "highlight products in big"
+   - "4 products in one row"
+   - "filters: category, fabrics, pricing"
+   ========================================================================== */
+
+.gg-shop-hero {
+  background: var(--gg-cream);
+  border-bottom: 1px solid var(--gg-border);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.gg-shop-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Big Highlighted Products (2-up monumental showcase) */
+.gg-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 820px) {
+  .gg-highlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-highlight-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border-strong);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 320ms var(--ease-editorial), box-shadow 320ms var(--ease-editorial);
+}
+
+.gg-highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-editorial);
+}
+
+@media (max-width: 560px) {
+  .gg-highlight-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-highlight-img {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--gg-cream-deep);
+}
+
+.gg-highlight-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transition: transform 650ms var(--ease-editorial);
+}
+
+.gg-highlight-card:hover .gg-highlight-img img {
+  transform: scale(1.05);
+}
+
+.gg-highlight-body {
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Filter Toolbar (Category, Fabrics, Pricing) */
+.gg-filter-bar {
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.25rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.gg-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gg-filter-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gg-tomato);
+  min-width: 110px;
+}
+
+.gg-filter-pill {
+  padding: 0.42rem 0.95rem;
+  border: 1px solid var(--gg-border-strong);
+  background: transparent;
+  color: var(--gg-garden);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.gg-filter-pill:hover {
+  border-color: var(--gg-tomato);
+  color: var(--gg-tomato);
+}
+
+.gg-filter-pill[data-active="true"] {
+  background: var(--gg-garden);
+  border-color: var(--gg-garden);
+  color: var(--gg-cream-soft);
+}
+
+/* 4 Products In One Row (shop page.docx specification!) */
+.gg-products-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+@media (max-width: 1120px) {
+  .gg-products-grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .gg-products-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .gg-products-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Product Card */
+.gg-product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  transition: transform 280ms var(--ease-editorial), box-shadow 280ms var(--ease-editorial);
+}
+
+.gg-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.gg-product-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--gg-cream-deep);
+}
+
+.gg-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 650ms var(--ease-editorial), opacity 300ms ease;
+}
+
+.gg-product-card:hover .gg-product-thumb img.gg-img-primary {
+  transform: scale(1.04);
+}
+
+.gg-product-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(248, 247, 242, 0.94);
+  color: var(--gg-garden);
+  border: 1px solid var(--gg-border);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gg-product-quick-add {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gg-garden);
+  color: var(--gg-cream-soft);
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.gg-product-quick-add:hover {
+  background: var(--gg-tomato);
+  transform: scale(1.08);
+}
+
+.gg-product-info {
+  padding: 0.95rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.gg-product-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gg-product-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gg-garden);
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.gg-product-title:hover {
+  color: var(--gg-tomato);
+}
+
+.gg-product-price {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gg-espresso);
+  white-space: nowrap;
+}
+
+.gg-product-fabric {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gg-muted);
+}
+
+.gg-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.gg-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 54, 44, 0.25);
+}
+
+/* Interactive Atelier Hotspot Banner (shop page/image3.jpg inspiration) */
+.gg-atelier-lookbook {
+  position: relative;
+  margin-top: 4rem;
+  overflow: hidden;
+  border: 1px solid var(--gg-border-strong);
+  background: var(--gg-garden-deep);
+  color: var(--gg-cream);
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+@media (max-width: 900px) {
+  .gg-atelier-lookbook {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-atelier-visual {
+  position: relative;
+  min-height: 360px;
+}
+
+.gg-atelier-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.gg-hotspot-btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(13, 38, 31, 0.78);
+  color: var(--gg-cream);
+  border: 1px solid rgba(241, 239, 231, 0.55);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.gg-hotspot-btn:hover,
+.gg-hotspot-btn[data-active="true"] {
+  background: var(--gg-tomato);
+  transform: scale(1.04);
+}

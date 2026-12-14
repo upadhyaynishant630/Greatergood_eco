@@ -1,0 +1,192 @@
+/**
+ * Sustainability Pillar Pages Content:
+ * - About Us (Maitri Patel + Tree Sketch + Who We Are)
+ * - Our Values (Mission, Vision, Sustainability Guidelines)
+ * - Dyes (Natural, Vegetable-Based, Low-Impact & Azo-Free Dyes)
+ * - Impact (Zero Waste, Carbon, Microplastics Table, Compostable Packaging, Chemical & Water)
+ * - Ethical & Factory (SMETA 4-Pillar Audited Facility)
+ */
+
+export const aboutData = {
+  eyebrow: "Our Story & Founder",
+  title: "Fashion That Connects You Back to Nature",
+  whoWeAre: {
+    title: "Who We Are",
+    body: "We established greatergood to give you quality and comfort in a way that makes you feel closer to nature. Our packaging is built to encourage you to take a step towards the greatergood too. We Make in India to support our artisans and craftsmanship, and supply globally to spread awareness on the much needed change.",
+    leftImage: "https://greatergoodeco.com/wp-content/uploads/2026/02/Fabrics-2.jpg",
+    rightImage: "https://greatergoodeco.com/wp-content/uploads/2026/02/Zero-waste.jpg",
+  },
+  founder: {
+    name: "Maitri Patel",
+    role: "Founder & Visionary, greatergood",
+    photo: "https://greatergoodeco.com/wp-content/uploads/2025/03/Maitri.jpg",
+    paragraphs: [
+      "Maitri Patel is the creative force behind greatergood, a purpose-driven lifestyle brand redefining sustainable fashion with elegance, simplicity, and soul. A BCom graduate with a degree in fashion design, Maitri combines her business acumen with her artistic sensibility to create a brand that inspires mindful living.",
+      "Her journey began with a powerful realization: sustainability doesn't have to be boring or restrictive. Disheartened by the rise of fast fashion and the shallow claims of 'sustainable' brands relying on conventional cotton, Maitri envisioned a better way — fashion that educates, empowers, and evolves. Guided by a passion for the planet and a commitment to authenticity, she embraced plant-based fabrics, ethical production practices, and zero-waste design principles.",
+      "At the heart of her vision is a deep respect for craftsmanship and community. By championing local talent and resources, greatergood proudly showcases India's textile heritage on a global stage, proving that fashion made with care and integrity resonates worldwide.",
+    ],
+  },
+  wearYourValues: {
+    title: "Wear Your Values",
+    body: "Clothes are more than fabric; they're how we express who we are. greatergood gives you the power to align your style with your soul, proving that fashion can be an act of love — for yourself, for others, and for the planet.",
+  },
+};
+
+export const valuesData = {
+  eyebrow: "Our Values & Guidelines",
+  title: "Wear Better, Spend Better, Breathe Better, Feel Better.",
+  lead: "greatergood is a fashion brand, but our main intent is the message we wish to spread to you. We encourage consumers and supply-chain partners alike to embrace their truest self, take inspiration from nature, and protect the blessed resources provided by Mother Earth.",
+  heroImage:
+    "https://greatergoodeco.com/wp-content/uploads/2026/02/Wear-the-Future-Built-to-Last.-Made-Sustainably.jpg",
+  missions: [
+    "To craft fashion that blends timeless design with mindful practices, creating pieces that are stylish, versatile, and rooted in sustainability.",
+    "To champion planet-positive choices by using certified plant-based fabrics, azo-free dyes, and zero-waste processes, reducing our collective ecological footprint.",
+    "To empower local artisans and communities in India, fostering inclusivity and building a transparent, ethical supply chain.",
+    "To inspire a lifestyle of mindful living where every choice reflects care for the planet, people, and future generations.",
+    "To make sustainability personal, elegant, and effortless — proving conscious living is impactful and enjoyable.",
+  ],
+  guidelines: [
+    { title: "Transparency", desc: "Full traceability in our supply chain and honest communication without greenwashing." },
+    { title: "Anti-Racism & Ethical HR", desc: "Fair wages, safe workplaces, and dignity across all human resources and craft communities." },
+    { title: "No Toxic Substances", desc: "Strict avoidance of heavy metals, formaldehyde, and carcinogenic AZO compounds." },
+    { title: "Reduced Water & Energy", desc: "Closed-loop cellulose processing, rain-fed crops, and handloom zero-electricity weaving." },
+    { title: "Sustainable Fabrics & Dyes", desc: "100% plant-based and ahimsa natural fibres paired with botanical and low-impact dyes." },
+    { title: "Zero-Waste Production", desc: "Puzzle-fit zero-waste pattern cutting and leftover fabric packaging pouches." },
+    { title: "Compostable Packaging", desc: "Cornstarch, seed paper, and upcycled cloth packaging that returns safely to soil." },
+    { title: "Giving Back", desc: "Commitment to 1% for Planet Earth and supporting rural artisan livelihoods." },
+  ],
+};
+
+export const dyesData = {
+  eyebrow: "Non-Toxic Coloration",
+  title: "Natural, Vegetable-Based & Azo-Free Dyes",
+  lead: "Conventional textile dyeing is one of the largest sources of industrial freshwater pollution globally. At greatergood, every colour begins with skin safety and clean water stewardship.",
+  pillars: [
+    {
+      title: "100% AZO-Free Certification",
+      body: "We strictly ban synthetic AZO dyes that can cleave into harmful aromatic amines. Every dye house we partner with adheres to GOTS and EU REACH restricted substance lists.",
+    },
+    {
+      title: "Botanical & Vegetable Dye Baths",
+      body: "Across our artisanal capsules, pigments are extracted from natural indigo leaves, madder root, pomegranate rind, turmeric, myrobalan, and iron mordants.",
+    },
+    {
+      title: "Closed-Loop Water & Low-Temperature Baths",
+      body: "Using low-impact reactive and natural dyes cuts water heating energy, eliminates heavy metal runoff, and preserves the breathability of plant fibres.",
+    },
+  ],
+  swatches: [
+    {
+      name: "Botanical Garden",
+      pantone: "PANTONE 19-5220 TCX",
+      hex: "#14362C",
+      source: "Deep Indigo + Myrobalan Over-dye",
+      note: "Rich forest undertone used across our bamboo & hemp tailoring.",
+    },
+    {
+      name: "Sun-Dried Tomato",
+      pantone: "PANTONE 19-1531 TCX",
+      hex: "#742A27",
+      source: "Madder Root (Rubia cordifolia) + Alum",
+      note: "Warm earthen terracotta-burgundy inspired by heritage Indian dye vats.",
+    },
+    {
+      name: "Cannoli Cream",
+      pantone: "PANTONE 11-4302 TCX",
+      hex: "#F1EFE7",
+      source: "Undyed Raw Kala Cotton & Scoured Hemp",
+      note: "Zero-dye natural ecru requiring minimal water and zero pigments.",
+    },
+    {
+      name: "Sage & Olive Earth",
+      pantone: "PANTONE 16-0220 TCX",
+      hex: "#7E8C75",
+      source: "Pomegranate Rind + Natural Iron",
+      note: "Soft muted botanical sage applied in small-batch cold dye baths.",
+    },
+  ],
+};
+
+export const impactData = {
+  eyebrow: "Measurable Footprint",
+  title: "Our Impact: Zero-Waste, Microplastic-Free & Circular",
+  lead: "Sustainability is not a surface layer — it shapes our pattern cutting, energy consumption, packaging, dye chemistry, and end-of-life soil compostability.",
+  zeroWaste: {
+    title: "Zero-Waste Pattern Cutting",
+    summary:
+      "Traditional pattern making wastes 10–30% of fabric on the cutting table. Our zero-waste pattern approach interlocks garment pieces like puzzle components so entire fabric widths are utilized, and remaining offcuts become reusable cloth packaging pouches.",
+    points: [
+      "Digital marker optimization reducing cutting-room scrap toward 0%",
+      "Mono-material garments avoiding synthetic blends that block recycling",
+      "Modular, repairable silhouettes engineered for multi-decade wear",
+    ],
+    image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Zero-waste.jpg",
+  },
+  microplastics: {
+    title: "Zero Microplastic Shedding",
+    lead: "One load of synthetic polyester laundry can release up to 700,000 plastic microfibers into wastewater. Plant-based and protein fibres shed zero synthetic plastics and biodegrade safely.",
+    table: [
+      { area: "Marine Pollution", impact: "Synthetic microplastics harm marine ecosystems and enter the human food chain." },
+      { area: "Human Health", impact: "Microplastic particles have been detected in drinking water, seafood, and lungs." },
+      { area: "Soil Pollution", impact: "Non-biodegradable fibres accumulate in agricultural soil via biosolids." },
+      { area: "Animal Welfare", impact: "Ingested by wildlife, disrupting habitats and biodiversity." },
+    ],
+  },
+  packaging: {
+    title: "Packaging Made to Disappear",
+    body: "greatergood uses compostable cornstarch mailers, plantable seed paper hangtags, and upcycled leftover fabric pouches — turning shipping waste into organic nourishment.",
+    image: "https://greatergoodeco.com/wp-content/uploads/2026/02/packaging.jpg",
+    highlights: [
+      "Low carbon footprint made from renewable crops instead of fossil fuels",
+      "Breaks down safely without chemical leaching or microplastic residue",
+      "Enriches soil with organic matter under home or industrial composting",
+    ],
+  },
+};
+
+export const ethicalFactoryData = {
+  eyebrow: "People & Governance",
+  title: "Ethical Manufacturing & SMETA 4-Pillar Audited Factory",
+  lead: "Our collections are brought to life in a SMETA 4-Pillar audited manufacturing facility in India, ensuring every stage aligns with global standards for worker welfare, fair living wages, safety, and operational integrity.",
+  images: [
+    "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-1.jpg",
+    "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-2.jpg",
+    "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-4.jpg",
+  ],
+  pillars: [
+    {
+      title: "Labour Standards",
+      bullets: [
+        "Freely chosen employment with written contracts and documented worker rights",
+        "Fair living wages, transparent payroll, and regulated working hours",
+        "Zero tolerance for child labour, forced labour, or harassment",
+        "Active encouragement of female artisan leadership and rural craft employment",
+      ],
+    },
+    {
+      title: "Health & Safety",
+      bullets: [
+        "Proper ventilation, ergonomic workstations, and natural daylighting",
+        "Fire safety equipment, clear exits, and regular emergency drills",
+        "Access to clean potable drinking water and on-site first aid",
+        "Machine needle guards, electrical safety, and non-toxic chemical handling",
+      ],
+    },
+    {
+      title: "Environmental Responsibility",
+      bullets: [
+        "High-efficiency servo motors and 100% LED facility lighting",
+        "Locally sourced Indian textiles shortening freight distances",
+        "Structured textile scrap segregation and upcycled cloth packaging",
+      ],
+    },
+    {
+      title: "Business Ethics",
+      bullets: [
+        "Anti-bribery and anti-corruption governance",
+        "Confidential worker grievance channels without retaliation",
+        "Full compliance with Indian labour and international trade law",
+      ],
+    },
+  ],
+};

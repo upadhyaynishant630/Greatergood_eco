@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Certifications Hub & Individual Certificate Subpages Styles
+   ========================================================================== */
+
+.gg-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+  .gg-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .gg-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-pillar-card {
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border-strong);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.gg-cert-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 820px) {
+  .gg-cert-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-cert-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 240ms var(--ease-editorial), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.gg-cert-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gg-tomato);
+  box-shadow: var(--shadow-editorial);
+}
+
+.gg-cert-detail-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .gg-cert-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-cert-sidebar {
+  position: sticky;
+  top: 96px;
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  padding: 1.25rem;
+}
+
+.gg-cert-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--gg-border);
+  text-decoration: none;
+  color: var(--gg-garden);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.gg-cert-nav-link[data-active="true"],
+.gg-cert-nav-link:hover {
+  color: var(--gg-tomato);
+  background: var(--gg-cream);
+}
+
+.gg-guarantee-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .gg-guarantee-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-guarantee-box {
+  padding: 1.5rem;
+  border: 1px solid var(--gg-border);
+  background: var(--gg-cream-soft);
+}
+
+.gg-guarantee-box--limit {
+  background: var(--gg-tomato-soft);
+  border-color: rgba(116, 42, 39, 0.25);
+}

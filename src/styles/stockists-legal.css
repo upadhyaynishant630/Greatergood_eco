@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Stockists & Legal / Policy Pages Styles
+   ========================================================================== */
+
+.gg-stockists-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 780px) {
+  .gg-stockists-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gg-stockist-card {
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border-strong);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 240ms var(--ease-editorial), box-shadow 240ms ease;
+}
+
+.gg-stockist-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-editorial);
+}
+
+.gg-legal-doc {
+  max-width: 82ch;
+  margin-inline: auto;
+  background: var(--gg-cream-soft);
+  border: 1px solid var(--gg-border);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.gg-legal-doc h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--gg-garden);
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.gg-legal-doc p,
+.gg-legal-doc li {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: var(--gg-muted);
+}
