@@ -45,219 +45,572 @@
    1. EDITORIAL HERO
    ========================================================================== */
 
+
+/* ==========================================================
+   GREATERGOOD ECO
+   PREMIUM EDITORIAL HERO BANNER
+   DESKTOP / LAPTOP / TABLET / MOBILE
+========================================================== */
+
 .gg-home-hero {
+  --hero-green: #153c30;
+  --hero-green-dark: #09251d;
+  --hero-cream: #f1efe7;
+  --hero-white: #f8f5ec;
+  --hero-pink: #e8c5bf;
+  --hero-muted: #68766b;
+  --hero-border: #dedbd1;
+
   position: relative;
+  isolation: isolate;
+
   display: grid;
   align-items: center;
+
   width: 100%;
-  min-height: clamp(600px, 86vh, 900px);
-  min-height: clamp(600px, 86svh, 900px);
+  min-height: clamp(
+    620px,
+    calc(100svh - var(--gg-header-height, 76px)),
+    900px
+  );
+
   overflow: hidden;
-  background: var(--gg-garden-deep, #153c30);
-  color: var(--gg-cream, #f1efe7);
+
+  background: var(--hero-green);
+  color: var(--hero-cream);
 }
+
+
+/* ==========================================================
+   01. BACKGROUND IMAGE
+========================================================== */
 
 .gg-home-hero-media {
   position: absolute;
   inset: 0;
   z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
   overflow: hidden;
-  background: var(--gg-garden-deep, #153c30);
+  background: var(--hero-green);
+}
+
+.gg-home-hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .gg-home-hero-media img {
+  display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
-  object-position: center 32%;
-  filter: saturate(0.94) contrast(1.05) brightness(0.88);
-  transform: scale(1.035);
-  transition: transform 1.2s cubic-bezier(0.2, 0.65, 0.3, 1), filter 1s ease;
-  will-change: transform;
+  object-position: center 42%;
+
+  filter:
+    saturate(0.93)
+    contrast(1.06)
+    brightness(0.83);
+
+  transform: scale(1.025);
+
+  transition:
+    transform 1.3s cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 800ms ease;
 }
+
+
+/* ==========================================================
+   02. PREMIUM BACKGROUND OVERLAY
+========================================================== */
 
 .gg-home-hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
+
   pointer-events: none;
+
   background:
-    linear-gradient(90deg,
-      rgba(9, 31, 24, 0.91) 0%,
-      rgba(13, 42, 32, 0.79) 35%,
-      rgba(17, 48, 37, 0.48) 68%,
-      rgba(17, 48, 37, 0.19) 100%),
-    linear-gradient(0deg,
-      rgba(8, 29, 23, 0.74) 0%,
-      rgba(8, 29, 23, 0.10) 48%,
-      rgba(8, 29, 23, 0.13) 100%),
-    radial-gradient(circle at 78% 44%, rgba(223, 190, 151, 0.11), transparent 43%);
+
+    /* Left side readability */
+    linear-gradient(
+      90deg,
+      rgba(7, 27, 21, 0.95) 0%,
+      rgba(11, 36, 27, 0.88) 28%,
+      rgba(15, 44, 33, 0.68) 55%,
+      rgba(17, 46, 35, 0.34) 100%
+    ),
+
+    /* Bottom depth */
+    linear-gradient(
+      0deg,
+      rgba(7, 25, 19, 0.75) 0%,
+      rgba(7, 25, 19, 0.12) 45%,
+      rgba(7, 25, 19, 0.16) 100%
+    ),
+
+    /* Soft warm light */
+    radial-gradient(
+      circle at 78% 40%,
+      rgba(232, 197, 191, 0.13),
+      transparent 43%
+    );
 }
 
-.gg-home-hero-content {
+
+/* ==========================================================
+   03. MAIN CONTENT LAYOUT
+========================================================== */
+
+.gg-home-hero .gg-home-hero-content {
   position: relative;
   z-index: 2;
+
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.68fr);
-  align-items: end;
-  gap: clamp(2rem, 4.5vw, 4.75rem);
-  width: min(100% - 3rem, 1280px);
+
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(280px, 0.72fr);
+
+  align-items: center;
+
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+
+  width: min(1280px, calc(100% - 80px));
+  max-width: 1280px;
+
   margin-inline: auto;
-  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  padding: clamp(3.5rem, 6vh, 5.5rem) 0;
 }
 
 .gg-home-hero-content > * {
   min-width: 0;
 }
 
+
+/* ==========================================================
+   04. LEFT SIDE CONTENT
+========================================================== */
+
+.gg-hero-copy {
+  width: 100%;
+  max-width: 780px;
+  min-width: 0;
+}
+
+
+/* ==========================================================
+   05. BRAND TAGS
+========================================================== */
+
 .gg-hero-tags {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0 0 clamp(1.15rem, 2.2vw, 1.8rem);
-  animation: ggHomeFadeUp 700ms 80ms both;
+
+  gap: 0.65rem;
+
+  margin: 0 0 clamp(1.5rem, 2.5vw, 2rem);
+
+  animation: ggHeroReveal 800ms 100ms both;
 }
 
 .gg-hero-tag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
-  padding: 0.42rem 0.85rem;
+
+  min-height: 33px;
+  padding: 0.43rem 0.95rem;
+
   border: 1px solid rgba(241, 239, 231, 0.34);
-  border-radius: 999px;
-  background: rgba(241, 239, 231, 0.09);
-  color: var(--gg-cream, #f1efe7);
+  border-radius: 100px;
+
+  background: rgba(241, 239, 231, 0.08);
+
+  color: var(--hero-cream);
+
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 700;
+
   letter-spacing: 0.13em;
-  line-height: 1.35;
+  line-height: 1.3;
   text-transform: uppercase;
+
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: background 250ms ease, border-color 250ms ease, transform 250ms ease;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
 }
+
+@media (hover: hover) {
+  .gg-hero-tag:hover {
+    background: rgba(241, 239, 231, 0.17);
+    border-color: rgba(241, 239, 231, 0.65);
+    transform: translateY(-2px);
+  }
+}
+
+
+/* ==========================================================
+   06. MAIN HERO TYPOGRAPHY
+========================================================== */
 
 .gg-hero-title {
-  max-width: 850px;
+  display: block;
+
+  max-width: 780px;
+  width: 100%;
+
   margin: 0;
-  color: var(--gg-cream-soft, #f7f3e9);
+
+  color: var(--hero-white);
+
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(3rem, 6.2vw, 6rem);
+  font-size: clamp(3.5rem, 6vw, 5.9rem);
+
   font-weight: 500;
-  line-height: 0.99;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+
+  letter-spacing: -0.055em;
+
   text-wrap: balance;
-  overflow-wrap: anywhere;
-  animation: ggHomeFadeUp 850ms 160ms both;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
-.gg-hero-title em {
-  color: #e8c5bf;
+/* Main heading lines */
+
+.gg-hero-title-line {
+  display: block;
+  width: 100%;
+
+  animation: ggHeroReveal 900ms 170ms both;
+}
+
+/* Second heading line */
+
+.gg-hero-title-second {
+  margin-top: 0.04em;
+
+  animation-delay: 270ms;
+}
+
+/* Highlighted words */
+
+.gg-hero-title-line em {
+  color: var(--hero-pink);
+
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.035em;
+
+  letter-spacing: -0.045em;
 }
 
-.gg-hero-lead {
-  max-width: 590px;
-  margin: clamp(1.1rem, 2vw, 1.65rem) 0 0;
-  color: rgba(247, 245, 237, 0.91);
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: clamp(1.04rem, 1.4vw, 1.27rem);
+/* Supporting headline */
+
+.gg-hero-title-note {
+  display: block;
+
+  max-width: 28ch;
+
+  margin-top: clamp(0.85rem, 1.5vw, 1.15rem);
+
+  color: rgba(248, 245, 236, 0.91);
+
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.5rem, 2.35vw, 2.25rem);
+
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.25;
+
+  letter-spacing: -0.025em;
+
   text-wrap: pretty;
-  animation: ggHomeFadeUp 850ms 240ms both;
+  overflow-wrap: anywhere;
+
+  animation: ggHeroReveal 900ms 350ms both;
 }
+
+.gg-hero-title-note em {
+  color: var(--hero-pink);
+  font-style: italic;
+  font-weight: 400;
+}
+
+
+/* ==========================================================
+   07. DESCRIPTION
+========================================================== */
+
+.gg-hero-lead {
+  max-width: 54ch;
+
+  margin: clamp(1.2rem, 2vw, 1.6rem) 0 0;
+
+  color: rgba(248, 245, 236, 0.88);
+
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+
+  font-weight: 400;
+  line-height: 1.8;
+
+  letter-spacing: 0.005em;
+
+  text-wrap: pretty;
+
+  animation: ggHeroReveal 900ms 430ms both;
+}
+
+
+/* ==========================================================
+   08. CTA BUTTONS
+========================================================== */
 
 .gg-hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+
   gap: 0.85rem;
-  margin-top: clamp(1.6rem, 2.8vw, 2.35rem);
-  animation: ggHomeFadeUp 850ms 320ms both;
+
+  margin-top: clamp(1.8rem, 3vw, 2.35rem);
+
+  animation: ggHeroReveal 900ms 520ms both;
 }
 
-.gg-hero-actions > a,
-.gg-hero-actions > button {
+.gg-hero-actions > a {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 51px;
+
+  gap: 0.65rem;
+
+  min-height: 53px;
   max-width: 100%;
-  padding: 0.82rem 1.45rem;
-  border-radius: 999px;
+
+  padding: 0.9rem 1.45rem;
+
+  border: 1px solid transparent;
+  border-radius: 100px;
+
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
+
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
+
   overflow-wrap: anywhere;
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+
   cursor: pointer;
-  transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease, border-color 250ms ease;
 }
+
+
+/* Primary button */
+
+.gg-hero-actions > .gg-hero-primary-btn {
+  background: var(--hero-cream);
+  border-color: var(--hero-cream);
+
+  color: var(--hero-green);
+
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+}
+
+.gg-hero-primary-btn svg {
+  flex-shrink: 0;
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .gg-hero-primary-btn:hover {
+    background: #ffffff;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+
+    transform: translateY(-3px);
+  }
+
+  .gg-hero-primary-btn:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+
+/* Secondary button */
+
+.gg-hero-actions > .gg-hero-secondary-btn {
+  background: rgba(241, 239, 231, 0.07);
+
+  border-color: rgba(241, 239, 231, 0.55);
+
+  color: var(--hero-white);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.gg-hero-secondary-btn svg {
+  flex-shrink: 0;
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .gg-hero-secondary-btn:hover {
+    background: rgba(241, 239, 231, 0.16);
+
+    border-color: var(--hero-cream);
+
+    transform: translateY(-3px);
+  }
+
+  .gg-hero-secondary-btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+
+/* Keyboard accessibility */
+
+.gg-hero-actions a:focus-visible {
+  outline: 3px solid var(--hero-pink);
+  outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   09. FLOATING INFORMATION CARD
+========================================================== */
 
 .gg-hero-floating-card {
   position: relative;
+
   justify-self: end;
-  align-self: end;
+  align-self: center;
+
   width: 100%;
-  max-width: 370px;
+  max-width: 375px;
+
   min-width: 0;
-  padding: clamp(1.35rem, 2.4vw, 1.9rem);
+
+  padding: clamp(1.6rem, 2.5vw, 2.1rem);
+
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  border-radius: 20px;
-  background: rgba(248, 246, 238, 0.95);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+
+  background: rgba(248, 246, 238, 0.96);
+
   color: var(--gg-garden, #244a3b);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.19), 0 3px 12px rgba(0, 0, 0, 0.07);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  animation: ggHomeFadeUp 900ms 380ms both;
-  transition: transform 350ms ease, box-shadow 350ms ease;
+
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.20),
+    0 5px 15px rgba(0, 0, 0, 0.08);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  animation: ggHeroReveal 1000ms 450ms both;
+
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease;
 }
+
+
+/* Decorative gradient border */
 
 .gg-hero-floating-card::before {
   content: "";
+
   position: absolute;
   top: 0;
   left: 0;
+
   width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--gg-tomato, #bd6658), #d6ad82, #728e6c);
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #bd6658 0%,
+    #d6ad82 50%,
+    #728e6c 100%
+  );
 }
 
-.gg-hero-floating-card h2,
-.gg-hero-floating-card h3 {
-  margin: 0 0 0.65rem;
+
+/* Card heading */
+
+.gg-hero-card-title {
+  margin: 0.7rem 0 0;
+
   color: var(--gg-garden, #244a3b);
+
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-size: clamp(1.55rem, 2.1vw, 1.9rem);
+
   font-weight: 500;
   line-height: 1.2;
+
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.gg-hero-floating-card p {
-  margin: 0.4rem 0 0;
-  color: var(--gg-muted, #66746a);
-  font-size: 0.94rem;
-  line-height: 1.65;
+
+/* Card description */
+
+.gg-hero-card-copy {
+  margin: 0.75rem 0 0;
+
+  color: var(--hero-muted);
+
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1rem;
+
+  font-weight: 400;
+  line-height: 1.7;
+
+  text-wrap: pretty;
 }
+
+
+/* ==========================================================
+   10. STATISTICS
+========================================================== */
 
 .gg-hero-stat-row {
   display: grid;
+
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin-top: 1.25rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--gg-border, #dedbd1);
+
+  gap: 0.7rem;
+
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+
+  border-top: 1px solid var(--hero-border);
 }
 
 .gg-hero-stat-row > div {
@@ -266,30 +619,425 @@
 
 .gg-hero-stat-row strong {
   display: block;
-  margin-bottom: 0.3rem;
-  color: var(--gg-tomato, #bd6658);
+
+  margin-bottom: 0.35rem;
+
+  color: #bd6658;
+
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+
   font-weight: 600;
   line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
 .gg-hero-stat-row span {
   display: block;
-  color: var(--gg-muted, #66746a);
+
+  color: var(--hero-muted);
+
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.62rem;
+
   font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: 0.055em;
+
+  line-height: 1.5;
+  letter-spacing: 0.045em;
+
   text-transform: uppercase;
+
   overflow-wrap: anywhere;
 }
 
-@keyframes ggHomeFadeUp {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+
+/* ==========================================================
+   11. REVEAL ANIMATION
+========================================================== */
+
+@keyframes ggHeroReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
+
+
+/* ==========================================================
+   12. LARGE LAPTOPS
+========================================================== */
+
+@media (max-width: 1200px) {
+
+  .gg-home-hero .gg-home-hero-content {
+    width: calc(100% - 64px);
+
+    grid-template-columns:
+      minmax(0, 1.18fr)
+      minmax(260px, 0.75fr);
+
+    gap: 2.75rem;
+  }
+
+  .gg-hero-title {
+    font-size: clamp(3.2rem, 6vw, 5.2rem);
+  }
+
+  .gg-hero-floating-card {
+    max-width: 350px;
+  }
+
+}
+
+
+/* ==========================================================
+   13. TABLET LAYOUT
+========================================================== */
+
+@media (max-width: 900px) {
+
+  .gg-home-hero {
+    min-height: auto;
+  }
+
+  .gg-home-hero .gg-home-hero-content {
+    width: min(720px, calc(100% - 64px));
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 2.75rem;
+
+    padding-block: 5.5rem;
+  }
+
+  .gg-hero-copy {
+    max-width: 720px;
+  }
+
+  .gg-hero-title {
+    font-size: clamp(3.7rem, 8vw, 5.5rem);
+  }
+
+  .gg-hero-title-note {
+    font-size: clamp(1.55rem, 3vw, 2rem);
+  }
+
+  .gg-hero-lead {
+    max-width: 600px;
+  }
+
+  .gg-hero-floating-card {
+    justify-self: start;
+
+    max-width: 470px;
+  }
+
+  .gg-home-hero-scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(7, 27, 21, 0.93),
+        rgba(11, 36, 27, 0.76)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(7, 25, 19, 0.75),
+        transparent
+      );
+  }
+
+}
+
+
+/* ==========================================================
+   14. MOBILE
+========================================================== */
+
+@media (max-width: 600px) {
+
+  .gg-home-hero {
+    min-height: 0;
+    min-height: max(
+      690px,
+      calc(100svh - var(--gg-header-height, 76px))
+    );
+
+    align-items: center;
+  }
+
+  .gg-home-hero-media img {
+    object-position: 58% center;
+
+    filter:
+      saturate(0.90)
+      contrast(1.05)
+      brightness(0.74);
+  }
+
+  .gg-home-hero .gg-home-hero-content {
+    width: calc(100% - 38px);
+    max-width: 440px;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 2.2rem;
+
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  /* Tags */
+
+  .gg-hero-tags {
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .gg-hero-tag {
+    min-height: 30px;
+
+    padding: 0.38rem 0.72rem;
+
+    font-size: 0.57rem;
+    letter-spacing: 0.09em;
+  }
+
+  /* Main heading */
+
+  .gg-hero-title {
+    max-width: 100%;
+
+    font-size: clamp(2.65rem, 10.5vw, 3.8rem);
+
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+  }
+
+  .gg-hero-title-line em {
+    letter-spacing: -0.04em;
+  }
+
+  /* Supporting headline */
+
+  .gg-hero-title-note {
+    max-width: 100%;
+
+    margin-top: 0.8rem;
+
+    font-size: clamp(1.3rem, 5.5vw, 1.65rem);
+
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  /* Description */
+
+  .gg-hero-lead {
+    max-width: 100%;
+
+    margin-top: 1.1rem;
+
+    font-size: 0.97rem;
+    line-height: 1.7;
+  }
+
+  /* Buttons */
+
+  .gg-hero-actions {
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+  }
+
+  .gg-hero-actions > a {
+    min-height: 49px;
+
+    padding: 0.8rem 1.05rem;
+
+    font-size: 0.76rem;
+  }
+
+  /* Card */
+
+  .gg-hero-floating-card {
+    justify-self: stretch;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 1.4rem;
+
+    border-radius: 19px;
+  }
+
+  .gg-hero-card-title {
+    font-size: 1.5rem;
+  }
+
+  .gg-hero-card-copy {
+    font-size: 0.91rem;
+    line-height: 1.65;
+  }
+
+  /* Stats */
+
+  .gg-hero-stat-row {
+    gap: 0.45rem;
+
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+  }
+
+  .gg-hero-stat-row strong {
+    font-size: clamp(1.2rem, 5vw, 1.55rem);
+  }
+
+  .gg-hero-stat-row span {
+    font-size: 0.56rem;
+    letter-spacing: 0.025em;
+  }
+
+  /* Mobile overlay */
+
+  .gg-home-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 27, 21, 0.82) 0%,
+        rgba(7, 27, 21, 0.87) 48%,
+        rgba(7, 27, 21, 0.96) 100%
+      ),
+      radial-gradient(
+        circle at 75% 15%,
+        rgba(232, 197, 191, 0.13),
+        transparent 46%
+      );
+  }
+
+}
+
+
+/* ==========================================================
+   15. EXTRA SMALL MOBILE
+========================================================== */
+
+@media (max-width: 380px) {
+
+  .gg-home-hero .gg-home-hero-content {
+    width: calc(100% - 30px);
+
+    gap: 1.8rem;
+
+    padding-block: 4rem 3rem;
+  }
+
+  .gg-hero-title {
+    font-size: clamp(2.5rem, 10.5vw, 3.1rem);
+  }
+
+  .gg-hero-title-note {
+    font-size: 1.28rem;
+  }
+
+  .gg-hero-lead {
+    font-size: 0.91rem;
+  }
+
+  .gg-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .gg-hero-actions > a {
+    width: 100%;
+  }
+
+  .gg-hero-floating-card {
+    padding: 1.2rem;
+  }
+
+  .gg-hero-stat-row {
+    gap: 0.35rem;
+  }
+
+  .gg-hero-stat-row span {
+    font-size: 0.52rem;
+  }
+
+}
+
+
+/* ==========================================================
+   16. SHORT DESKTOP SCREENS
+========================================================== */
+
+@media (min-width: 901px) and (max-height: 760px) {
+
+  .gg-home-hero {
+    min-height: 620px;
+  }
+
+  .gg-home-hero .gg-home-hero-content {
+    padding-block: 3rem;
+    gap: 2.5rem;
+  }
+
+  .gg-hero-title {
+    font-size: clamp(3.1rem, 5vw, 4.8rem);
+  }
+
+  .gg-hero-title-note {
+    margin-top: 0.7rem;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+  }
+
+  .gg-hero-lead {
+    margin-top: 1rem;
+    line-height: 1.65;
+  }
+
+  .gg-hero-actions {
+    margin-top: 1.5rem;
+  }
+
+  .gg-hero-floating-card {
+    padding: 1.4rem;
+  }
+
+  .gg-hero-stat-row {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+  }
+
+}
+
+
+/* ==========================================================
+   17. ACCESSIBILITY — REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gg-home-hero *,
+  .gg-home-hero *::before,
+  .gg-home-hero *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .gg-home-hero-media img {
+    transform: none;
+  }
+
+}
+
 
 /* ========================================================================== 
    2. SHOP CATEGORIES

@@ -31,79 +31,115 @@ export function HomePage() {
 
   return (
     <div className="gg-paper-texture">
-      {/* 1. EDITORIAL BANNER (homepage.docx & homepage/image4.jpg) */}
-      <section className="gg-home-hero">
-        <div className="gg-home-hero-media">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={homeBanner.mobileImage} />
-            <img
-              src={homeBanner.desktopImage}
-              alt="greatergood eco — Ethical, Sustainable, Plant-Based Fashion"
-            />
-          </picture>
-        </div>
-        <div className="gg-home-hero-scrim" />
+     
+{/* 1. PREMIUM EDITORIAL HOME HERO */}
 
-        <div className="gg-container gg-home-hero-content">
-          <div>
-            <div className="gg-hero-tags">
-              <span className="gg-hero-tag">Ethical</span>
-              <span className="gg-hero-tag">Sustainable</span>
-              <span className="gg-hero-tag">Plant-Based</span>
-            </div>
+<section className="gg-home-hero" aria-labelledby="gg-home-hero-title">
 
-            <h1 className="gg-hero-title">
-              greatergood has a Mission.
-              <br />
-              <em>And It&apos;s {homeBanner.headlineEmphasis}</em>
-            </h1>
+  {/* Background image */}
+  <div className="gg-home-hero-media">
+    <picture>
+      <source
+        media="(max-width: 767px)"
+        srcSet={homeBanner.mobileImage}
+      />
+      <img
+        src={homeBanner.desktopImage}
+        alt="Greatergood Eco — Ethical, Sustainable, Plant-Based Fashion"
+        fetchPriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
 
-            <p className="gg-hero-lead">{homeBanner.lead}</p>
+  {/* Background overlay */}
+  <div className="gg-home-hero-scrim" aria-hidden="true" />
 
-            <div className="gg-hero-actions">
-              <Link to="/shop" className="gg-btn gg-btn-tomato">
-                Shop Wholesale Catalog <ArrowRight size={15} />
-              </Link>
-              <Link to="/private-label" className="gg-btn gg-btn-outline-light">
-                Private Label Manufacturing
-              </Link>
-            </div>
+  {/* Main hero content */}
+  <div className="gg-container gg-home-hero-content">
+
+    {/* LEFT: Main heading and content */}
+    <div className="gg-hero-copy">
+
+      {/* Brand values */}
+      <div className="gg-hero-tags">
+        <span className="gg-hero-tag">Ethical</span>
+        <span className="gg-hero-tag">Sustainable</span>
+        <span className="gg-hero-tag">Plant-Based</span>
+      </div>
+
+      {/* Main heading */}
+      <h1 className="gg-hero-title" id="gg-home-hero-title">
+
+        <span className="gg-hero-title-line">
+          greatergood
+        </span>
+
+        <span className="gg-hero-title-line gg-hero-title-second">
+          has a <em>Mission.</em>
+        </span>
+
+        <span className="gg-hero-title-note">
+          And it's <em>{homeBanner.headlineEmphasis}</em>
+        </span>
+
+      </h1>
+
+      {/* Description */}
+      <p className="gg-hero-lead">
+        {homeBanner.lead}
+      </p>
+
+      {/* CTA buttons */}
+      <div className="gg-hero-actions">
+
+        <Link to="/shop" className="gg-hero-primary-btn">
+          Shop Wholesale Catalog
+          <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+
+        <Link to="/private-label" className="gg-hero-secondary-btn">
+          Private Label Manufacturing
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+
+      </div>
+
+    </div>
+
+    {/* RIGHT: Floating information card */}
+    <aside className="gg-hero-floating-card">
+
+      <span className="gg-eyebrow">
+        {homeBanner.floatingCard.eyebrow}
+      </span>
+
+      <h2 className="gg-hero-card-title">
+        {homeBanner.floatingCard.title}
+      </h2>
+
+      <p className="gg-hero-card-copy">
+        {homeBanner.floatingCard.copy}
+      </p>
+
+      {/* Statistics */}
+      <div className="gg-hero-stat-row">
+
+        {homeBanner.floatingCard.stats.map((st) => (
+          <div key={st.label}>
+            <strong>{st.value}</strong>
+            <span>{st.label}</span>
           </div>
+        ))}
 
-          <aside className="gg-hero-floating-card">
-            <span className="gg-eyebrow">{homeBanner.floatingCard.eyebrow}</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "1.65rem",
-                marginTop: "0.45rem",
-                color: "var(--gg-garden)",
-              }}
-            >
-              {homeBanner.floatingCard.title}
-            </h2>
-            <p
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "1.02rem",
-                lineHeight: 1.55,
-                color: "var(--gg-muted)",
-                marginTop: "0.45rem",
-              }}
-            >
-              {homeBanner.floatingCard.copy}
-            </p>
-            <div className="gg-hero-stat-row">
-              {homeBanner.floatingCard.stats.map((st) => (
-                <div key={st.label}>
-                  <strong>{st.value}</strong>
-                  <span>{st.label}</span>
-                </div>
-              ))}
-            </div>
-          </aside>
-        </div>
-      </section>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
 
       {/* 2. SHOP CATEGORIES (homepage.docx) */}
       <section className="gg-section">
