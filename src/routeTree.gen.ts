@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DyesRouteImport } from './routes/dyes'
 import { Route as EthicalRouteImport } from './routes/ethical'
+import { Route as ExpertRouteImport } from './routes/expert'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as OurValuesRouteImport } from './routes/our-values'
@@ -54,6 +55,11 @@ const DyesRoute = DyesRouteImport.update({
 const EthicalRoute = EthicalRouteImport.update({
   id: '/ethical',
   path: '/ethical',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertRoute = ExpertRouteImport.update({
+  id: '/expert',
+  path: '/expert',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/dyes': typeof DyesRoute
   '/ethical': typeof EthicalRoute
+  '/expert': typeof ExpertRoute
   '/faq': typeof FaqRoute
   '/impact': typeof ImpactRoute
   '/our-values': typeof OurValuesRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/dyes': typeof DyesRoute
   '/ethical': typeof EthicalRoute
+  '/expert': typeof ExpertRoute
   '/faq': typeof FaqRoute
   '/impact': typeof ImpactRoute
   '/our-values': typeof OurValuesRoute
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/dyes': typeof DyesRoute
   '/ethical': typeof EthicalRoute
+  '/expert': typeof ExpertRoute
   '/faq': typeof FaqRoute
   '/impact': typeof ImpactRoute
   '/our-values': typeof OurValuesRoute
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dyes'
     | '/ethical'
+    | '/expert'
     | '/faq'
     | '/impact'
     | '/our-values'
@@ -238,6 +248,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dyes'
     | '/ethical'
+    | '/expert'
     | '/faq'
     | '/impact'
     | '/our-values'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dyes'
     | '/ethical'
+    | '/expert'
     | '/faq'
     | '/impact'
     | '/our-values'
@@ -285,6 +297,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DyesRoute: typeof DyesRoute
   EthicalRoute: typeof EthicalRoute
+  ExpertRoute: typeof ExpertRoute
   FaqRoute: typeof FaqRoute
   ImpactRoute: typeof ImpactRoute
   OurValuesRoute: typeof OurValuesRoute
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       path: '/ethical'
       fullPath: '/ethical'
       preLoaderRoute: typeof EthicalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expert': {
+      id: '/expert'
+      path: '/expert'
+      fullPath: '/expert'
+      preLoaderRoute: typeof ExpertRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -461,6 +481,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DyesRoute: DyesRoute,
   EthicalRoute: EthicalRoute,
+  ExpertRoute: ExpertRoute,
   FaqRoute: FaqRoute,
   ImpactRoute: ImpactRoute,
   OurValuesRoute: OurValuesRoute,

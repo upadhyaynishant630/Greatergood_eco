@@ -1,0 +1,368 @@
+.gg-expert-page {
+  --expert-cream: #f3efe5;
+  --expert-green: #173b32;
+  --expert-pink: #e8c5bf;
+  background: var(--expert-cream);
+  color: var(--expert-green);
+  overflow: hidden;
+}
+
+.gg-expert-page img {
+  display: block;
+  width: 100%;
+}
+
+.gg-expert-hero {
+  position: relative;
+  min-height: min(820px, calc(100svh - var(--gg-header-height, 76px)));
+  overflow: hidden;
+  background: var(--expert-green);
+}
+
+.gg-expert-hero-image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.82) contrast(1.05);
+  transition: transform 1.2s cubic-bezier(.2,.65,.3,1);
+}
+
+.gg-expert-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9,37,29,.76), rgba(9,37,29,.06) 72%),
+    linear-gradient(0deg, rgba(9,37,29,.42), transparent 55%);
+}
+
+.gg-expert-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-height: inherit;
+  width: min(1280px, calc(100% - 80px));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+  color: var(--expert-cream);
+}
+
+.gg-expert-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.gg-expert-hero-copy h1 {
+  max-width: 7ch;
+  margin: .5rem 0 1.5rem;
+  font-size: clamp(4.8rem, 9vw, 8.5rem);
+  font-weight: 500;
+  line-height: .82;
+  letter-spacing: -.065em;
+}
+
+.gg-expert-circle-link {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(243,239,229,.72);
+  border-radius: 50%;
+  color: var(--expert-cream);
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+.gg-expert-story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 680px;
+}
+
+.gg-expert-story-card {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--expert-cream);
+}
+
+.gg-expert-story-card img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.65,.3,1);
+}
+
+.gg-expert-story-card::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, rgba(10,35,27,.72));
+}
+
+.gg-expert-story-label {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  color: var(--expert-cream);
+}
+
+.gg-expert-story-label span {
+  font-size: .68rem;
+  letter-spacing: .16em;
+}
+
+.gg-expert-story-label h2 {
+  margin: .25rem 0 0;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.gg-expert-material {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  min-height: 700px;
+  background: var(--expert-green);
+  color: var(--expert-cream);
+}
+
+.gg-expert-material-image {
+  overflow: hidden;
+}
+
+.gg-expert-material-image img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.gg-expert-material-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(3rem, 7vw, 7rem);
+}
+
+.gg-expert-material-copy h2 {
+  max-width: 6ch;
+  margin: .65rem 0 2.5rem;
+  font-size: clamp(4rem, 7vw, 7.5rem);
+  font-weight: 500;
+  line-height: .88;
+  letter-spacing: -.06em;
+}
+
+.gg-expert-text-link,
+.gg-expert-closing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: .5rem;
+}
+
+.gg-expert-craft {
+  padding: clamp(5rem, 9vw, 9rem) max(24px, calc((100% - 1280px) / 2));
+  background: var(--expert-cream);
+}
+
+.gg-expert-craft-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.gg-expert-craft-heading h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3.2rem, 6vw, 6.5rem);
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.055em;
+  text-align: right;
+}
+
+.gg-expert-craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.25rem);
+}
+
+.gg-expert-craft-card {
+  margin: 0;
+}
+
+.gg-expert-craft-card img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.gg-expert-craft-card h3 {
+  margin: 1rem 0 0;
+  font-family: var(--font-sans);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.gg-expert-closing {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--expert-pink);
+  color: var(--expert-green);
+  padding: 3rem 24px;
+}
+
+.gg-expert-closing h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+@media (hover: hover) {
+  .gg-expert-hero:hover .gg-expert-hero-image {
+    transform: scale(1.025);
+  }
+
+  .gg-expert-circle-link:hover {
+    background: var(--expert-cream);
+    color: var(--expert-green);
+    transform: translateX(4px);
+  }
+
+  .gg-expert-story-card:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 900px) {
+  .gg-expert-hero-copy {
+    width: calc(100% - 48px);
+  }
+
+  .gg-expert-story {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .gg-expert-story-card {
+    height: 72svh;
+    min-height: 520px;
+  }
+
+  .gg-expert-material {
+    grid-template-columns: 1fr;
+  }
+
+  .gg-expert-material-image {
+    height: 68svh;
+  }
+
+  .gg-expert-material-copy {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gg-expert-hero {
+    min-height: 620px;
+  }
+
+  .gg-expert-hero-image {
+    object-position: 58% center;
+  }
+
+  .gg-expert-hero-shade {
+    background: linear-gradient(0deg, rgba(9,37,29,.82), rgba(9,37,29,.08) 80%);
+  }
+
+  .gg-expert-hero-copy {
+    width: calc(100% - 40px);
+    padding-bottom: 2.5rem;
+  }
+
+  .gg-expert-hero-copy h1 {
+    font-size: clamp(3.7rem, 18vw, 5.2rem);
+  }
+
+  .gg-expert-circle-link {
+    width: 52px;
+    height: 52px;
+  }
+
+  .gg-expert-story-card {
+    height: 62svh;
+    min-height: 440px;
+  }
+
+  .gg-expert-story-label h2 {
+    font-size: 3rem;
+  }
+
+  .gg-expert-material-image {
+    height: 56svh;
+  }
+
+  .gg-expert-material-copy {
+    min-height: 360px;
+    padding: 3.5rem 24px;
+  }
+
+  .gg-expert-material-copy h2 {
+    font-size: clamp(3.5rem, 16vw, 5rem);
+  }
+
+  .gg-expert-craft-heading {
+    display: block;
+  }
+
+  .gg-expert-craft-heading h2 {
+    margin-top: .75rem;
+    font-size: clamp(3.1rem, 13vw, 4.5rem);
+    text-align: left;
+  }
+
+  .gg-expert-craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gg-expert-craft-card {
+    margin-bottom: 1.25rem;
+  }
+
+  .gg-expert-craft-card img {
+    aspect-ratio: 5 / 4;
+  }
+
+  .gg-expert-closing {
+    min-height: 360px;
+  }
+
+  .gg-expert-closing h2 {
+    font-size: clamp(3.6rem, 17vw, 5.5rem);
+  }
+}

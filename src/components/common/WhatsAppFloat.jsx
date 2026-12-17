@@ -483,9 +483,7 @@ export function WhatsAppFloat() {
                 <ArrowUpRight size={17} />
               </a>
 
-              <span className="gg-wa-footnote">
-                Opens WhatsApp in a new tab.
-              </span>
+             
 
             </div>
           </div>

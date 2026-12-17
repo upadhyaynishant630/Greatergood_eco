@@ -87,7 +87,15 @@ export function Footer() {
       <div className="gg-footer-watermark-band">
         <div className="gg-container gg-footer-bottom-meta">
           <span>© {year} greatergood eco. All Rights Reserved.</span>
-          <span>GOTS Certified Fabrics • SMETA 4-Pillar Audited • Zero-Waste Packaging</span>
+          <span className="developed-by">
+            Developed by
+            <img
+              src="/public/virtuemedia.png"
+              alt="Virtue Media"
+              className="virtue-media-logo"
+            />
+            <strong>Virtue Media</strong>
+          </span>
         </div>
         <div className="gg-footer-huge-wordmark" aria-hidden="true">
           greatergood
