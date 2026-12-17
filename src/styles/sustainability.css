@@ -92,6 +92,260 @@
   object-position: center top;
 }
 
+/* About page: image-led principles and editorial closing panel */
+.gg-about-principles {
+  background: var(--gg-cream-soft);
+  border-block: 1px solid var(--gg-border);
+}
+
+.gg-about-principles-heading {
+  max-width: 700px;
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+
+.gg-about-principles-heading .gg-section-title {
+  margin-top: 0.65rem;
+}
+
+.gg-about-principles-heading .gg-serif-body {
+  margin-top: 0.8rem;
+  color: var(--gg-muted);
+}
+
+.gg-about-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.gg-about-principle-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--gg-cream);
+  border: 1px solid var(--gg-border);
+}
+
+.gg-about-principle-image {
+  position: relative;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  background: var(--gg-cream-deep);
+}
+
+.gg-about-principle-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease-editorial);
+}
+
+.gg-about-principle-card:hover .gg-about-principle-image img {
+  transform: scale(1.045);
+}
+
+
+
+.gg-about-principle-copy {
+  display: flex;
+  min-height: 235px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.2rem, 2vw, 1.65rem);
+}
+
+.gg-about-principle-copy h3 {
+  color: var(--gg-garden);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.gg-about-principle-copy p {
+  margin-top: 0.7rem;
+  color: var(--gg-muted);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.gg-about-principle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  color: var(--gg-garden);
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.gg-about-principle-link svg {
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.gg-about-principle-link:hover svg {
+  transform: translateX(4px);
+}
+
+.gg-about-closing {
+  padding-top: 0;
+}
+
+.gg-about-closing-panel {
+  position: relative;
+  display: flex;
+  min-height: clamp(390px, 52vw, 620px);
+  align-items: center;
+  overflow: hidden;
+  background: var(--gg-garden-deep);
+  color: var(--gg-cream);
+}
+
+.gg-about-closing-panel > img,
+.gg-about-closing-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gg-about-closing-panel > img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.gg-about-closing-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 38, 31, 0.94) 0%,
+    rgba(13, 38, 31, 0.78) 44%,
+    rgba(13, 38, 31, 0.18) 100%
+  );
+}
+
+.gg-about-closing-copy {
+  position: relative;
+  z-index: 1;
+  width: min(660px, 100%);
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.gg-about-closing-copy .gg-eyebrow {
+  color: var(--gg-cream);
+}
+
+.gg-about-closing-copy .gg-display-title {
+  margin-top: 0.7rem;
+}
+
+.gg-about-closing-copy .gg-serif-body {
+  max-width: 48ch;
+  margin-top: 1rem;
+  color: rgba(241, 239, 231, 0.9);
+}
+
+.gg-about-closing-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.gg-about-values-link {
+  color: var(--gg-cream);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration-color: rgba(241, 239, 231, 0.55);
+  text-underline-offset: 0.35em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+  .gg-about-principle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gg-about-principle-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .gg-about-principle-card:last-child .gg-about-principle-image {
+    aspect-ratio: auto;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 580px) {
+  .gg-about-principles-heading {
+    margin-bottom: 1.8rem;
+    text-align: left;
+  }
+
+  .gg-about-principle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gg-about-principle-card:last-child {
+    grid-column: auto;
+    display: block;
+  }
+
+  .gg-about-principle-card:last-child .gg-about-principle-image {
+    aspect-ratio: 4 / 4.5;
+    min-height: 0;
+  }
+
+  .gg-about-principle-copy {
+    min-height: 0;
+  }
+
+  .gg-about-principle-link {
+    margin-top: 1rem;
+  }
+
+  .gg-about-closing {
+    padding-bottom: 3.75rem;
+  }
+
+  .gg-about-closing-panel {
+    min-height: 500px;
+    align-items: flex-end;
+  }
+
+  .gg-about-closing-panel > img {
+    object-position: 58% center;
+  }
+
+  .gg-about-closing-scrim {
+    background: linear-gradient(
+      0deg,
+      rgba(13, 38, 31, 0.96) 0%,
+      rgba(13, 38, 31, 0.78) 52%,
+      rgba(13, 38, 31, 0.12) 100%
+    );
+  }
+
+  .gg-about-closing-copy {
+    padding: 1.5rem;
+  }
+
+  .gg-about-closing-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
 /* Fabrics Hub Grid & Fabric Subpage */
 .gg-fabrics-grid {
   display: grid;

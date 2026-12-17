@@ -10,6 +10,8 @@
 export const aboutData = {
   eyebrow: "Our Story & Founder",
   title: "Fashion That Connects You Back to Nature",
+  heroLead:
+    "A more thoughtful wardrobe starts with the choices behind each piece — from the fibres we explore to the people and processes that bring a design to life.",
   whoWeAre: {
     title: "Who We Are",
     body: "We established greatergood to give you quality and comfort in a way that makes you feel closer to nature. Our packaging is built to encourage you to take a step towards the greatergood too. We Make in India to support our artisans and craftsmanship, and supply globally to spread awareness on the much needed change.",
@@ -29,6 +31,48 @@ export const aboutData = {
   wearYourValues: {
     title: "Wear Your Values",
     body: "Clothes are more than fabric; they're how we express who we are. greatergood gives you the power to align your style with your soul, proving that fashion can be an act of love — for yourself, for others, and for the planet.",
+  },
+  principles: {
+    eyebrow: "The greatergood way",
+    title: "A better way, built into every choice.",
+    lead: "Our story is shaped by the details behind a garment: the materials, the hands that make it, and the care taken to use resources thoughtfully.",
+    items: [
+      {
+        number: "01",
+        title: "Begin with better materials",
+        body: "Explore plant-based fibres and certified fabric options, selected with comfort and a closer connection to nature in mind.",
+        image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Fabrics-1.jpg",
+        imageAlt: "Natural fabric selected for a greatergood garment",
+        linkLabel: "Explore our fabrics",
+        to: "/fabrics",
+      },
+      {
+        number: "02",
+        title: "Keep people in the picture",
+        body: "We make in India to support local artisans and craftsmanship, with production in a SMETA 4-Pillar audited facility.",
+        image: "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-2.jpg",
+        imageAlt: "Inside the greatergood manufacturing facility in India",
+        linkLabel: "Meet our makers",
+        to: "/ethical",
+      },
+      {
+        number: "03",
+        title: "Make more of what we use",
+        body: "Our zero-waste approach looks for ways to use fabric thoughtfully and give leftover material another purpose.",
+        image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Zero-waste.jpg",
+        imageAlt: "Fabric being used thoughtfully in a zero-waste workspace",
+        linkLabel: "See our impact",
+        to: "/impact",
+      },
+    ],
+  },
+  closing: {
+    eyebrow: "A more mindful way to dress",
+    title: "Wear more. Waste less.",
+    body: "Discover pieces designed to move through time, not trends — made with care, intention, and a little more thought for what comes next.",
+    primaryCtaLabel: "Explore the Collection",
+    image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Ethical-fabric.jpeg",
+    imageAlt: "Hands cutting fabric in a greatergood workspace",
   },
 };
 

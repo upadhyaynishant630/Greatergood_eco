@@ -1,4 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
+import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import {
   Outlet,
   Link,
@@ -148,6 +149,7 @@ function RootComponent() {
         </main>
         <Footer />
         <InquiryDrawer />
+        <WhatsAppFloat />
       </InquiryBagProvider>
     </QueryClientProvider>
   );

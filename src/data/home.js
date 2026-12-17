@@ -113,22 +113,22 @@ export const homeProductDetails = {
   lead: "Clothes designed to move through time — not trends. Made to stay relevant, season after season.",
   pillars: [
     {
-      number: "01",
+      
       title: "Sustainable Lining",
       body: "100% recycled cotton and vegan silk linings ensure zero synthetic polyester ever touches your skin.",
     },
     {
-      number: "02",
+      
       title: "Certified Factory",
       body: "Produced inside an ISO 9001, ISO 14001, SA 8000 & SMETA 4-Pillar audited atelier in India.",
     },
     {
-      number: "03",
+     
       title: "Eco-Friendly Trims",
       body: "Natural shell buttons, carved wooden closures, and responsibly sourced biodegradable threads.",
     },
     {
-      number: "04",
+    
       title: "Fabric Reports & GSM",
       body: "Full fibre traceability, GSM verification, and environmental savings metrics on every single product.",
     },

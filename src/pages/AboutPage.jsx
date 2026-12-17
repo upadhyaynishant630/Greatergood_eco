@@ -29,12 +29,40 @@ export function AboutPage() {
               color: "var(--gg-muted)",
             }}
           >
-            {aboutData.wearYourValues.body}
+            {aboutData.heroLead}
           </p>
           <div style={{ marginTop: "1.75rem" }}>
             <Link to="/shop" className="gg-btn gg-btn-primary">
               Explore Collection <ArrowRight size={14} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="gg-section gg-about-principles">
+        <div className="gg-container">
+          <div className="gg-about-principles-heading">
+            <span className="gg-eyebrow">{aboutData.principles.eyebrow}</span>
+            <h2 className="gg-section-title">{aboutData.principles.title}</h2>
+            <p className="gg-serif-body">{aboutData.principles.lead}</p>
+          </div>
+
+          <div className="gg-about-principle-grid">
+            {aboutData.principles.items.map((item) => (
+              <article className="gg-about-principle-card" key={item.number}>
+                <div className="gg-about-principle-image">
+                  <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                  <span className="gg-about-principle-number">{item.number}</span>
+                </div>
+                <div className="gg-about-principle-copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                  <Link to={item.to} className="gg-about-principle-link">
+                    {item.linkLabel} <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -50,10 +78,7 @@ export function AboutPage() {
               />
             </div>
             <div className="gg-who-split-img">
-              <img
-                src={aboutData.whoWeAre.rightImage}
-                alt="Zero-waste cutting room"
-              />
+              <img src={aboutData.whoWeAre.rightImage} alt="Zero-waste cutting room" />
             </div>
 
             <div className="gg-who-center-card">
@@ -96,11 +121,7 @@ export function AboutPage() {
       >
         <div className="gg-container gg-founder-grid">
           <div className="gg-founder-photo">
-            <img
-              src={aboutData.founder.photo}
-              alt={aboutData.founder.name}
-              loading="lazy"
-            />
+            <img src={aboutData.founder.photo} alt={aboutData.founder.name} loading="lazy" />
           </div>
 
           <div>
@@ -131,6 +152,28 @@ export function AboutPage() {
               <Link to="/private-label" className="gg-btn gg-btn-outline">
                 Partner With Our Atelier
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="gg-section gg-about-closing">
+        <div className="gg-container">
+          <div className="gg-about-closing-panel">
+            <img src={aboutData.closing.image} alt={aboutData.closing.imageAlt} loading="lazy" />
+            <div className="gg-about-closing-scrim" aria-hidden="true" />
+            <div className="gg-about-closing-copy">
+              <span className="gg-eyebrow">{aboutData.closing.eyebrow}</span>
+              <h2 className="gg-display-title">{aboutData.closing.title}</h2>
+              <p className="gg-serif-body">{aboutData.closing.body}</p>
+              <div className="gg-about-closing-actions">
+                <Link to="/shop" className="gg-btn gg-btn-outline-light">
+                  {aboutData.closing.primaryCtaLabel} <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link to="/our-values" className="gg-about-values-link">
+                  {aboutData.wearYourValues.title}
+                </Link>
+              </div>
             </div>
           </div>
         </div>
