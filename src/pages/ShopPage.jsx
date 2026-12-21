@@ -6,6 +6,10 @@ import { priceTiers, productCategories, products } from "@/data/products";
 import { fabricsList } from "@/data/fabrics";
 import { ProductCard } from "@/components/product/ProductCard";
 
+const shopFabrics = fabricsList.filter((fab) =>
+  products.some((product) => product.fabricKey === fab.slug)
+);
+
 /**
  * Shop Page matching shop page.docx specifications:
  * - All categories mentioned in shop page
@@ -23,8 +27,11 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
   const [activeHotspot, setActiveHotspot] = useState(0);
 
   const highlighted = useMemo(
-    () => products.filter((p) => p.isFeatured).slice(0, 2),
-    []
+    () =>
+      products
+        .filter((p) => p.isFeatured && (fabric === "all" || p.fabricKey === fabric))
+        .slice(0, 2),
+    [fabric]
   );
 
   const filtered = useMemo(() => {
@@ -90,7 +97,7 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
             <div>
               <span className="gg-eyebrow">Wholesale & Curated Retail</span>
               <h1 className="gg-display-title" style={{ marginTop: "0.5rem" }}>
-                The Plant-Based Collection
+                Curated Plant-Based Silhouettes
               </h1>
               <p
                 className="gg-serif-body"
@@ -137,101 +144,173 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
         </div>
       </section>
 
+      <section className="gg-shop-fabric-guide" aria-labelledby="shop-fabric-heading">
+        <div className="gg-container">
+          <div className="gg-shop-fabric-heading">
+            <div>
+              <span className="gg-eyebrow">Choose your material</span>
+              <h2 id="shop-fabric-heading" className="gg-section-title">
+                Shop by fabric
+              </h2>
+              <p className="gg-serif-body">Select a fabric to see the pieces made with it.</p>
+            </div>
+            <Link to="/fabrics" className="gg-btn gg-btn-outline">
+              Explore all 7 fabrics
+            </Link>
+          </div>
+
+          <div
+            className="gg-fabric-swatch-grid"
+            role="group"
+            aria-label="Filter products by fabric"
+          >
+            <button
+              type="button"
+              className="gg-fabric-swatch"
+              data-active={fabric === "all" ? "true" : "false"}
+              aria-pressed={fabric === "all"}
+              onClick={() => setFabric("all")}
+            >
+              <span className="gg-fabric-swatch-all-image" aria-hidden="true" />
+              <span className="gg-fabric-swatch-copy">
+                <strong>All fabrics</strong>
+                <span>{products.length} styles</span>
+              </span>
+            </button>
+            {shopFabrics.map((fab) => {
+              const styleCount = products.filter(
+                (product) => product.fabricKey === fab.slug,
+              ).length;
+
+              return (
+                <button
+                  key={fab.slug}
+                  type="button"
+                  className="gg-fabric-swatch"
+                  data-active={fabric === fab.slug ? "true" : "false"}
+                  aria-pressed={fabric === fab.slug}
+                  onClick={() => setFabric(fab.slug)}
+                >
+                  <img
+                    className="gg-fabric-swatch-image"
+                    src={fab.heroImage}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span className="gg-fabric-swatch-copy">
+                    <strong>{fab.name}</strong>
+                    <span>
+                      {styleCount} {styleCount === 1 ? "style" : "styles"}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <div className="gg-container gg-section" style={{ paddingTop: "2.75rem" }}>
         {/* Highlight Products in Big (shop page.docx) */}
-        <section aria-labelledby="highlight-heading" style={{ marginBottom: "3.5rem" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div>
-              <span className="gg-eyebrow">Atelier Highlights</span>
-              <h2 id="highlight-heading" className="gg-section-title" style={{ marginTop: "0.35rem" }}>
-                Signature Silhouettes
-              </h2>
+        {highlighted.length > 0 && (
+          <section aria-labelledby="highlight-heading" style={{ marginBottom: "3.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div>
+                <span className="gg-eyebrow">Atelier Highlights</span>
+                <h2
+                  id="highlight-heading"
+                  className="gg-section-title"
+                  style={{ marginTop: "0.35rem" }}
+                >
+                  Signature Silhouettes
+                </h2>
+              </div>
             </div>
-          </div>
 
-          <div className="gg-highlight-grid">
-            {highlighted.map((item) => (
-              <Link
-                key={item.slug}
-                to="/product/$slug"
-                params={{ slug: item.slug }}
-                className="gg-highlight-card"
-              >
-                <div className="gg-highlight-img">
-                  <img src={item.images[0]} alt={item.name} />
-                </div>
-                <div className="gg-highlight-body">
-                  <div>
-                    <span className="gg-eyebrow">{item.sku}</span>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.8rem",
-                        color: "var(--gg-garden)",
-                        marginTop: "0.45rem",
-                        lineHeight: 1.12,
-                      }}
-                    >
-                      {item.name}
-                    </h3>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-serif)",
-                        fontStyle: "italic",
-                        fontSize: "1.08rem",
-                        color: "var(--gg-muted)",
-                        marginTop: "0.35rem",
-                      }}
-                    >
-                      {item.fabricComposition} • {item.gsm} GSM
-                    </p>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-serif)",
-                        fontSize: "0.98rem",
-                        lineHeight: 1.55,
-                        color: "var(--gg-ink)",
-                        marginTop: "0.85rem",
-                      }}
-                    >
-                      {item.details[0] || "Thoughtfully crafted zero-waste silhouette."}
-                    </p>
+            <div className="gg-highlight-grid">
+              {highlighted.map((item) => (
+                <Link
+                  key={item.slug}
+                  to="/product/$slug"
+                  params={{ slug: item.slug }}
+                  className="gg-highlight-card"
+                >
+                  <div className="gg-highlight-img">
+                    <img src={item.images[0]} alt={item.name} />
                   </div>
+                  <div className="gg-highlight-body">
+                    <div>
+                      <span className="gg-eyebrow">{item.sku}</span>
+                      <h3
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontSize: "1.8rem",
+                          color: "var(--gg-garden)",
+                          marginTop: "0.45rem",
+                          lineHeight: 1.12,
+                        }}
+                      >
+                        {item.name}
+                      </h3>
+                      <p
+                        style={{
+                          fontFamily: "var(--font-serif)",
+                          fontStyle: "italic",
+                          fontSize: "1.08rem",
+                          color: "var(--gg-muted)",
+                          marginTop: "0.35rem",
+                        }}
+                      >
+                        {item.fabricComposition} • {item.gsm} GSM
+                      </p>
+                      <p
+                        style={{
+                          fontFamily: "var(--font-serif)",
+                          fontSize: "0.98rem",
+                          lineHeight: 1.55,
+                          color: "var(--gg-ink)",
+                          marginTop: "0.85rem",
+                        }}
+                      >
+                        {item.details[0] || "Thoughtfully crafted zero-waste silhouette."}
+                      </p>
+                    </div>
 
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginTop: "1.25rem",
-                      paddingTop: "1rem",
-                      borderTop: "1px solid var(--gg-border)",
-                    }}
-                  >
-                    <strong style={{ color: "var(--gg-tomato)", fontSize: "1rem" }}>
-                      ${item.wholesalePriceUsd} FOB
-                    </strong>
-                    <span
+                    <div
                       style={{
-                        fontSize: "0.72rem",
-                        fontWeight: 700,
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        display: "inline-flex",
+                        display: "flex",
                         alignItems: "center",
-                        gap: "0.35rem",
+                        justifyContent: "space-between",
+                        marginTop: "1.25rem",
+                        paddingTop: "1rem",
+                        borderTop: "1px solid var(--gg-border)",
                       }}
                     >
-                      Inspect Piece <ArrowRight size={13} />
-                    </span>
+                      <strong style={{ color: "var(--gg-tomato)", fontSize: "1rem" }}>
+                        ${item.wholesalePriceUsd} FOB
+                      </strong>
+                      <span
+                        style={{
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.14em",
+                          textTransform: "uppercase",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "0.35rem",
+                        }}
+                      >
+                        Inspect Piece <ArrowRight size={13} />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
-        {/* Filter Toolbar: Shop by Category, Shop by Fabrics, Pricing */}
+        {/* Filter Toolbar: Category and Pricing */}
         <section className="gg-filter-bar" aria-label="Catalog Filters">
           <div
             style={{
@@ -292,29 +371,6 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
                 onClick={() => setCategory(cat.id)}
               >
                 {cat.label} ({cat.count})
-              </button>
-            ))}
-          </div>
-
-          <div className="gg-filter-row">
-            <span className="gg-filter-label">Shop by Fabrics</span>
-            <button
-              type="button"
-              className="gg-filter-pill"
-              data-active={fabric === "all" ? "true" : "false"}
-              onClick={() => setFabric("all")}
-            >
-              All Fabrics
-            </button>
-            {fabricsList.map((fab) => (
-              <button
-                key={fab.slug}
-                type="button"
-                className="gg-filter-pill"
-                data-active={fabric === fab.slug ? "true" : "false"}
-                onClick={() => setFabric(fab.slug)}
-              >
-                {fab.name}
               </button>
             ))}
           </div>

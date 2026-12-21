@@ -14,6 +14,8 @@
 .gg-details-grid *,
 .gg-journal-home-grid,
 .gg-journal-home-grid *,
+.gg-instagram-marquee,
+.gg-instagram-marquee *,
 .gg-newsletter-box,
 .gg-newsletter-box * {
   box-sizing: border-box;
@@ -28,7 +30,8 @@
 .gg-home-hero img,
 .gg-cat-img-wrap img,
 .gg-value-card-img img,
-.gg-journal-home-grid img {
+.gg-journal-home-grid img,
+.gg-instagram-post img {
   display: block;
   max-width: 100%;
 }
@@ -1360,8 +1363,97 @@
   object-fit: cover;
 }
 
-/* ========================================================================== 
-   8. NEWSLETTER SECTION
+/* ==========================================================================
+   8. INSTAGRAM PREVIEW
+   ========================================================================== */
+
+.gg-instagram-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.gg-instagram-marquee {
+  --gg-instagram-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  overflow: hidden;
+  width: 100%;
+}
+
+.gg-instagram-track {
+  display: flex;
+  width: max-content;
+  animation: gg-instagram-scroll 36s linear infinite;
+}
+
+.gg-instagram-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--gg-instagram-gap);
+  padding-right: var(--gg-instagram-gap);
+}
+
+.gg-instagram-post {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(180px, 21vw, 260px);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--gg-cream-soft);
+}
+
+.gg-instagram-post img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gg-instagram-post-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 54, 44, 0.45);
+  color: var(--gg-cream-soft);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.gg-instagram-post:hover .gg-instagram-post-overlay,
+.gg-instagram-post:focus-visible .gg-instagram-post-overlay {
+  opacity: 1;
+}
+
+.gg-instagram-post:focus-visible {
+  outline: 2px solid var(--gg-tomato);
+  outline-offset: 3px;
+}
+
+@keyframes gg-instagram-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.gg-instagram-marquee:hover .gg-instagram-track,
+.gg-instagram-marquee:focus-within .gg-instagram-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-instagram-track {
+    animation: none;
+  }
+
+  .gg-instagram-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   9. NEWSLETTER SECTION
    ========================================================================== */
 
 .gg-newsletter-box {
@@ -1894,5 +1986,93 @@
   .gg-newsletter-form button,
   .gg-newsletter-form input[type="submit"] {
     transform: none !important;
+  }
+}
+
+.gg-home-hero--banner {
+  min-height: clamp(
+    460px,
+    calc(100svh - var(--gg-header-height, 76px)),
+    820px
+  );
+}
+
+.gg-home-hero--banner .gg-home-hero-media img {
+  filter: saturate(0.95) contrast(1.02) brightness(0.92);
+  transform: translate3d(0, 1.5%, 0) scale(1.045);
+}
+
+.gg-home-hero--banner .gg-home-hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(7, 27, 21, 0.3), transparent 78%),
+    linear-gradient(0deg, rgba(7, 25, 19, 0.42), transparent 48%);
+}
+
+.gg-home-hero--banner .gg-home-hero-content {
+  display: flex;
+  align-items: flex-end;
+  width: min(1280px, calc(100% - 80px));
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.gg-home-hero--banner .gg-hero-copy {
+  max-width: 700px;
+}
+
+.gg-home-hero--banner .gg-hero-tags {
+  gap: 0.65rem;
+  margin: 0 0 clamp(1rem, 2vw, 1.4rem);
+}
+
+.gg-home-hero--banner .gg-hero-title {
+  max-width: 16ch;
+  font-size: clamp(2.7rem, 5.2vw, 4.8rem);
+  line-height: 1.02;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+}
+
+.gg-home-hero--banner .gg-hero-lead {
+  max-width: 38ch;
+  margin-top: 0.9rem;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.3);
+}
+
+.gg-home-hero--banner .gg-hero-actions {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .gg-home-hero--banner {
+    min-height: max(
+      460px,
+      calc(100svh - var(--gg-header-height, 76px))
+    );
+  }
+
+  .gg-home-hero--banner .gg-home-hero-content {
+    width: calc(100% - 2rem);
+    padding-block: 2.25rem;
+  }
+
+  .gg-home-hero--banner .gg-hero-tags {
+    gap: 0.45rem;
+  }
+
+  .gg-home-hero--banner .gg-home-hero-media img {
+    transform: translate3d(0, 1%, 0) scale(1.045);
+  }
+
+  .gg-home-hero--banner .gg-hero-title {
+    max-width: 13ch;
+    font-size: clamp(2.35rem, 10vw, 3.5rem);
+  }
+
+  .gg-home-hero--banner .gg-hero-lead {
+    margin-top: 0.75rem;
+    font-size: 0.98rem;
+  }
+
+  .gg-home-hero--banner .gg-hero-actions {
+    margin-top: 1rem;
   }
 }

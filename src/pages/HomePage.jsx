@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Instagram, ShieldCheck } from "lucide-react";
 
 import {
   homeBanner,
   homeCategoryCards,
-  homeProductDetails,
-  homeTomatoManifesto,
+  homeInstagramFeed,
+  homeProductShowcase,
   homeValues,
 } from "@/data/home";
 import { certificationsList } from "@/data/certifications";
@@ -19,8 +19,9 @@ export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
-  const featuredProducts = products.slice(0, 4);
+  const instagramSocial = siteConfig.social.find((social) => social.id === "instagram");
   const quickReads = journalArticles.slice(0, 3);
+  const instagramPosts = products.filter((product) => product.images?.[0]).slice(0, 4);
 
   const handleNewsletter = (e) => {
     e.preventDefault();
@@ -31,115 +32,42 @@ export function HomePage() {
 
   return (
     <div className="gg-paper-texture">
-     
-{/* 1. PREMIUM EDITORIAL HOME HERO */}
+      {/* 1. PREMIUM EDITORIAL HOME HERO */}
+      <section className="gg-home-hero gg-home-hero--banner" aria-labelledby="gg-home-hero-title">
+        {/* Background image */}
+        <div className="gg-home-hero-media">
+          <picture>
+            <source media="(max-width: 767px)" srcSet={homeBanner.mobileImage} />
+            <img src={homeBanner.desktopImage} alt="" fetchPriority="high" decoding="async" />
+          </picture>
+        </div>
 
-<section className="gg-home-hero" aria-labelledby="gg-home-hero-title">
+        {/* Background overlay */}
+        <div className="gg-home-hero-scrim" aria-hidden="true" />
 
-  {/* Background image */}
-  <div className="gg-home-hero-media">
-    <picture>
-      <source
-        media="(max-width: 767px)"
-        srcSet={homeBanner.mobileImage}
-      />
-      <img
-        src={homeBanner.desktopImage}
-        alt="Greatergood Eco — Ethical, Sustainable, Plant-Based Fashion"
-        fetchPriority="high"
-        decoding="async"
-      />
-    </picture>
-  </div>
-
-  {/* Background overlay */}
-  <div className="gg-home-hero-scrim" aria-hidden="true" />
-
-  {/* Main hero content */}
-  <div className="gg-container gg-home-hero-content">
-
-    {/* LEFT: Main heading and content */}
-    <div className="gg-hero-copy">
-
-      {/* Brand values */}
-      <div className="gg-hero-tags">
-        <span className="gg-hero-tag">Ethical</span>
-        <span className="gg-hero-tag">Sustainable</span>
-        <span className="gg-hero-tag">Plant-Based</span>
-      </div>
-
-      {/* Main heading */}
-      <h1 className="gg-hero-title" id="gg-home-hero-title">
-
-        <span className="gg-hero-title-line">
-          greatergood
-        </span>
-
-        <span className="gg-hero-title-line gg-hero-title-second">
-          has a <em>Mission.</em>
-        </span>
-
-        <span className="gg-hero-title-note">
-          And it's <em>{homeBanner.headlineEmphasis}</em>
-        </span>
-
-      </h1>
-
-      {/* Description */}
-      <p className="gg-hero-lead">
-        {homeBanner.lead}
-      </p>
-
-      {/* CTA buttons */}
-      <div className="gg-hero-actions">
-
-        <Link to="/shop" className="gg-hero-primary-btn">
-          Shop Wholesale Catalog
-          <ArrowRight size={17} aria-hidden="true" />
-        </Link>
-
-        <Link to="/private-label" className="gg-hero-secondary-btn">
-          Private Label Manufacturing
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
-
-      </div>
-
-    </div>
-
-    {/* RIGHT: Floating information card */}
-    <aside className="gg-hero-floating-card">
-
-      <span className="gg-eyebrow">
-        {homeBanner.floatingCard.eyebrow}
-      </span>
-
-      <h2 className="gg-hero-card-title">
-        {homeBanner.floatingCard.title}
-      </h2>
-
-      <p className="gg-hero-card-copy">
-        {homeBanner.floatingCard.copy}
-      </p>
-
-      {/* Statistics */}
-      <div className="gg-hero-stat-row">
-
-        {homeBanner.floatingCard.stats.map((st) => (
-          <div key={st.label}>
-            <strong>{st.value}</strong>
-            <span>{st.label}</span>
+        {/* Main hero content */}
+        <div className="gg-container gg-home-hero-content">
+          <div className="gg-hero-copy">
+            <div className="gg-hero-tags">
+              {homeBanner.keywords.map((keyword) => (
+                <span className="gg-hero-tag" key={keyword}>
+                  {keyword}
+                </span>
+              ))}
+            </div>
+            <h1 className="gg-hero-title" id="gg-home-hero-title">
+              {homeBanner.headline}
+            </h1>
+            <p className="gg-hero-lead">{homeBanner.supportingText}</p>
+            <div className="gg-hero-actions">
+              <Link to="/shop" className="gg-hero-primary-btn">
+                {homeBanner.ctaLabel}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        ))}
-
-      </div>
-
-    </aside>
-
-  </div>
-
-</section>
-
+        </div>
+      </section>
 
       {/* 2. SHOP CATEGORIES (homepage.docx) */}
       <section className="gg-section">
@@ -181,35 +109,6 @@ export function HomePage() {
                 </div>
               </Link>
             ))}
-          </div>
-
-          {/* 4 Featured Studio Pieces in One Row */}
-          <div style={{ marginTop: "4rem" }}>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "flex-end",
-                justifyContent: "space-between",
-                gap: "1rem",
-                marginBottom: "1.75rem",
-              }}
-            >
-              <div>
-                <span className="gg-eyebrow">New Season Arrivals</span>
-                <h2 className="gg-section-title" style={{ marginTop: "0.4rem" }}>
-                  Curated Plant-Based Silhouettes
-                </h2>
-              </div>
-              <Link to="/fabrics" className="gg-btn gg-btn-outline">
-                Explore Our 7 Fabrics
-              </Link>
-            </div>
-            <div className="gg-products-grid-4">
-              {featuredProducts.map((p) => (
-                <ProductCard key={p.slug} product={p} />
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -337,102 +236,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SUN-DRIED TOMATO BOTANICAL MANIFESTO BAND (homepage/image2.jpg inspiration) */}
-      <section className="gg-tomato-manifesto surface-tomato">
-        <div className="gg-container">
-          <div className="gg-tomato-frame">
-            <span className="gg-eyebrow">{homeTomatoManifesto.eyebrow}</span>
-            <h2
-              className="gg-display-title"
-              style={{
-                fontSize: "clamp(1.9rem, 3.8vw, 3.2rem)",
-                marginTop: "0.9rem",
-                color: "var(--gg-cream-soft)",
-              }}
-            >
-              “{homeTomatoManifesto.quote}”
-            </h2>
-            <p
-              className="gg-serif-body"
-              style={{
-                marginTop: "1.15rem",
-                maxWidth: "56ch",
-                marginInline: "auto",
-                color: "rgba(241, 239, 231, 0.9)",
-              }}
-            >
-              {homeTomatoManifesto.body}
-            </p>
-            <div style={{ marginTop: "1.75rem" }}>
-              <Link
-                to={homeTomatoManifesto.ctaTo}
-                className="gg-btn gg-btn-outline-light"
-              >
-                {homeTomatoManifesto.ctaLabel} <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. PRODUCT DETAILS ("It's in the little details" — homepage.docx) */}
-      <section className="gg-section">
-        <div className="gg-container">
-          <div style={{ maxWidth: "660px" }}>
-            <span className="gg-eyebrow">{homeProductDetails.eyebrow}</span>
-            <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-              {homeProductDetails.title}
-            </h2>
-            <p
-              className="gg-serif-body"
-              style={{ marginTop: "0.7rem", color: "var(--gg-muted)" }}
-            >
-              {homeProductDetails.lead}
-            </p>
-          </div>
-
-          <div className="gg-details-grid">
-            {homeProductDetails.pillars.map((pil) => (
-              <div key={pil.number} className="gg-detail-pillar">
-                <div className="gg-detail-pillar-icon">
-                  <Sparkles size={18} />
-                </div>
-                <span
-                  style={{
-                    fontSize: "0.7rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.16em",
-                    color: "var(--gg-tomato)",
-                  }}
-                >
-                  {pil.number}
-                </span>
-                <h3
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "1.4rem",
-                    color: "var(--gg-garden)",
-                  }}
-                >
-                  {pil.title}
-                </h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "1.02rem",
-                    lineHeight: 1.6,
-                    color: "var(--gg-muted)",
-                  }}
-                >
-                  {pil.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. JOURNAL QUICK READS (homepage.docx) */}
+      {/* 5. JOURNAL QUICK READS (homepage.docx) */}
       <section
         className="gg-section"
         style={{
@@ -497,7 +301,93 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. SOCIAL MEDIA + NEWSLETTER (homepage.docx) */}
+      {/* 6. PRODUCT DETAILS */}
+      <section className="gg-section">
+        <div className="gg-container">
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: "1rem",
+              marginBottom: "1.75rem",
+            }}
+          >
+            <div>
+              <span className="gg-eyebrow">{homeProductShowcase.eyebrow}</span>
+              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
+                {homeProductShowcase.title}
+              </h2>
+            </div>
+            <Link to="/shop" className="gg-btn gg-btn-outline">
+              {homeProductShowcase.ctaLabel} <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="gg-products-grid-4">
+            {products.slice(0, 4).map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. INSTAGRAM POSTS */}
+      <section className="gg-section gg-instagram-section">
+        <div className="gg-container">
+          <div className="gg-instagram-header">
+            <div>
+              <span className="gg-eyebrow">{homeInstagramFeed.eyebrow}</span>
+              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
+                {homeInstagramFeed.title}
+              </h2>
+            </div>
+            <a
+              href={instagramSocial.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gg-btn gg-btn-outline"
+            >
+              {homeInstagramFeed.ctaLabel} <ArrowUpRight size={14} />
+            </a>
+          </div>
+          <div className="gg-instagram-marquee" role="region" aria-label="Instagram posts preview">
+            <div className="gg-instagram-track">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  className="gg-instagram-group"
+                  aria-hidden={isDuplicate}
+                  key={isDuplicate ? "duplicate" : "primary"}
+                >
+                  {instagramPosts.map((product) => (
+                    <a
+                      key={`${product.slug}-${isDuplicate ? "duplicate" : "primary"}`}
+                      href={instagramSocial.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gg-instagram-post"
+                      aria-label={`View ${product.name} on Instagram`}
+                      tabIndex={isDuplicate ? -1 : undefined}
+                    >
+                      <img
+                        src={product.images[0]}
+                        alt={product.name}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="gg-instagram-post-overlay" aria-hidden="true">
+                        <Instagram size={24} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. NEWSLETTER */}
       <section className="gg-section">
         <div className="gg-container">
           <div className="gg-newsletter-box">
@@ -513,28 +403,6 @@ export function HomePage() {
                 Receive seasonal fabric launches, wholesale line-sheet alerts,
                 and slow-fashion essays — zero spam, only digital impressions.
               </p>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "0.65rem",
-                  marginTop: "1.25rem",
-                }}
-              >
-                {siteConfig.social.map((soc) => (
-                  <a
-                    key={soc.id}
-                    href={soc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="gg-filter-pill"
-                    style={{ textDecoration: "none" }}
-                  >
-                    {soc.label}
-                  </a>
-                ))}
-              </div>
             </div>
 
             <div>

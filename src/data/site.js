@@ -6,6 +6,7 @@
 export const siteConfig = {
   name: "greatergood",
   legalName: "greatergood eco",
+  brandSubtitle: "Made with Purpose",
   tagline: "Sustainable Fashion & Ethical Private Label Manufacturing from India, for the World.",
   description:
     "End-to-end sustainable apparel & private-label manufacturing using plant-based, GOTS-certified, and ahimsa fabrics inside a SMETA 4-Pillar audited facility.",
@@ -141,10 +142,10 @@ export const announcementConfig = {
       to: "/certifications",
     },
     {
-      id: "private-label",
-      text: "Private Label & White Label MOQ 500 pcs / style • 2–3 Weeks Sampling",
-      linkLabel: "Start an Enquiry",
-      to: "/private-label",
+      id: "brand-values",
+      text: "Thoughtfully Made • Ethical • Plant-Based",
+      linkLabel: "Discover Our Values",
+      to: "/our-values",
     },
     {
       id: "wholesale",

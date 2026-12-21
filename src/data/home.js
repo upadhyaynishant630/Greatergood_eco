@@ -5,28 +5,19 @@
  * 3. Sustainability (Certifications)
  * 4. Why Greatergood / Mission & Values
  * 5. Journal (Blog)
- * 6. Social Media + Newsletter
- * 7. Product Details ("It's in the little details")
+ * 6. Product Details
+ * 7. Instagram Posts
+ * 8. Newsletter
  */
 
 export const homeBanner = {
-  eyebrow: "Ethical • Sustainable • Plant-Based",
-  headline: "greatergood has a Mission. And It's Bigger Than Just Fashion.",
-  headlineEmphasis: "Bigger Than Just Fashion.",
-  lead: "At greatergood, we're choosing a different path. Every piece we create is designed with intention — reducing waste, respecting materials, and rethinking how clothing should exist in a modern world. From fiber to finish, our process prioritizes smarter production, responsible sourcing, and garments made to be worn longer, not replaced sooner.",
-  subQuote: "Because sustainability shouldn't be an afterthought — it should be the foundation.",
+  keywords: ["Ethical", "Sustainable", "Plant-Based"],
+  headline: "Designed for a good time and a long time.",
+  supportingText: "Thoughtfully made with plant-based fabrics and care.",
+  ctaLabel: "Explore the collection",
   desktopImage: "https://greatergoodeco.com/wp-content/uploads/2026/12/GG-home-banner.jpg",
-  mobileImage: "https://greatergoodeco.com/wp-content/uploads/2026/12/greatergood-mobile-version-new.jpg",
-  floatingCard: {
-    eyebrow: "Made in India, For the World",
-    title: "Wear More. Waste Less.",
-    copy: "Designed using GOTS-certified fabrics in a SMETA 4-Pillar audited manufacturing facility.",
-    stats: [
-      { value: "36", label: "Wholesale Styles" },
-      { value: "8", label: "Global Audits" },
-      { value: "0%", label: "Plastic Packaging" },
-    ],
-  },
+  mobileImage:
+    "https://greatergoodeco.com/wp-content/uploads/2026/12/greatergood-mobile-version-new.jpg",
 };
 
 export const homeCategoryCards = [
@@ -68,69 +59,45 @@ export const homeCategoryCards = [
 ];
 
 export const homeValues = {
-  eyebrow: "Why Greatergood",
-  title: "Designed for a good time and a long time.",
-  lead: "Brand values articulate the principles that guide every stitch, fibre selection, dye bath, and partnership. Intentional, warm, restrained, and deeply crafted.",
+  eyebrow: "Our Values",
+  title: "Guided by what matters.",
+  lead: "Our values shape the choices we make, the details we keep, and the standards we hold ourselves to.",
   cards: [
     {
-      title: "Ethical & Fair",
-      subtitle: "Ethical production. Made by people who are paid fairly and treated even better.",
+      title: "Intentionality",
+      subtitle: "Every element has purpose.",
       image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Ethical-fabric.jpeg",
-      to: "/ethical",
+      to: "/our-values",
     },
     {
-      title: "Plant-Based Fibres",
-      subtitle: "Better materials that love you & the planet. Biodegradable, breathable, renewable.",
+      title: "Warmth",
+      subtitle: "Emotional depth and human feeling.",
       image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Fabrics-1.jpg",
-      to: "/fabrics",
+      to: "/our-values",
     },
     {
-      title: "Zero-Waste Craft",
-      subtitle: "Packaging that's made to disappear — cornstarch, seed paper, and leftover cloth.",
+      title: "Restraint",
+      subtitle: "Fewer elements, chosen well.",
       image: "https://greatergoodeco.com/wp-content/uploads/2026/02/Zero-waste.jpg",
-      to: "/impact",
+      to: "/our-values",
     },
     {
-      title: "Certified Integrity",
-      subtitle: "Only digital impressions. Every claim is verified by independent global audits.",
+      title: "Craft",
+      subtitle: "Respect for detail, material, and construction.",
       image: "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-1.jpg",
-      to: "/certifications",
+      to: "/our-values",
     },
   ],
 };
 
-export const homeTomatoManifesto = {
-  eyebrow: "Our Founding Philosophy",
-  quote: "We do not inherit the Earth from our ancestors — we borrow it from our children.",
-  body: "Together, we'll bring thoughtful plant-based textiles, azo-free natural dyes, and zero-waste silhouettes to conscious wardrobes and private-label partners worldwide.",
-  ctaLabel: "Explore Private Label",
-  ctaTo: "/private-label",
+export const homeProductShowcase = {
+  eyebrow: "Product Details",
+  title: "Explore the collection.",
+  ctaLabel: "Shop all",
 };
 
-export const homeProductDetails = {
-  eyebrow: "Craftsmanship",
-  title: "It's in the little details",
-  lead: "Clothes designed to move through time — not trends. Made to stay relevant, season after season.",
-  pillars: [
-    {
-      
-      title: "Sustainable Lining",
-      body: "100% recycled cotton and vegan silk linings ensure zero synthetic polyester ever touches your skin.",
-    },
-    {
-      
-      title: "Certified Factory",
-      body: "Produced inside an ISO 9001, ISO 14001, SA 8000 & SMETA 4-Pillar audited atelier in India.",
-    },
-    {
-     
-      title: "Eco-Friendly Trims",
-      body: "Natural shell buttons, carved wooden closures, and responsibly sourced biodegradable threads.",
-    },
-    {
-    
-      title: "Fabric Reports & GSM",
-      body: "Full fibre traceability, GSM verification, and environmental savings metrics on every single product.",
-    },
-  ],
+export const homeInstagramFeed = {
+  eyebrow: "On Instagram",
+  title: "Good things, shared.",
+  ctaLabel: "Follow @greatergoodeco",
 };

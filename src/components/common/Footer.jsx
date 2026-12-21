@@ -7,6 +7,14 @@ export function Footer() {
 
   return (
     <footer className="gg-footer surface-dark">
+      <div className="gg-container gg-footer-intro">
+        <h2>{siteConfig.tagline}</h2>
+        <Link to={siteConfig.ctaTo} className="gg-footer-intro-cta">
+          {siteConfig.ctaLabel}
+          <ArrowUpRight size={16} />
+        </Link>
+      </div>
+
       <div className="gg-container gg-footer-grid">
         <div>
           <Link to="/" className="gg-brand-logo" style={{ color: "var(--gg-cream)" }}>
@@ -25,9 +33,6 @@ export function Footer() {
             <span>
               <span className="gg-brand-wordmark" style={{ color: "var(--gg-cream)" }}>
                 greatergood
-              </span>
-              <span className="gg-brand-sub" style={{ color: "#E8C5BF" }}>
-                Sustainable Manufacturing • India
               </span>
             </span>
           </Link>
