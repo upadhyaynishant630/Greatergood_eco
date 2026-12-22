@@ -5,15 +5,21 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, Instagram, ShieldCheck } from "
 import {
   homeBanner,
   homeCategoryCards,
+  homeFabricGuide,
   homeInstagramFeed,
   homeProductShowcase,
   homeValues,
 } from "@/data/home";
 import { certificationsList } from "@/data/certifications";
+import { fabricsList } from "@/data/fabrics";
 import { journalArticles } from "@/data/journal";
 import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import { ProductCard } from "@/components/product/ProductCard";
+
+const homeShopFabrics = fabricsList.filter((fabric) =>
+  products.some((product) => product.fabricKey === fabric.slug),
+);
 
 export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -113,7 +119,32 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. SUSTAINABILITY & CERTIFICATIONS (homepage.docx) */}
+      {/* 3. SHOP BY FABRIC */}
+      <section className="gg-home-fabric-section" aria-labelledby="home-fabric-heading">
+        <div className="gg-container">
+          <h2 id="home-fabric-heading" className="gg-section-title gg-home-fabric-title">
+            {homeFabricGuide.title}
+          </h2>
+          <div className="gg-home-fabric-grid">
+            {homeShopFabrics.map((fabric) => (
+              <Link
+                key={fabric.slug}
+                to="/shop"
+                search={{ fabric: fabric.slug }}
+                className="gg-home-fabric-card"
+                aria-label={`Shop ${fabric.name}`}
+              >
+                <span className="gg-home-fabric-image">
+                  <img src={fabric.heroImage} alt="" loading="lazy" decoding="async" />
+                </span>
+                <span className="gg-home-fabric-name">{fabric.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. SUSTAINABILITY & CERTIFICATIONS (homepage.docx) */}
       <section className="gg-section gg-certs-band surface-dark">
         <div className="gg-container">
           <div
@@ -201,7 +232,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. WHY GREATERGOOD / VALUES (homepage/image3.jpg inspiration) */}
+      {/* 5. WHY GREATERGOOD / VALUES (homepage/image3.jpg inspiration) */}
       <section className="gg-section">
         <div className="gg-container">
           <div className="gg-values-header">
@@ -236,7 +267,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. JOURNAL QUICK READS (homepage.docx) */}
+      {/* 6. JOURNAL QUICK READS (homepage.docx) */}
       <section
         className="gg-section"
         style={{
@@ -301,7 +332,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. PRODUCT DETAILS */}
+      {/* 7. PRODUCT DETAILS */}
       <section className="gg-section">
         <div className="gg-container">
           <div
@@ -332,7 +363,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. INSTAGRAM POSTS */}
+      {/* 8. INSTAGRAM POSTS */}
       <section className="gg-section gg-instagram-section">
         <div className="gg-container">
           <div className="gg-instagram-header">
@@ -387,7 +418,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. NEWSLETTER */}
+      {/* 9. NEWSLETTER */}
       <section className="gg-section">
         <div className="gg-container">
           <div className="gg-newsletter-box">

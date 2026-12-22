@@ -63,7 +63,6 @@ export function ProductCard({ product }) {
           >
             {product.name}
           </Link>
-          <span className="gg-product-price">${product.wholesalePriceUsd} FOB</span>
         </div>
 
         <span className="gg-product-fabric">{product.fabricComposition}</span>

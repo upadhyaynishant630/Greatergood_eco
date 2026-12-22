@@ -2,12 +2,13 @@
  * Homepage section content & editorial copy matching homepage.docx flow:
  * 1. Banner (ethical sustainable plantbased)
  * 2. Shop Categories
- * 3. Sustainability (Certifications)
- * 4. Why Greatergood / Mission & Values
- * 5. Journal (Blog)
- * 6. Product Details
- * 7. Instagram Posts
- * 8. Newsletter
+ * 3. Shop by Fabric
+ * 4. Sustainability (Certifications)
+ * 5. Why Greatergood / Mission & Values
+ * 6. Journal (Blog)
+ * 7. Product Details
+ * 8. Instagram Posts
+ * 9. Newsletter
  */
 
 export const homeBanner = {
@@ -58,6 +59,10 @@ export const homeCategoryCards = [
   },
 ];
 
+export const homeFabricGuide = {
+  title: "Shop by Fabric",
+};
+
 export const homeValues = {
   eyebrow: "Our Values",
   title: "Guided by what matters.",
@@ -84,7 +89,7 @@ export const homeValues = {
     {
       title: "Craft",
       subtitle: "Respect for detail, material, and construction.",
-      image: "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-1.jpg",
+      image: "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-2.jpg",
       to: "/our-values",
     },
   ],

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Search, SlidersHorizontal, X } from "lucide-react";
 
-import { priceTiers, productCategories, products } from "@/data/products";
+import { productCategories, products } from "@/data/products";
 import { fabricsList } from "@/data/fabrics";
 import { ProductCard } from "@/components/product/ProductCard";
 
@@ -14,45 +14,29 @@ const shopFabrics = fabricsList.filter((fab) =>
  * Shop Page matching shop page.docx specifications:
  * - All categories mentioned in shop page
  * - Shop by category + Shop by fabrics
- * - Highlight products in big (2-up monumental showcase)
  * - 4 products in one row
- * - Filters: category, fabrics, pricing + live search
+ * - Filters: category, fabrics + live search
  * - Interactive Atelier Lookbook Hotspot banner (inspired by shop page/image3.jpg)
  */
 export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
   const [category, setCategory] = useState(initialCategory || "all");
   const [fabric, setFabric] = useState(initialFabric || "all");
-  const [priceTier, setPriceTier] = useState("all");
   const [query, setQuery] = useState("");
   const [activeHotspot, setActiveHotspot] = useState(0);
 
-  const highlighted = useMemo(
-    () =>
-      products
-        .filter((p) => p.isFeatured && (fabric === "all" || p.fabricKey === fabric))
-        .slice(0, 2),
-    [fabric]
-  );
-
   const filtered = useMemo(() => {
-    const tier = priceTiers.find((t) => t.id === priceTier);
     const q = query.trim().toLowerCase();
 
     return products.filter((p) => {
       if (category !== "all" && p.category !== category) return false;
       if (fabric !== "all" && p.fabricKey !== fabric) return false;
-      if (tier && tier.id !== "all") {
-        if (p.wholesalePriceUsd < tier.min || p.wholesalePriceUsd > tier.max) {
-          return false;
-        }
-      }
       if (q) {
         const hay = `${p.name} ${p.sku} ${p.fabricComposition} ${p.colorName}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [category, fabric, priceTier, query]);
+  }, [category, fabric, query]);
 
   const lookbookHotspots = [
     {
@@ -81,7 +65,6 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
   const resetFilters = () => {
     setCategory("all");
     setFabric("all");
-    setPriceTier("all");
     setQuery("");
   };
 
@@ -95,7 +78,7 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
         <div className="gg-container">
           <div className="gg-shop-hero-top">
             <div>
-              <span className="gg-eyebrow">Wholesale & Curated Retail</span>
+              <span className="gg-eyebrow">Wholesale & Private Label</span>
               <h1 className="gg-display-title" style={{ marginTop: "0.5rem" }}>
                 Curated Plant-Based Silhouettes
               </h1>
@@ -211,106 +194,7 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
       </section>
 
       <div className="gg-container gg-section" style={{ paddingTop: "2.75rem" }}>
-        {/* Highlight Products in Big (shop page.docx) */}
-        {highlighted.length > 0 && (
-          <section aria-labelledby="highlight-heading" style={{ marginBottom: "3.5rem" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <div>
-                <span className="gg-eyebrow">Atelier Highlights</span>
-                <h2
-                  id="highlight-heading"
-                  className="gg-section-title"
-                  style={{ marginTop: "0.35rem" }}
-                >
-                  Signature Silhouettes
-                </h2>
-              </div>
-            </div>
-
-            <div className="gg-highlight-grid">
-              {highlighted.map((item) => (
-                <Link
-                  key={item.slug}
-                  to="/product/$slug"
-                  params={{ slug: item.slug }}
-                  className="gg-highlight-card"
-                >
-                  <div className="gg-highlight-img">
-                    <img src={item.images[0]} alt={item.name} />
-                  </div>
-                  <div className="gg-highlight-body">
-                    <div>
-                      <span className="gg-eyebrow">{item.sku}</span>
-                      <h3
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "1.8rem",
-                          color: "var(--gg-garden)",
-                          marginTop: "0.45rem",
-                          lineHeight: 1.12,
-                        }}
-                      >
-                        {item.name}
-                      </h3>
-                      <p
-                        style={{
-                          fontFamily: "var(--font-serif)",
-                          fontStyle: "italic",
-                          fontSize: "1.08rem",
-                          color: "var(--gg-muted)",
-                          marginTop: "0.35rem",
-                        }}
-                      >
-                        {item.fabricComposition} • {item.gsm} GSM
-                      </p>
-                      <p
-                        style={{
-                          fontFamily: "var(--font-serif)",
-                          fontSize: "0.98rem",
-                          lineHeight: 1.55,
-                          color: "var(--gg-ink)",
-                          marginTop: "0.85rem",
-                        }}
-                      >
-                        {item.details[0] || "Thoughtfully crafted zero-waste silhouette."}
-                      </p>
-                    </div>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        marginTop: "1.25rem",
-                        paddingTop: "1rem",
-                        borderTop: "1px solid var(--gg-border)",
-                      }}
-                    >
-                      <strong style={{ color: "var(--gg-tomato)", fontSize: "1rem" }}>
-                        ${item.wholesalePriceUsd} FOB
-                      </strong>
-                      <span
-                        style={{
-                          fontSize: "0.72rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.14em",
-                          textTransform: "uppercase",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "0.35rem",
-                        }}
-                      >
-                        Inspect Piece <ArrowRight size={13} />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Filter Toolbar: Category and Pricing */}
+        {/* Filter Toolbar: Category */}
         <section className="gg-filter-bar" aria-label="Catalog Filters">
           <div
             style={{
@@ -337,7 +221,7 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
               {products.length})
             </span>
 
-            {(category !== "all" || fabric !== "all" || priceTier !== "all" || query) && (
+            {(category !== "all" || fabric !== "all" || query) && (
               <button
                 type="button"
                 onClick={resetFilters}
@@ -375,20 +259,6 @@ export function ShopPage({ initialCategory = "all", initialFabric = "all" }) {
             ))}
           </div>
 
-          <div className="gg-filter-row">
-            <span className="gg-filter-label">Pricing Tier</span>
-            {priceTiers.map((tier) => (
-              <button
-                key={tier.id}
-                type="button"
-                className="gg-filter-pill"
-                data-active={priceTier === tier.id ? "true" : "false"}
-                onClick={() => setPriceTier(tier.id)}
-              >
-                {tier.label}
-              </button>
-            ))}
-          </div>
         </section>
 
         {/* 4 Products in One Row (shop page.docx) */}

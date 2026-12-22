@@ -60,7 +60,7 @@ export function WhatsAppFloat() {
           position: fixed;
           right: max(24px, env(safe-area-inset-right));
           bottom: max(24px, env(safe-area-inset-bottom));
-          z-index: 9999;
+          z-index: 90;
 
           display: flex;
           flex-direction: column;

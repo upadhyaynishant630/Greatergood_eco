@@ -8,13 +8,6 @@ export const productCategories = [
   { id: "jackets-and-blazers", label: "Jackets & Blazers", count: 1 },
 ];
 
-export const priceTiers = [
-  { id: "all", label: "All Price Tiers" },
-  { id: "under-55", label: "Under $55 FOB", min: 0, max: 54 },
-  { id: "55-75", label: "$55 – $75 FOB", min: 55, max: 75 },
-  { id: "76-plus", label: "$76+ FOB", min: 76, max: 999 },
-];
-
 export const products = [
   {
     "slug": "belted-pleated-shirtdress",
@@ -53,7 +46,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 68,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/10/Belted-Pleated-Shirtdress-1.jpg",
@@ -67,7 +59,6 @@ export const products = [
       "Sleeves : Long sleeves with cuffs",
       "Closure : Center front concealed placket with shell buttons and removable belt"
     ],
-    "isFeatured": true,
     "isNew": true,
     "impact": {
       "waterSavedPct": 82,
@@ -115,7 +106,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 74,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/White-Dress-4.jpg",
@@ -128,7 +118,6 @@ export const products = [
       "Sleeves : Sleeveless",
       "Closure : Invisible zip closure at centre back."
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 82,
@@ -176,7 +165,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 80,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/Shirtdress-with-belt.jpg",
@@ -190,7 +178,6 @@ export const products = [
       "Sleeves : long sleeves with gathered cuffs",
       "Closure : front button placket"
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 91,
@@ -238,7 +225,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 86,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/Puff-Sleeve-Dress-4.jpg",
@@ -252,7 +238,6 @@ export const products = [
       "Sleeves : Statement puff sleeves",
       "Closure : Invisible zip closure at centre back"
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 72,
@@ -300,7 +285,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 48,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/Deep-Neck-Top-1.jpg",
@@ -314,7 +298,6 @@ export const products = [
       "Sleeves : Long sleeves with gathered cuffs",
       "Closure : Invisible zip closure at centre back"
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 72,
@@ -362,7 +345,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 54,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/Halter-Top-4.jpg",
@@ -376,7 +358,6 @@ export const products = [
       "Sleeves : Sleeveless",
       "Closure : Invisible zip closure at centre back"
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 72,
@@ -424,7 +405,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 60,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/White-Top-1.jpg",
@@ -437,7 +417,6 @@ export const products = [
       "Silhouette : V-neck top with a fluid silhouette and wide sleeves, designed for effortless comfort and understated elegance.",
       "Sleeves : Wide flowy sleeves."
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 82,
@@ -485,7 +464,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 86,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/07/Black-Dress-2.jpg",
@@ -499,7 +477,6 @@ export const products = [
       "Sleeves : Sleeveless",
       "Closure : Invisible zip closure on the side"
     ],
-    "isFeatured": false,
     "isNew": true,
     "impact": {
       "waterSavedPct": 86,
@@ -547,7 +524,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 54,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/05/pleated-underlayer-skirt-1.jpg",
@@ -560,7 +536,6 @@ export const products = [
       "Front – High waistband with pleated underlayer panels and side pockets",
       "Closure – Invisible zip at centre back"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -608,7 +583,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 74,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/05/Image_01.jpg",
@@ -622,7 +596,6 @@ export const products = [
       "Sleeves – Structured through shoulder full sleeves with cuffs",
       "Back – Cape yolk"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -670,7 +643,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 66,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/05/Pleated-midi-skirt-3.jpg",
@@ -683,7 +655,6 @@ export const products = [
       "Front – Knife pleats with buckle detail on waistband",
       "Closure – Invisible zip at centre back"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -731,7 +702,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 86,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/05/green-haze-4.jpg",
@@ -746,7 +716,6 @@ export const products = [
       "Sleeves – Short sleeves with turned-up cuff sleeve tab & button.",
       "Closure – Invisible zip at centre back"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -794,7 +763,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 68,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/05/Wrap-sash-dress-3.jpg",
@@ -808,7 +776,6 @@ export const products = [
       "Sleeves – Short cap sleeves",
       "Closure – Invisible zip at the back"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -856,7 +823,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 74,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/05/Clover-shirtdress-3.jpg",
@@ -869,7 +835,6 @@ export const products = [
       "Front : Pointed collar with button placket and self fabric belt tie",
       "Back : Long sleeves with cuffs with optional roll up tab"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -917,7 +882,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 108,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/02/Tailored-Blazer-1.jpg",
@@ -932,7 +896,6 @@ export const products = [
       "Sleeves : 4-button cuff sleeves",
       "Finish : Clean, tailored, minimal visible topstitching finish"
     ],
-    "isFeatured": true,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -980,7 +943,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 72,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/02/GG-23-1.jpg",
@@ -993,7 +955,6 @@ export const products = [
       "Front : Four inverted pleats (2 front, 2 back)",
       "Hem finish : clean turn-up (blind stitch recommended to keep an uninterrupted face"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -1041,7 +1002,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S, M, L, XL, XXL",
-    "wholesalePriceUsd": 68,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2026/01/1.jpg",
@@ -1057,7 +1017,6 @@ export const products = [
       "Sleeves : Set-in long sleeves with sleeve vent detail and 3-button cuff (each sleeve).",
       "Back : Center-back seam with yoke seam detail"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -1105,7 +1064,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 94,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-29-Co-ord-set-1-1.jpg",
@@ -1120,7 +1078,6 @@ export const products = [
       "Trouser: High-rise waist with belt loops, zip fly, button closure, straight leg.",
       "Slant side pockets; back welt pockets; pressed center creases."
     ],
-    "isFeatured": true,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -1168,7 +1125,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 60,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-02-Shirt-4.jpg",
@@ -1184,7 +1140,6 @@ export const products = [
       "Sleeves: Long sleeve with sleeve placket, cuff with 2 buttons for adjustable opening.",
       "Hem: Shirt-tail curved hem, longer at back, side seams reinforced with bartacks at hem curve ends."
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -1232,7 +1187,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 72,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-27-Trouser-1-2.jpg",
@@ -1247,7 +1201,6 @@ export const products = [
       "Leg Silhouette : Wide straight leg full length",
       "Back : welt pockets (single welt) with button closure and center-back seam."
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -1295,7 +1248,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 54,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-26-Trouser-1-1.jpg",
@@ -1311,7 +1263,6 @@ export const products = [
       "Back pockets: welt pockets with button .",
       "Leg silhouette: straight leg pressed crease line"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -1359,7 +1310,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 94,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/Canvas-Crop-Top-1.jpg",
@@ -1378,7 +1328,6 @@ export const products = [
       "Functional side seam pockets.",
       "Closure: invisible zip"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -1426,7 +1375,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 60,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-27-Trouser-3-1.jpg",
@@ -1440,7 +1388,6 @@ export const products = [
       "Back : invisible zipper with hook & eye at top for security.",
       "Hem finish: clean narrow double-turn hem"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 91,
@@ -1488,7 +1435,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 66,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-13-Top-blouse-1-1.jpg",
@@ -1502,7 +1448,6 @@ export const products = [
       "Sleeves : Elbow length with roll cuff and adjustable side tie",
       "Back : Keyhole opening with button closure"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 82,
@@ -1550,7 +1495,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 48,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-10-2.jpg",
@@ -1565,7 +1509,6 @@ export const products = [
       "Sleeves : Elbow length with Contrast cuff band",
       "Lining: Lining hem to finish clean; tack at seams; no lining roll to outside."
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -1613,7 +1556,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 60,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-22-Wrap-Skirt-4.jpg",
@@ -1627,7 +1569,6 @@ export const products = [
       "Internal security closure at inside waist",
       "Pockets : Side seam pockets with pocket bags attached to lining."
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -1675,7 +1616,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 100,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-20-1.jpg",
@@ -1693,7 +1633,6 @@ export const products = [
       "Closure : Centre fly zip + hook & bar",
       "Pockets: side seam pockets with back welt pockets"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 91,
@@ -1741,7 +1680,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 66,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-14-1.jpg",
@@ -1755,7 +1693,6 @@ export const products = [
       "Sleeves : long sleeves with cuff and sleeve placket",
       "Back : Back yolk with center back pleats"
     ],
-    "isFeatured": true,
     "isNew": false,
     "impact": {
       "waterSavedPct": 86,
@@ -1803,7 +1740,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 68,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-08-Dress-1-1.jpg",
@@ -1816,7 +1752,6 @@ export const products = [
       "Belt : Attached belt with self fabric",
       "Sleeves : 3/4 sleeves"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 74,
@@ -1864,7 +1799,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 74,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/Image_01.jpg",
@@ -1877,7 +1811,6 @@ export const products = [
       "Sleeves : sleeveless one shoulder",
       "Closure : invisible zip closure at centre back"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 91,
@@ -1925,7 +1858,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 60,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-28-Blouse-3-1.jpg",
@@ -1939,7 +1871,6 @@ export const products = [
       "Sleeves : Long sleeves with volume gathered into wide cuffs with button closure",
       "Closure : button closure at centre back"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 86,
@@ -1987,7 +1918,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 72,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/Image_01-1.jpg",
@@ -2005,7 +1935,6 @@ export const products = [
       "7. Hem finish: cuff / turn-up hem (as per sketch) — finalize hem depth and stitch type (blind/edge stitch).",
       "8. Seam allowances: standard SA 1 cm (unless otherwise specified); hem allowance 4 cm (TBC)."
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 72,
@@ -2053,7 +1982,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 48,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-12-Shirt-1-1.jpg",
@@ -2068,7 +1996,6 @@ export const products = [
       "Back : back yolk with centre box pleat",
       "Sleeves : long sleeves with adjustable button cuffs"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -2116,7 +2043,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 54,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-11-1.jpg",
@@ -2131,7 +2057,6 @@ export const products = [
       "Back : back yolk with centre box pleat",
       "Sleeves : Elbow length"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -2179,7 +2104,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 80,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/GG-07-3.jpg",
@@ -2192,7 +2116,6 @@ export const products = [
       "Defined waist with narrow waistband detail.",
       "Closure : Centre back invisible zipper closure (zip to extend below waist)."
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,
@@ -2240,7 +2163,6 @@ export const products = [
       "XXL"
     ],
     "sizeRange": "S – XXL",
-    "wholesalePriceUsd": 86,
     "moq": "500 pcs / style (Private Label) • Trial packs available",
     "images": [
       "https://greatergoodeco.com/wp-content/uploads/2025/12/1.jpg",
@@ -2255,7 +2177,6 @@ export const products = [
       "Panelled A-line skirt (midi length) for controlled flare",
       "Clean back with center-back invisible zipper"
     ],
-    "isFeatured": false,
     "isNew": false,
     "impact": {
       "waterSavedPct": 78,

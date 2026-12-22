@@ -15,11 +15,6 @@ export function InquiryDrawer() {
 
   if (!drawerOpen) return null;
 
-  const estimatedTotal = items.reduce(
-    (sum, it) => sum + (it.priceUsd || 0) * it.qty,
-    0
-  );
-
   return (
     <>
       <div
@@ -135,17 +130,6 @@ export function InquiryDrawer() {
                   >
                     {item.sku} • Size {item.size} • {item.color}
                   </p>
-                  <p
-                    style={{
-                      fontSize: "0.75rem",
-                      color: "var(--gg-tomato)",
-                      fontWeight: 600,
-                      marginTop: "0.2rem",
-                    }}
-                  >
-                    Est. ${item.priceUsd} FOB / unit
-                  </p>
-
                   <div
                     style={{
                       display: "flex",
@@ -205,21 +189,6 @@ export function InquiryDrawer() {
 
         {items.length > 0 && (
           <div className="gg-drawer-footer">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                marginBottom: "0.85rem",
-                fontSize: "0.88rem",
-              }}
-            >
-              <span style={{ color: "var(--gg-muted)" }}>
-                Sample / Line Reference Total
-              </span>
-              <strong style={{ color: "var(--gg-garden)" }}>
-                ${estimatedTotal} USD
-              </strong>
-            </div>
             <Link
               to="/contact"
               className="gg-btn gg-btn-primary"

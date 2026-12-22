@@ -6,7 +6,7 @@
 export const siteConfig = {
   name: "greatergood",
   legalName: "greatergood eco",
-  brandSubtitle: "Made with Purpose",
+  brandSubtitles: ["Made with Purpose", "Thoughtfully Made", "Mindfully Crafted"],
   tagline: "Sustainable Fashion & Ethical Private Label Manufacturing from India, for the World.",
   description:
     "End-to-end sustainable apparel & private-label manufacturing using plant-based, GOTS-certified, and ahimsa fabrics inside a SMETA 4-Pillar audited facility.",

@@ -1121,8 +1121,77 @@
   text-transform: uppercase;
 }
 
+.gg-home-fabric-section {
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  border-block: 1px solid var(--gg-border);
+  background: var(--gg-cream-soft);
+}
+
+.gg-home-fabric-title {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+.gg-home-fabric-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+.gg-home-fabric-card {
+  min-width: 0;
+  color: var(--gg-garden);
+  text-align: center;
+  text-decoration: none;
+}
+
+.gg-home-fabric-image {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--gg-cream-deep);
+}
+
+.gg-home-fabric-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.gg-home-fabric-name {
+  display: block;
+  margin-top: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.15vw, 1.05rem);
+  line-height: 1.35;
+}
+
+.gg-home-fabric-card:hover .gg-home-fabric-image img {
+  transform: scale(1.045);
+}
+
+.gg-home-fabric-card:focus-visible {
+  outline: 3px solid var(--gg-tomato);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .gg-home-fabric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .gg-home-fabric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+}
+
 /* ========================================================================== 
-   3. SUSTAINABILITY & CERTIFICATIONS
+   4. SUSTAINABILITY & CERTIFICATIONS
    ========================================================================== */
 
 .gg-certs-band {

@@ -1,5 +1,4 @@
 
-
 .gg-announcement,
 .gg-announcement *,
 .gg-navbar,
@@ -391,135 +390,212 @@
 }
 
 
-/* ========================================================================== 
-   2. STICKY NAVBAR
+
+/* ==========================================================================
+   PREMIUM NAVBAR SYSTEM — REFINED BOTANICAL EDITORIAL DESIGN
    ========================================================================== */
+
+/* ========================================================================== 
+   GREATERGOOD ECO — PREMIUM NAVBAR OVERRIDE
+   Botanical editorial style | Responsive | Existing JSX class names
+
+   HOW TO USE
+   1. Paste this entire file at the VERY END of src/styles/layout.css
+      (or the file where the current .gg-navbar styles live).
+   2. Keep your existing announcement bar, footer, floating button and
+      inquiry-bag drawer CSS. This block only restyles the navbar system.
+   3. No JSX or route changes are required for these visual improvements.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. NAVBAR FOUNDATION
+--------------------------------------------------------------------------- */
+
+.gg-navbar,
+.gg-navbar *,
+.gg-mobile-backdrop,
+.gg-mobile-drawer,
+.gg-mobile-drawer * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gg-navbar,
+.gg-mobile-drawer {
+  --gg-nav-forest: var(--gg-garden, #244a3b);
+  --gg-nav-forest-deep: var(--gg-garden-deep, #153c30);
+  --gg-nav-cream: var(--gg-cream, #f1efe7);
+  --gg-nav-paper: var(--gg-cream-soft, #f8f6ee);
+  --gg-nav-accent: var(--gg-tomato, #bd6658);
+  --gg-nav-border: rgba(36, 74, 59, 0.14);
+  --gg-nav-shadow: 0 14px 38px rgba(19, 49, 39, 0.09);
+}
 
 .gg-navbar {
   position: sticky;
   top: 0;
-  z-index: 100;
-  width: 100%;
+  z-index: 110;
   isolation: isolate;
-  background: rgba(248, 247, 242, 0.94);
-  border-bottom: 1px solid rgba(36, 74, 59, 0.13);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  background: rgba(250, 249, 244, 0.94);
+  border-bottom: 1px solid var(--gg-nav-border);
+  box-shadow: 0 5px 20px rgba(19, 49, 39, 0.035);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
   transition:
-    background-color 300ms ease,
-    border-color 300ms ease,
-    box-shadow 300ms ease;
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
 }
 
 .gg-navbar::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
+  z-index: 2;
   height: 2px;
   pointer-events: none;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--gg-tomato, #bd6658) 28%,
-    #d7b18d 52%,
-    #71896a 76%,
+    #71896a 18%,
+    #d7b18d 42%,
+    var(--gg-nav-accent) 66%,
+    #71896a 84%,
     transparent 100%
   );
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .gg-navbar[data-scrolled="true"] {
-  background: rgba(250, 249, 244, 0.98);
-  border-bottom-color: rgba(36, 74, 59, 0.18);
+  background: rgba(250, 249, 244, 0.985);
+  border-bottom-color: rgba(36, 74, 59, 0.19);
   box-shadow:
-    0 8px 28px rgba(20, 54, 44, 0.075),
-    0 2px 8px rgba(20, 54, 44, 0.035);
+    0 12px 34px rgba(19, 49, 39, 0.085),
+    0 2px 8px rgba(19, 49, 39, 0.035);
 }
 
 .gg-navbar-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(0.65rem, 1.3vw, 1.25rem);
-  width: 100%;
-  max-width: 1500px;
+  gap: clamp(0.85rem, 1.55vw, 1.65rem);
+  width: min(100%, 1580px);
   min-width: 0;
-  height: 80px;
+  height: 86px;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3.5vw, 3rem);
-  transition: height 260ms ease;
+  padding-inline: clamp(1.1rem, 3.2vw, 3.35rem);
+  transition: height 260ms ease, padding 260ms ease;
 }
 
 .gg-navbar[data-scrolled="true"] .gg-navbar-shell {
-  height: 70px;
+  height: 72px;
 }
 
-/* ========================================================================== 
-   3. BRAND / LOGO
-   ========================================================================== */
+/* Keep direct navbar children from forcing horizontal overflow. */
+.gg-navbar-shell > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. BRAND / LOGO
+--------------------------------------------------------------------------- */
 
 .gg-brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.72rem;
   flex: 0 0 auto;
   min-width: 0;
-  color: var(--gg-garden, #244a3b);
+  max-width: min(30vw, 290px);
+  color: var(--gg-nav-forest);
   text-decoration: none;
+  transform: translateZ(0);
   transition: opacity 220ms ease, transform 260ms ease;
 }
 
 .gg-brand-logo img {
   display: block;
-  width: auto;
+  flex: 0 0 auto;
+  width: clamp(38px, 3.5vw, 48px);
+  height: auto;
   max-width: 100%;
-  max-height: 50px;
+  max-height: 53px;
   object-fit: contain;
-  transition: transform 320ms ease, filter 320ms ease;
+  object-position: left center;
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 
 .gg-brand-wordmark {
   display: block;
   margin: 0;
-  color: var(--gg-garden, #244a3b);
+  color: var(--gg-nav-forest);
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-size: clamp(1.35rem, 1.72vw, 1.8rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
   white-space: nowrap;
 }
 
 .gg-brand-sub {
   display: block;
-  margin-top: 5px;
-  color: var(--gg-tomato, #bd6658);
+  margin-top: 6px;
+  color: var(--gg-nav-accent);
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.21em;
-  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
+  animation: ggBrandSubtitleIn 300ms ease both;
+}
+
+@keyframes ggBrandSubtitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .gg-brand-logo:hover img { transform: scale(1.045); }
+  .gg-brand-logo:hover {
+    opacity: 0.94;
+  }
+
+  .gg-brand-logo:hover img {
+    transform: scale(1.045);
+  }
 }
 
-/* ========================================================================== 
-   4. DESKTOP NAVIGATION LINKS
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   3. DESKTOP NAVIGATION
+--------------------------------------------------------------------------- */
+
+.gg-navbar-shell > nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
 
 .gg-nav-links {
   display: none;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
-  gap: clamp(0.05rem, 0.25vw, 0.25rem);
+  gap: clamp(0.25rem, 0.55vw, 0.65rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -528,6 +604,7 @@
 .gg-nav-item {
   position: relative;
   flex: 0 0 auto;
+  min-width: 0;
   list-style: none;
 }
 
@@ -537,54 +614,60 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 44px;
-  padding: 0.58rem clamp(0.38rem, 0.58vw, 0.68rem);
-  border: 0;
+  gap: 0.38rem;
+  min-height: 46px;
+  padding: 0.72rem clamp(0.52rem, 0.72vw, 0.88rem);
+  border: 1px solid transparent;
   border-radius: 999px;
+  appearance: none;
   background: transparent;
-  color: var(--gg-garden, #244a3b);
+  color: var(--gg-nav-forest);
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: clamp(0.72rem, 0.8vw, 0.86rem);
-  font-weight: 700;
-  letter-spacing: 0.055em;
-  line-height: 1.2;
+  font-size: clamp(0.8rem, 0.87vw, 0.93rem);
+  font-weight: 720;
+  letter-spacing: 0.045em;
+  line-height: 1.15;
+  text-align: center;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 220ms ease, background-color 220ms ease;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
 }
 
 .gg-nav-link::before {
   content: "";
   position: absolute;
-  inset: 3px 1px;
+  inset: 2px;
   z-index: -1;
-  border-radius: 999px;
-  background: rgba(189, 102, 88, 0.08);
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(189, 102, 88, 0.105), rgba(215, 177, 141, 0.09));
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transform: scale(0.94);
+  transition: opacity 220ms ease, transform 260ms ease;
 }
 
 .gg-nav-link::after {
   content: "";
   position: absolute;
-  left: 25%;
-  right: 25%;
-  bottom: 5px;
+  right: 27%;
+  bottom: 6px;
+  left: 27%;
   height: 2px;
   border-radius: 99px;
-  background: var(--gg-tomato, #bd6658);
+  background: var(--gg-nav-accent);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: transform 260ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .gg-nav-link:hover,
 .gg-nav-link[data-active="true"] {
-  color: var(--gg-tomato, #bd6658);
+  color: var(--gg-nav-accent);
 }
 
 .gg-nav-link:hover::before,
@@ -598,74 +681,106 @@
   transform: scaleX(1);
 }
 
-/* Desktop navigation is enabled only when there is room for it. */
-@media (min-width: 1180px) {
-  .gg-nav-links { display: flex; }
-  .gg-mobile-trigger { display: none; }
+.gg-nav-link:active {
+  transform: scale(0.975);
 }
 
-@media (min-width: 1180px) and (max-width: 1350px) {
+/* Desktop navigation appears only when the full row has enough room. */
+@media (min-width: 1024px) {
+  .gg-nav-links {
+    display: flex !important;
+  }
+
+  .gg-mobile-trigger {
+    display: none !important;
+  }
+
+  .gg-nav-cta {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1390px) {
   .gg-navbar-shell {
-    gap: 0.6rem;
+    gap: 0.7rem;
     padding-inline: 1.25rem;
   }
 
+  .gg-brand-logo {
+    gap: 0.52rem;
+    max-width: 240px;
+  }
+
+  .gg-brand-logo img {
+    max-height: 47px;
+  }
+
   .gg-nav-links {
-    gap: 0;
+    gap: 0.18rem;
   }
 
   .gg-nav-link {
-    padding-inline: 0.36rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.045em;
+    min-height: 43px;
+    padding-inline: 0.5rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.035em;
+  }
+
+  .gg-nav-cta {
+    padding-inline: 1rem;
+    font-size: 0.7rem;
   }
 }
 
-/* ========================================================================== 
-   5. MEGA MENU / DROPDOWN
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   4. MEGA MENU / DESKTOP DROPDOWN
+--------------------------------------------------------------------------- */
 
 .gg-mega-wrap {
   position: absolute;
   top: 100%;
   left: 50%;
   z-index: 115;
-  width: min(760px, 92vw);
-  padding-top: 0.85rem;
+  width: min(820px, 92vw);
+  padding-top: 0.72rem;
   transform: translateX(-50%);
   transform-origin: top center;
-  animation: ggMegaEnter 260ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation: ggMegaEnterPremium 260ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
 }
 
 .gg-mega-panel {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
-  gap: 1.25rem;
-  padding: clamp(1.1rem, 2vw, 1.5rem);
+  grid-template-columns: minmax(0, 1.18fr) minmax(230px, 0.82fr);
+  gap: clamp(1rem, 1.8vw, 1.55rem);
+  padding: clamp(1.2rem, 2vw, 1.7rem);
   overflow: hidden;
-  border: 1px solid var(--gg-border-strong, rgba(36, 74, 59, 0.2));
-  border-radius: 18px;
-  background: var(--gg-cream-soft, #f8f6ee);
-  box-shadow: var(--shadow-lift, 0 22px 55px rgba(20, 54, 44, 0.16));
+  border: 1px solid rgba(36, 74, 59, 0.16);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(215, 177, 141, 0.15), transparent 34%),
+    rgba(248, 246, 238, 0.985);
+  box-shadow:
+    0 28px 70px rgba(13, 38, 31, 0.19),
+    0 5px 18px rgba(13, 38, 31, 0.07);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 
 .gg-mega-panel::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, var(--gg-tomato, #bd6658), #d7b18d, #71896a);
+  background: linear-gradient(90deg, var(--gg-nav-accent), #d7b18d 48%, #71896a);
 }
 
 .gg-mega-col-title {
-  margin: 0 0 0.85rem;
-  color: var(--gg-tomato, #bd6658);
+  margin: 0 0 0.9rem;
+  color: var(--gg-nav-accent);
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.66rem;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: 0.17em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -674,7 +789,7 @@
 .gg-mega-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 
@@ -682,82 +797,112 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 0.75rem;
+  padding: 0.82rem 0.86rem;
   border: 1px solid transparent;
-  border-radius: 10px;
-  color: var(--gg-garden, #244a3b);
+  border-radius: 13px;
+  background: transparent;
+  color: var(--gg-nav-forest);
   text-decoration: none;
-  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .gg-mega-link strong {
-  color: var(--gg-garden, #244a3b);
+  color: var(--gg-nav-forest);
   font-family: var(--font-display, Georgia, serif);
-  font-size: 1.04rem;
+  font-size: 1.07rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.23;
   transition: color 220ms ease;
 }
 
 .gg-mega-link span {
-  margin-top: 0.2rem;
+  margin-top: 0.24rem;
   color: var(--gg-muted, #718075);
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   line-height: 1.5;
 }
 
 .gg-mega-link:hover {
-  background: var(--gg-cream, #f1efe7);
-  border-color: var(--gg-border, #dedbd1);
-  transform: translateX(3px);
+  transform: translateY(-2px);
+  border-color: rgba(36, 74, 59, 0.12);
+  background: #fffefa;
+  box-shadow: 0 8px 20px rgba(20, 54, 44, 0.055);
 }
 
-.gg-mega-link:hover strong { color: var(--gg-tomato, #bd6658); }
+.gg-mega-link:hover strong {
+  color: var(--gg-nav-accent);
+}
 
 .gg-mega-feature {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  min-height: 205px;
-  padding: 1.25rem;
+  min-height: 218px;
+  padding: 1.35rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 17px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(220, 183, 148, 0.2), transparent 52%),
-    linear-gradient(145deg, var(--gg-garden, #244a3b), var(--gg-garden-deep, #153c30));
-  color: var(--gg-cream, #f1efe7);
+    radial-gradient(circle at 100% 0%, rgba(220, 183, 148, 0.23), transparent 48%),
+    linear-gradient(145deg, var(--gg-nav-forest), var(--gg-nav-forest-deep));
+  color: var(--gg-nav-cream);
+}
+
+.gg-mega-feature::after {
+  content: "";
+  position: absolute;
+  right: -3.5rem;
+  bottom: -4.5rem;
+  width: 11rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(241, 239, 231, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(241, 239, 231, 0.035),
+    0 0 0 38px rgba(241, 239, 231, 0.025);
+  pointer-events: none;
 }
 
 .gg-mega-feature h4 {
+  position: relative;
+  z-index: 1;
   margin: 0.45rem 0 0.7rem;
-  color: var(--gg-cream, #f1efe7);
+  color: var(--gg-nav-cream);
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .gg-mega-feature p {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  color: rgba(241, 239, 231, 0.8);
+  color: rgba(241, 239, 231, 0.82);
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.78rem;
-  line-height: 1.6;
+  font-size: 0.8rem;
+  line-height: 1.65;
 }
 
 .gg-mega-feature a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   width: fit-content;
-  margin-top: 1.1rem;
+  margin-top: 1.15rem;
   color: #e8c5bf;
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.7rem;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: 0.09em;
   text-decoration: none;
   text-transform: uppercase;
@@ -765,25 +910,31 @@
 }
 
 .gg-mega-feature a:hover {
-  gap: 0.8rem;
+  gap: 0.85rem;
   color: #ffffff;
 }
 
-@keyframes ggMegaEnter {
-  from { opacity: 0; transform: translate(-50%, -7px) scale(0.985); }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+@keyframes ggMegaEnterPremium {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
 }
 
-/* ========================================================================== 
-   6. NAVBAR ACTIONS / BAG / CTA / MOBILE TRIGGER
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   5. NAV ACTIONS / BAG / CTA / HAMBURGER
+--------------------------------------------------------------------------- */
 
 .gg-nav-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex: 0 0 auto;
-  gap: clamp(0.4rem, 0.8vw, 0.7rem);
+  gap: clamp(0.42rem, 0.75vw, 0.72rem);
   min-width: 0;
 }
 
@@ -791,30 +942,35 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 43px;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--gg-border-strong, #c9c7ba);
+  gap: 0.48rem;
+  min-height: 44px;
+  padding: 0.58rem 0.9rem;
+  border: 1px solid rgba(36, 74, 59, 0.2);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.52);
-  color: var(--gg-garden, #244a3b);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--gg-nav-forest);
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.68rem;
-  font-weight: 750;
-  letter-spacing: 0.075em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.065em;
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .gg-bag-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--gg-garden, #244a3b);
-  background: var(--gg-garden, #244a3b);
+  border-color: var(--gg-nav-forest);
+  background: var(--gg-nav-forest);
   color: #ffffff;
-  box-shadow: 0 7px 17px rgba(20, 54, 44, 0.14);
+  box-shadow: 0 9px 21px rgba(20, 54, 44, 0.15);
 }
 
 .gg-bag-count {
@@ -824,11 +980,11 @@
   height: 20px;
   padding-inline: 5px;
   border-radius: 999px;
-  background: var(--gg-tomato, #bd6658);
-  color: var(--gg-cream-soft, #f8f6ee);
+  background: var(--gg-nav-accent);
+  color: #ffffff;
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.65rem;
-  font-weight: 800;
+  font-weight: 850;
   line-height: 1;
 }
 
@@ -838,25 +994,27 @@
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  padding: 0.75rem 1.15rem;
+  gap: 0.58rem;
+  min-height: 46px;
+  padding: 0.78rem 1.18rem;
   overflow: hidden;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--gg-garden, #244a3b), var(--gg-garden-deep, #153c30));
+  background: linear-gradient(135deg, var(--gg-nav-forest), var(--gg-nav-forest-deep));
   color: #ffffff;
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.67rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.075em;
   line-height: 1.2;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 5px 14px rgba(20, 54, 44, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: transform 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+  box-shadow:
+    0 7px 18px rgba(20, 54, 44, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  transition: transform 240ms ease, box-shadow 240ms ease, filter 240ms ease;
 }
 
 .gg-nav-cta::before {
@@ -864,7 +1022,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.23) 48%, transparent 76%);
+  background: linear-gradient(110deg, transparent 18%, rgba(255, 255, 255, 0.22) 48%, transparent 78%);
   transform: translateX(-130%);
   transition: transform 650ms ease;
 }
@@ -872,32 +1030,46 @@
 .gg-nav-cta:hover {
   transform: translateY(-2px);
   color: #ffffff;
-  box-shadow: 0 10px 22px rgba(20, 54, 44, 0.2);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 25px rgba(20, 54, 44, 0.2);
 }
 
-.gg-nav-cta:hover::before { transform: translateX(130%); }
+.gg-nav-cta[data-active="true"] {
+  filter: brightness(1.08);
+  box-shadow: 0 9px 22px rgba(20, 54, 44, 0.2);
+}
+
+.gg-nav-cta:hover::before {
+  transform: translateX(130%);
+}
 
 .gg-mobile-trigger {
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  border: 1px solid var(--gg-border-strong, #c9c7ba);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.58);
-  color: var(--gg-garden, #244a3b);
+  border: 1px solid rgba(36, 74, 59, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--gg-nav-forest);
   cursor: pointer;
-  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  box-shadow: 0 3px 10px rgba(20, 54, 44, 0.045);
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .gg-mobile-trigger:hover {
   transform: translateY(-2px);
-  border-color: var(--gg-garden, #244a3b);
-  background: var(--gg-garden, #244a3b);
+  border-color: var(--gg-nav-forest);
+  background: var(--gg-nav-forest);
   color: #ffffff;
-  box-shadow: 0 6px 15px rgba(20, 54, 44, 0.14);
+  box-shadow: 0 8px 18px rgba(20, 54, 44, 0.14);
 }
 
 .gg-mobile-trigger svg {
@@ -907,33 +1079,22 @@
   transition: transform 220ms ease;
 }
 
-/* Keep desktop navigation and hamburger mutually exclusive. */
-@media (min-width: 1180px) {
-  .gg-mobile-trigger { display: none; }
-  .gg-nav-cta { display: inline-flex; }
+.gg-mobile-trigger:active {
+  transform: scale(0.96);
 }
 
-@media (min-width: 768px) and (max-width: 1179px) {
-  .gg-nav-cta {
-    display: inline-flex;
-    min-height: 42px;
-    padding-inline: 0.85rem;
-    font-size: 0.62rem;
-  }
-}
-
-/* ========================================================================== 
-   7. MOBILE MENU BACKDROP AND DRAWER
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   6. MOBILE BACKDROP + SLIDE-IN DRAWER
+--------------------------------------------------------------------------- */
 
 .gg-mobile-backdrop {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(13, 38, 31, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: ggBackdropIn 220ms ease both;
+  background: rgba(11, 31, 25, 0.57);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: ggBackdropInPremium 220ms ease both;
 }
 
 .gg-mobile-drawer {
@@ -944,20 +1105,35 @@
   z-index: 130;
   display: flex;
   flex-direction: column;
-  width: min(88vw, 420px);
+  width: min(88vw, 430px);
   max-width: 100%;
   max-height: 100vh;
   max-height: 100dvh;
-  padding: max(1.25rem, env(safe-area-inset-top)) 1.35rem max(1.25rem, env(safe-area-inset-bottom));
+  padding:
+    max(1.35rem, env(safe-area-inset-top))
+    clamp(1.05rem, 4.5vw, 1.55rem)
+    max(1.25rem, env(safe-area-inset-bottom));
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-left: 1px solid var(--gg-border-strong, #c9c7ba);
+  border-left: 1px solid rgba(36, 74, 59, 0.16);
   background:
-    radial-gradient(circle at 100% 0%, rgba(189, 102, 88, 0.075), transparent 36%),
-    var(--gg-cream-soft, #f8f6ee);
-  box-shadow: -20px 0 55px rgba(13, 38, 31, 0.2);
-  animation: ggDrawerIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    radial-gradient(ellipse at 100% 0%, rgba(189, 102, 88, 0.09), transparent 36%),
+    radial-gradient(ellipse at 0% 100%, rgba(113, 137, 106, 0.07), transparent 32%),
+    var(--gg-nav-paper);
+  box-shadow: -24px 0 65px rgba(11, 31, 25, 0.23);
+  animation: ggDrawerInPremium 330ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gg-mobile-drawer,
+.gg-drawer-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gg-mobile-drawer::-webkit-scrollbar,
+.gg-drawer-panel::-webkit-scrollbar {
+  display: none;
 }
 
 .gg-mobile-drawer-head {
@@ -965,103 +1141,356 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--gg-border, #dedbd1);
+  flex: 0 0 auto;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid rgba(36, 74, 59, 0.15);
 }
 
 .gg-mobile-drawer-head button {
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--gg-border-strong, #c9c7ba);
-  border-radius: 11px;
-  background: #ffffff;
-  color: var(--gg-garden, #244a3b);
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(36, 74, 59, 0.18);
+  border-radius: 13px;
+  background: #fffefa;
+  color: var(--gg-nav-forest);
   cursor: pointer;
-  transition: color 220ms ease, background-color 220ms ease, transform 220ms ease;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
 }
 
 .gg-mobile-drawer-head button:hover {
   transform: rotate(5deg);
-  background: var(--gg-garden, #244a3b);
+  border-color: var(--gg-nav-forest);
+  background: var(--gg-nav-forest);
   color: #ffffff;
 }
 
 .gg-mobile-nav-list {
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
-  gap: 0.25rem;
-  margin: 1.15rem 0 0;
+  gap: 0.3rem;
+  margin: 1.2rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.gg-mobile-nav-list > * { min-width: 0; }
+.gg-mobile-nav-list > * {
+  min-width: 0;
+}
 
 .gg-mobile-nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 55px;
+  min-height: 58px;
   gap: 0.8rem;
-  padding: 0.8rem 0.55rem;
-  border: 0;
-  border-bottom: 1px solid var(--gg-border, #dedbd1);
-  border-radius: 0;
+  padding: 0.85rem 0.8rem;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(36, 74, 59, 0.13);
+  border-radius: 12px;
   background: transparent;
-  color: var(--gg-garden, #244a3b);
+  color: var(--gg-nav-forest);
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.18rem, 5vw, 1.35rem);
+  font-size: clamp(1.2rem, 5vw, 1.42rem);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.2;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: color 220ms ease, padding 220ms ease, background-color 220ms ease;
+  transition:
+    color 220ms ease,
+    padding 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
 
-.gg-mobile-nav-link:hover {
-  padding-left: 0.9rem;
-  background: rgba(189, 102, 88, 0.045);
-  color: var(--gg-tomato, #bd6658);
+.gg-mobile-nav-link:hover,
+.gg-mobile-nav-link[data-active="true"] {
+  padding-left: 1.05rem;
+  border-color: rgba(189, 102, 88, 0.13);
+  background: rgba(189, 102, 88, 0.055);
+  color: var(--gg-nav-accent);
+}
+
+.gg-mobile-nav-link svg {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  opacity: 0.65;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.gg-mobile-nav-link:hover svg {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.gg-mobile-nav-link--contact {
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 54px;
+  margin-top: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gg-nav-forest), var(--gg-nav-forest-deep));
+  color: #ffffff;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(20, 54, 44, 0.16);
+}
+
+.gg-mobile-nav-link--contact:hover {
+  padding-left: 0.8rem;
+  border-color: var(--gg-nav-accent);
+  background: linear-gradient(135deg, var(--gg-nav-accent), #963f36);
+  color: #ffffff;
+}
+
+.gg-mobile-nav-link--contact svg {
+  opacity: 1;
 }
 
 .gg-mobile-sub-list {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.28rem;
   margin: 0;
-  padding: 0.65rem 0 0.85rem 1rem;
-  border-bottom: 1px solid var(--gg-border, #dedbd1);
+  padding: 0.55rem 0 0.8rem 1.1rem;
+  border-bottom: 1px solid rgba(36, 74, 59, 0.13);
 }
 
 .gg-mobile-sub-link {
   display: block;
   width: 100%;
-  padding: 0.35rem 0;
+  padding: 0.42rem 0.2rem;
   color: var(--gg-muted, #718075);
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 550;
   line-height: 1.5;
   text-decoration: none;
   transition: color 200ms ease, padding 200ms ease;
 }
 
-.gg-mobile-sub-link:hover {
-  padding-left: 5px;
-  color: var(--gg-tomato, #bd6658);
+.gg-mobile-sub-link:hover,
+.gg-mobile-sub-link[data-active="true"] {
+  padding-left: 0.48rem;
+  color: var(--gg-nav-accent);
 }
 
-@keyframes ggBackdropIn {
+@keyframes ggBackdropInPremium {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes ggDrawerIn {
+@keyframes ggDrawerInPremium {
   from { opacity: 0.75; transform: translateX(100%); }
   to { opacity: 1; transform: translateX(0); }
+}
+
+/* --------------------------------------------------------------------------
+   7. TABLET + MOBILE BREAKPOINTS
+--------------------------------------------------------------------------- */
+
+/* Tablet and smaller: use the drawer instead of squeezing desktop links. */
+@media (max-width: 1023px) {
+  .gg-nav-links {
+    display: none !important;
+  }
+
+  .gg-mobile-trigger {
+    display: inline-grid !important;
+  }
+
+  .gg-nav-cta {
+    display: none !important;
+  }
+
+  .gg-navbar-shell {
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 850px) {
+  .gg-mega-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gg-mega-feature {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gg-navbar-shell {
+    height: 69px;
+    gap: 0.55rem;
+    padding-inline: 0.9rem;
+  }
+
+  .gg-navbar[data-scrolled="true"] .gg-navbar-shell {
+    height: 62px;
+  }
+
+  .gg-brand-logo {
+    gap: 0.48rem;
+    max-width: calc(100% - 100px);
+  }
+
+  .gg-brand-logo img {
+    max-height: 42px;
+  }
+
+  .gg-brand-wordmark {
+    font-size: 1.28rem;
+  }
+
+  .gg-brand-sub {
+    margin-top: 4px;
+    font-size: 0.49rem;
+    letter-spacing: 0.15em;
+  }
+
+  .gg-nav-actions {
+    gap: 0.38rem;
+  }
+
+  .gg-bag-btn {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    gap: 0;
+    padding: 0;
+  }
+
+  .gg-bag-btn > span:not(.gg-bag-count) {
+    display: none;
+  }
+
+  .gg-bag-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.6rem;
+  }
+
+  .gg-mobile-trigger {
+    width: 42px;
+    height: 42px;
+  }
+
+  .gg-mobile-drawer {
+    width: min(91vw, 410px);
+  }
+}
+
+@media (max-width: 390px) {
+  .gg-navbar-shell {
+    padding-inline: 0.68rem;
+  }
+
+  .gg-brand-logo {
+    gap: 0.38rem;
+    max-width: calc(100% - 91px);
+  }
+
+  .gg-brand-logo img {
+    max-height: 38px;
+  }
+
+  .gg-brand-wordmark {
+    font-size: 1.12rem;
+  }
+
+  .gg-brand-sub {
+    font-size: 0.45rem;
+    letter-spacing: 0.12em;
+  }
+
+  .gg-bag-btn,
+  .gg-mobile-trigger {
+    width: 39px;
+    min-width: 39px;
+    height: 39px;
+    min-height: 39px;
+  }
+
+  .gg-mobile-drawer {
+    width: min(94vw, 390px);
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .gg-navbar-shell {
+    gap: 0.38rem;
+  }
+
+  .gg-brand-wordmark {
+    font-size: 1.02rem;
+  }
+
+  .gg-brand-sub {
+    letter-spacing: 0.095em;
+  }
+
+  .gg-nav-actions {
+    gap: 0.28rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. KEYBOARD FOCUS + REDUCED MOTION
+--------------------------------------------------------------------------- */
+
+.gg-brand-logo:focus-visible,
+.gg-nav-link:focus-visible,
+.gg-mega-link:focus-visible,
+.gg-mega-feature a:focus-visible,
+.gg-bag-btn:focus-visible,
+.gg-nav-cta:focus-visible,
+.gg-mobile-trigger:focus-visible,
+.gg-mobile-drawer button:focus-visible,
+.gg-mobile-nav-link:focus-visible,
+.gg-mobile-sub-link:focus-visible {
+  outline: 3px solid var(--gg-nav-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-navbar *,
+  .gg-navbar *::before,
+  .gg-navbar *::after,
+  .gg-mobile-backdrop,
+  .gg-mobile-drawer,
+  .gg-mobile-drawer * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .gg-brand-logo:hover,
+  .gg-brand-logo:hover img,
+  .gg-nav-link:hover,
+  .gg-nav-cta:hover,
+  .gg-bag-btn:hover,
+  .gg-mobile-trigger:hover,
+  .gg-mega-link:hover,
+  .gg-mobile-nav-link:hover,
+  .gg-mobile-sub-link:hover {
+    transform: none !important;
+  }
 }
 
 /* ========================================================================== 
@@ -1084,7 +1513,7 @@
   border-left: 1px solid var(--gg-border-strong, #c9c7ba);
   background: var(--gg-cream-soft, #f8f6ee);
   box-shadow: -20px 0 55px rgba(13, 38, 31, 0.2);
-  animation: ggDrawerIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ggDrawerInPremium 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gg-drawer-header {
@@ -1173,9 +1602,7 @@
    GREATERGOOD ECO — FOOTER REDESIGN
    Desktop-first | Responsive | No fixed height | Existing class names
 
-   HOW TO USE:
-   Paste this entire block at the VERY END of your existing main CSS file.
-   It overrides only footer styles; keep your existing Footer JSX/HTML.
+   Footer component styles. Keeps the existing Footer JSX/HTML intact.
 ====================================================================== */
 
 .gg-footer,
@@ -1754,24 +2181,7 @@
 }
 
 /* ========================================================================== 
-   11. RESPONSIVE LAYOUT — TABLET
-   ========================================================================== */
-
-@media (max-width: 1179px) {
-  .gg-nav-links { display: none; }
-  .gg-mobile-trigger { display: inline-grid; }
-  .gg-navbar-shell { gap: 0.9rem; }
-}
-
-
-
-@media (max-width: 850px) {
-  .gg-mega-panel { grid-template-columns: minmax(0, 1fr); }
-  .gg-mega-feature { min-height: 175px; }
-}
-
-/* ========================================================================== 
-   12. RESPONSIVE LAYOUT — MOBILE
+   11. RESPONSIVE LAYOUT — ANNOUNCEMENT, INQUIRY DRAWER & FLOATING ACTION
    ========================================================================== */
 
 @media (max-width: 640px) {
@@ -1786,44 +2196,9 @@
     padding: 0.35rem 0.65rem;
   }
 
-  .gg-navbar-shell {
-    height: 68px;
-    padding-inline: 0.9rem;
-    gap: 0.55rem;
-  }
-
-  .gg-navbar[data-scrolled="true"] .gg-navbar-shell { height: 62px; }
-
-  .gg-brand-logo { gap: 0.48rem; }
-  .gg-brand-logo img { max-height: 42px; }
-  .gg-brand-wordmark { font-size: 1.28rem; }
-  .gg-brand-sub { margin-top: 4px; font-size: 0.5rem; letter-spacing: 0.16em; }
-
-  .gg-nav-actions { gap: 0.4rem; }
-
-  .gg-bag-btn {
-    width: 42px;
-    min-width: 42px;
-    min-height: 42px;
-    height: 42px;
-    gap: 0;
-    padding: 0;
-  }
-
-  .gg-bag-btn > span:not(.gg-bag-count) { display: none; }
-  .gg-bag-count { min-width: 18px; height: 18px; font-size: 0.6rem; }
-  .gg-mobile-trigger { width: 42px; height: 42px; }
-  .gg-nav-cta { display: none; }
-
-  .gg-mobile-drawer {
-    width: min(90vw, 400px);
-    padding-right: 1.1rem;
-    padding-left: 1.1rem;
-  }
-
   .gg-drawer-panel { width: min(94vw, 430px); }
-  .gg-drawer-header { padding-inline: 1rem; }
-  .gg-drawer-body { padding-inline: 1rem; }
+  .gg-drawer-header,
+  .gg-drawer-body,
   .gg-drawer-footer { padding-inline: 1rem; }
 
   .gg-floating-wrap {
@@ -1838,29 +2213,15 @@
   }
 }
 
-/* ========================================================================== 
-   13. RESPONSIVE LAYOUT — SMALL MOBILE
-   ========================================================================== */
-
 @media (max-width: 390px) {
-  .gg-navbar-shell { padding-inline: 0.7rem; }
-  .gg-brand-logo { gap: 0.38rem; }
-  .gg-brand-logo img { max-height: 38px; }
-  .gg-brand-wordmark { font-size: 1.12rem; }
-  .gg-brand-sub { font-size: 0.46rem; letter-spacing: 0.13em; }
-  .gg-bag-btn,
-  .gg-mobile-trigger { width: 39px; min-width: 39px; height: 39px; min-height: 39px; }
-  .gg-mobile-drawer { width: min(93vw, 380px); padding-inline: 1rem; }
-  .gg-floating-btn { min-height: 41px; font-size: 0.59rem; }
-}
-
-@media (max-width: 340px) {
-  .gg-brand-wordmark { font-size: 1.02rem; }
-  .gg-brand-sub { letter-spacing: 0.1em; }
+  .gg-floating-btn {
+    min-height: 41px;
+    font-size: 0.59rem;
+  }
 }
 
 /* ========================================================================== 
-   14. FOCUS STATES / KEYBOARD ACCESSIBILITY
+   12. GLOBAL KEYBOARD ACCESSIBILITY
    ========================================================================== */
 
 .gg-announcement-link:focus-visible,
@@ -1882,7 +2243,7 @@
 }
 
 /* ========================================================================== 
-   15. REDUCED MOTION
+   13. GLOBAL REDUCED-MOTION SUPPORT
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

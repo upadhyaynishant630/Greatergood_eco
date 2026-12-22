@@ -46,7 +46,7 @@ export const expertPageData = {
       {
         title: "Certified factory",
         image:
-          "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-1.jpg",
+          "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-2.jpg",
       },
       {
         title: "Zero-waste packaging",

@@ -181,8 +181,7 @@ export function ProductPage({ slug }) {
             <h1 className="gg-pdp-title">{product.name}</h1>
             <p className="gg-pdp-fabric-sub">{product.fabricComposition}</p>
 
-            <div className="gg-pdp-price-bar">
-              <span className="gg-pdp-price">${product.wholesalePriceUsd} FOB</span>
+            <div className="gg-pdp-wholesale-terms">
               <span className="gg-pdp-moq">{product.moq}</span>
             </div>
 

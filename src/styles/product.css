@@ -145,7 +145,7 @@
   margin-top: 0.25rem;
 }
 
-.gg-pdp-price-bar {
+.gg-pdp-wholesale-terms {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -153,13 +153,6 @@
   margin-top: 1.25rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--gg-border);
-}
-
-.gg-pdp-price {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--gg-espresso);
 }
 
 .gg-pdp-moq {

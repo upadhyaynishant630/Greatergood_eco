@@ -13,7 +13,15 @@ export function InquiryBagProvider({ children }) {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setItems(parsed);
+        if (Array.isArray(parsed)) {
+          setItems(
+            parsed.map((item) => {
+              const quoteItem = { ...item };
+              delete quoteItem.priceUsd;
+              return quoteItem;
+            })
+          );
+        }
       }
     } catch {
       // Safe fallback when storage is unavailable
@@ -49,7 +57,6 @@ export function InquiryBagProvider({ children }) {
           sku: product.sku,
           name: product.name,
           fabric: product.fabricComposition,
-          priceUsd: product.wholesalePriceUsd,
           image: product.images?.[0] || "",
           size,
           color,
