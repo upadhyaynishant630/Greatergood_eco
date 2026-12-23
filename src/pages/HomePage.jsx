@@ -1,12 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Instagram, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Pause,
+  Play,
+  ShieldCheck,
+} from "lucide-react";
 
 import {
   homeBanner,
   homeCategoryCards,
   homeFabricGuide,
   homeInstagramFeed,
+  homeInstagramPosts,
   homeProductShowcase,
   homeValues,
 } from "@/data/home";
@@ -16,488 +25,507 @@ import { journalArticles } from "@/data/journal";
 import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import { ProductCard } from "@/components/product/ProductCard";
+import { getInstagramFeed } from "@/lib/instagramFeed";
 
-const homeShopFabrics = fabricsList.filter((fabric) =>
-  products.some((product) => product.fabricKey === fabric.slug),
+// Keep the homepage resilient if a data module is temporarily empty.
+const safeProducts = Array.isArray(products) ? products : [];
+const safeFabrics = Array.isArray(fabricsList) ? fabricsList : [];
+const safeCategories = Array.isArray(homeCategoryCards) ? homeCategoryCards : [];
+const safeCertifications = Array.isArray(certificationsList)
+  ? certificationsList
+  : [];
+const safeArticles = Array.isArray(journalArticles) ? journalArticles : [];
+const safeValueCards = Array.isArray(homeValues?.cards) ? homeValues.cards : [];
+
+const homeShopFabrics = safeFabrics.filter((fabric) =>
+  safeProducts.some((product) => product?.fabricKey === fabric?.slug),
 );
 
 export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [instagramMarqueePaused, setInstagramMarqueePaused] = useState(false);
+  const [instagramPosts, setInstagramPosts] = useState(homeInstagramPosts);
+  const fetchInstagramFeed = useServerFn(getInstagramFeed);
 
-  const instagramSocial = siteConfig.social.find((social) => social.id === "instagram");
-  const quickReads = journalArticles.slice(0, 3);
-  const instagramPosts = products.filter((product) => product.images?.[0]).slice(0, 4);
+  const instagramSocial = Array.isArray(siteConfig?.social)
+    ? siteConfig.social.find((social) => social?.id === "instagram")
+    : undefined;
+  const instagramHref =
+    typeof instagramSocial?.href === "string" && instagramSocial.href.trim()
+      ? instagramSocial.href
+      : null;
 
-  const handleNewsletter = (e) => {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(newsletterEmail.trim())) return;
-    setNewsletterSubscribed(true);
+  const quickReads = safeArticles.slice(0, 3);
+  const validInstagramPosts = instagramPosts.slice(0, 5).flatMap((post) => {
+    const postUrl =
+      typeof post.link === "string" &&
+      /^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[\w-]+\/?$/.test(
+        post.link,
+      )
+        ? post.link
+        : null;
+    if (!postUrl) return [];
+
+    const postDate = post.timestamp ? new Date(post.timestamp) : null;
+    const dateLabel =
+      postDate && !Number.isNaN(postDate.getTime())
+        ? new Intl.DateTimeFormat("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            timeZone: "UTC",
+          }).format(postDate)
+        : "Recent post";
+
+    return [
+      {
+        key: post.id || postUrl,
+        postUrl,
+        embedUrl: `${postUrl.replace(/\/+$/, "")}/embed/`,
+        dateLabel,
+      },
+    ];
+  });
+
+  useEffect(() => {
+    let active = true;
+
+    fetchInstagramFeed()
+      .then((posts) => {
+        if (active && Array.isArray(posts)) setInstagramPosts(posts.slice(0, 5));
+      })
+      .catch((error) => {
+        console.warn("Unable to refresh the Instagram feed.", error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [fetchInstagramFeed]);
+
+  const heroDesktopImage = homeBanner?.desktopImage || "";
+  const heroMobileImage = homeBanner?.mobileImage || "";
+  const missionImage =
+    safeProducts.find((product) => typeof product?.images?.[0] === "string")
+      ?.images?.[0] || safeValueCards[0]?.image;
+
+  const handleNewsletter = (event) => {
+    event.preventDefault();
+
+    const email = newsletterEmail.trim();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+    if (!isValidEmail) return;
+
+    // Front-end confirmation only. Connect this handler to your newsletter
+    // provider/API before launch so submissions are actually stored.
+    setNewsletterSubmitted(true);
     setNewsletterEmail("");
   };
 
   return (
-    <div className="gg-paper-texture">
-      {/* 1. PREMIUM EDITORIAL HOME HERO */}
-      <section className="gg-home-hero gg-home-hero--banner" aria-labelledby="gg-home-hero-title">
-        {/* Background image */}
-        <div className="gg-home-hero-media">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={homeBanner.mobileImage} />
-            <img src={homeBanner.desktopImage} alt="" fetchPriority="high" decoding="async" />
-          </picture>
-        </div>
-
-        {/* Background overlay */}
-        <div className="gg-home-hero-scrim" aria-hidden="true" />
-
-        {/* Main hero content */}
-        <div className="gg-container gg-home-hero-content">
-          <div className="gg-hero-copy">
-            <div className="gg-hero-tags">
-              {homeBanner.keywords.map((keyword) => (
-                <span className="gg-hero-tag" key={keyword}>
-                  {keyword}
-                </span>
-              ))}
-            </div>
-            <h1 className="gg-hero-title" id="gg-home-hero-title">
-              {homeBanner.headline}
-            </h1>
-            <p className="gg-hero-lead">{homeBanner.supportingText}</p>
-            <div className="gg-hero-actions">
-              <Link to="/shop" className="gg-hero-primary-btn">
-                {homeBanner.ctaLabel}
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
+    <main className="gg-paper-texture gg-home-page">
+      {/* 1. IMAGE-ONLY HERO — the client explicitly requested no banner text. */}
+      <section
+        className="gg-home-hero gg-home-hero--image-only"
+        aria-label="Greatergood campaign image"
+      >
+        <div className="gg-home-hero-media" aria-hidden="true">
+          {heroDesktopImage ? (
+            <picture>
+              {heroMobileImage ? (
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={heroMobileImage}
+                />
+              ) : null}
+              <img
+                src={heroDesktopImage}
+                alt=""
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          ) : null}
         </div>
       </section>
 
-      {/* 2. SHOP CATEGORIES (homepage.docx) */}
-      <section className="gg-section">
+      {/* 2. SHOP CATEGORIES */}
+      <section className="gg-section gg-home-collection" aria-labelledby="gg-home-categories-title">
         <div className="gg-container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "1rem",
-            }}
-          >
+          <div className="gg-section-heading gg-section-heading--split">
             <div>
-              <span className="gg-eyebrow">Our Collection</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
+              <span className="gg-eyebrow">The Collection</span>
+              <h2 className="gg-section-title" id="gg-home-categories-title">
                 Shop by Category
               </h2>
             </div>
-            <Link to="/shop" className="gg-btn gg-btn-outline">
-              View All 36 Pieces <ArrowRight size={14} />
+            <Link to="/shop" className="gg-editorial-link">
+              {homeProductShowcase?.title || "Explore the collection"} <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="gg-categories-grid">
-            {homeCategoryCards.map((cat) => (
-              <Link
-                key={cat.id}
-                to="/shop"
-                search={{ category: cat.id }}
-                className="gg-cat-card"
-              >
-                <div className="gg-cat-img-wrap">
-                  <img src={cat.image} alt={cat.title} loading="lazy" />
-                </div>
-                <div className="gg-cat-meta">
-                  <h3>{cat.title}</h3>
-                  <span>{cat.count}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SHOP BY FABRIC */}
-      <section className="gg-home-fabric-section" aria-labelledby="home-fabric-heading">
-        <div className="gg-container">
-          <h2 id="home-fabric-heading" className="gg-section-title gg-home-fabric-title">
-            {homeFabricGuide.title}
-          </h2>
-          <div className="gg-home-fabric-grid">
-            {homeShopFabrics.map((fabric) => (
-              <Link
-                key={fabric.slug}
-                to="/shop"
-                search={{ fabric: fabric.slug }}
-                className="gg-home-fabric-card"
-                aria-label={`Shop ${fabric.name}`}
-              >
-                <span className="gg-home-fabric-image">
-                  <img src={fabric.heroImage} alt="" loading="lazy" decoding="async" />
-                </span>
-                <span className="gg-home-fabric-name">{fabric.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. SUSTAINABILITY & CERTIFICATIONS (homepage.docx) */}
-      <section className="gg-section gg-certs-band surface-dark">
-        <div className="gg-container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "1.5rem",
-            }}
-          >
-            <div style={{ maxWidth: "660px" }}>
-              <span className="gg-eyebrow">Certified Commitment</span>
-              <h2
-                className="gg-section-title"
-                style={{ marginTop: "0.5rem", color: "var(--gg-cream-soft)" }}
-              >
-                Eight Global Audits. Zero Unverified Claims.
-              </h2>
-              <p
-                className="gg-serif-body"
-                style={{
-                  marginTop: "0.75rem",
-                  color: "rgba(241, 239, 231, 0.84)",
-                }}
-              >
-                Designed using GOTS-certified fabrics inside a SMETA 4-Pillar
-                audited manufacturing facility. Click any standard below to inspect
-                what it covers and why it matters.
-              </p>
-            </div>
-            <Link to="/certifications" className="gg-btn gg-btn-outline-light">
-              View All 8 Certificates <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="gg-certs-grid">
-            {certificationsList.map((cert) => (
-              <Link
-                key={cert.slug}
-                to="/certifications/$slug"
-                params={{ slug: cert.slug }}
-                className="gg-cert-pill-card"
-              >
-                <div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    <span className="gg-cert-code">{cert.code}</span>
-                    <ShieldCheck size={18} style={{ color: "#E8C5BF" }} />
-                  </div>
-                  <div className="gg-cert-scope">{cert.pillar}</div>
-                  <p
-                    style={{
-                      marginTop: "0.65rem",
-                      fontSize: "0.84rem",
-                      lineHeight: 1.55,
-                      color: "rgba(241, 239, 231, 0.8)",
-                    }}
-                  >
-                    {cert.shortDesc}
-                  </p>
-                </div>
-                <span
-                  style={{
-                    marginTop: "1rem",
-                    fontSize: "0.7rem",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "#E8C5BF",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.35rem",
-                  }}
+          {safeCategories.length > 0 ? (
+            <div className="gg-categories-grid">
+              {safeCategories.map((category) => (
+                <Link
+                  key={category.id}
+                  to="/shop"
+                  search={{ category: category.id }}
+                  className="gg-cat-card"
                 >
-                  Read Standard <ArrowUpRight size={13} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. WHY GREATERGOOD / VALUES (homepage/image3.jpg inspiration) */}
-      <section className="gg-section">
-        <div className="gg-container">
-          <div className="gg-values-header">
-            <span className="gg-eyebrow">{homeValues.eyebrow}</span>
-            <h2 className="gg-section-title" style={{ marginTop: "0.5rem" }}>
-              {homeValues.title}
-            </h2>
-            <p
-              className="gg-serif-body"
-              style={{ marginTop: "0.85rem", color: "var(--gg-muted)" }}
-            >
-              {homeValues.lead}
-            </p>
-          </div>
-
-          <div className="gg-values-grid">
-            {homeValues.cards.map((card) => (
-              <Link
-                key={card.title}
-                to={card.to}
-                className="gg-value-card"
-                style={{ textDecoration: "none" }}
-              >
-                <div className="gg-value-card-img">
-                  <img src={card.image} alt={card.title} loading="lazy" />
-                </div>
-                <h3 className="gg-value-title">{card.title}</h3>
-                <p className="gg-value-desc">{card.subtitle}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. JOURNAL QUICK READS (homepage.docx) */}
-      <section
-        className="gg-section"
-        style={{
-          backgroundColor: "var(--gg-cream-soft)",
-          borderTop: "1px solid var(--gg-border)",
-          borderBottom: "1px solid var(--gg-border)",
-        }}
-      >
-        <div className="gg-container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "1rem",
-            }}
-          >
-            <div>
-              <span className="gg-eyebrow">Quick Reads</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-                From The greatergood Journal
-              </h2>
-            </div>
-            <Link to="/journal" className="gg-btn gg-btn-outline">
-              All 14 Articles <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="gg-journal-home-grid">
-            {quickReads.map((post) => (
-              <Link
-                key={post.slug}
-                to="/journal/$slug"
-                params={{ slug: post.slug }}
-                className="gg-journal-card"
-              >
-                <div
-                  className="gg-journal-thumb"
-                  style={{ aspectRatio: "16 / 10" }}
-                >
-                  <img src={post.image} alt={post.title} loading="lazy" />
-                </div>
-                <span className="gg-journal-kicker">
-                  {post.category} • {post.date}
-                </span>
-                <h3 className="gg-journal-title">{post.title}</h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "1rem",
-                    color: "var(--gg-muted)",
-                    marginTop: "0.45rem",
-                    lineHeight: 1.55,
-                  }}
-                >
-                  {post.excerpt}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PRODUCT DETAILS */}
-      <section className="gg-section">
-        <div className="gg-container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "1rem",
-              marginBottom: "1.75rem",
-            }}
-          >
-            <div>
-              <span className="gg-eyebrow">{homeProductShowcase.eyebrow}</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-                {homeProductShowcase.title}
-              </h2>
-            </div>
-            <Link to="/shop" className="gg-btn gg-btn-outline">
-              {homeProductShowcase.ctaLabel} <ArrowRight size={14} />
-            </Link>
-          </div>
-          <div className="gg-products-grid-4">
-            {products.slice(0, 4).map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. INSTAGRAM POSTS */}
-      <section className="gg-section gg-instagram-section">
-        <div className="gg-container">
-          <div className="gg-instagram-header">
-            <div>
-              <span className="gg-eyebrow">{homeInstagramFeed.eyebrow}</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-                {homeInstagramFeed.title}
-              </h2>
-            </div>
-            <a
-              href={instagramSocial.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gg-btn gg-btn-outline"
-            >
-              {homeInstagramFeed.ctaLabel} <ArrowUpRight size={14} />
-            </a>
-          </div>
-          <div className="gg-instagram-marquee" role="region" aria-label="Instagram posts preview">
-            <div className="gg-instagram-track">
-              {[false, true].map((isDuplicate) => (
-                <div
-                  className="gg-instagram-group"
-                  aria-hidden={isDuplicate}
-                  key={isDuplicate ? "duplicate" : "primary"}
-                >
-                  {instagramPosts.map((product) => (
-                    <a
-                      key={`${product.slug}-${isDuplicate ? "duplicate" : "primary"}`}
-                      href={instagramSocial.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="gg-instagram-post"
-                      aria-label={`View ${product.name} on Instagram`}
-                      tabIndex={isDuplicate ? -1 : undefined}
-                    >
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="gg-instagram-post-overlay" aria-hidden="true">
-                        <Instagram size={24} />
-                      </span>
-                    </a>
-                  ))}
-                </div>
+                  <span className="gg-cat-img-wrap">
+                    <img
+                      src={category.image}
+                      alt={category.title || ""}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="gg-cat-image-arrow" aria-hidden="true">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </span>
+                  <span className="gg-cat-meta">
+                    <span className="gg-cat-name">{category.title}</span>
+                    {category.count ? (
+                      <span className="gg-cat-count">{category.count}</span>
+                    ) : null}
+                  </span>
+                </Link>
               ))}
             </div>
-          </div>
+          ) : (
+            <p className="gg-home-empty-state">New collection categories are coming soon.</p>
+          )}
+
+          {safeProducts.length > 0 ? (
+            <div
+              className="gg-products-grid-4 gg-home-collection-products"
+              aria-label="Explore the collection"
+            >
+              {safeProducts.slice(0, 4).map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+          ) : null}
         </div>
       </section>
 
-      {/* 9. NEWSLETTER */}
-      <section className="gg-section">
+      {/* Supporting collection discovery: fabrics remain close to Shop. */}
+      <section className="gg-home-fabric-section" aria-labelledby="gg-home-fabric-title">
         <div className="gg-container">
-          <div className="gg-newsletter-box">
-            <div>
-              <span className="gg-eyebrow">Join Our Community</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-                Be amongst the first to create change and inspire.
+          <div className="gg-fabric-heading">
+            <span className="gg-eyebrow">Material Matters</span>
+            <h2 className="gg-section-title" id="gg-home-fabric-title">
+              {homeFabricGuide?.title || "Explore by Fabric"}
+            </h2>
+          </div>
+
+          {homeShopFabrics.length > 0 ? (
+            <div className="gg-home-fabric-grid">
+              {homeShopFabrics.map((fabric) => (
+                <Link
+                  key={fabric.slug}
+                  to="/shop"
+                  search={{ fabric: fabric.slug }}
+                  className="gg-home-fabric-card"
+                  aria-label={`Shop ${fabric.name}`}
+                >
+                  <span className="gg-home-fabric-image">
+                    <img
+                      src={fabric.heroImage}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="gg-home-fabric-name">{fabric.name}</span>
+                  <span className="gg-home-fabric-arrow" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="gg-home-empty-state">Fabric details will be available soon.</p>
+          )}
+        </div>
+      </section>
+
+      {/* 3. SUSTAINABILITY AND CERTIFICATIONS */}
+      <section className="gg-section gg-certs-band" aria-labelledby="gg-home-certs-title">
+        <div className="gg-container">
+          <div className="gg-certs-intro">
+            <div className="gg-certs-copy">
+              <span className="gg-eyebrow gg-eyebrow--light">A considered standard</span>
+              <h2 className="gg-section-title" id="gg-home-certs-title">
+                Sustainability, with the details in view.
               </h2>
-              <p
-                className="gg-serif-body"
-                style={{ marginTop: "0.75rem", color: "var(--gg-muted)" }}
-              >
-                Receive seasonal fabric launches, wholesale line-sheet alerts,
-                and slow-fashion essays — zero spam, only digital impressions.
+              <p className="gg-serif-body">
+                Explore the certifications and standards connected to our
+                materials and manufacturing. Each one has a purpose, a scope
+                and details worth understanding.
+              </p>
+            </div>
+            <Link to="/certifications" className="gg-editorial-link gg-editorial-link--light">
+              Explore certifications <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {safeCertifications.length > 0 ? (
+            <div className="gg-certs-grid">
+              {safeCertifications.map((certification) => (
+                <Link
+                  key={certification.slug}
+                  to="/certifications/$slug"
+                  params={{ slug: certification.slug }}
+                  className="gg-cert-card"
+                >
+                  <span className="gg-cert-card-top">
+                    <span className="gg-cert-code">{certification.code}</span>
+                    <ShieldCheck size={19} aria-hidden="true" />
+                  </span>
+                  <span className="gg-cert-scope">{certification.pillar}</span>
+                  <span className="gg-cert-description">
+                    {certification.shortDesc}
+                  </span>
+                  <span className="gg-cert-read">
+                    Read standard <ArrowUpRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="gg-home-empty-state gg-home-empty-state--light">
+              Certification details will be available soon.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 4. WHY GREATERGOOD / MISSION — separate from the values grid. */}
+      <section className="gg-section gg-mission-section" aria-labelledby="gg-home-mission-title">
+        <div className="gg-container gg-mission-layout">
+          <div className="gg-mission-copy">
+            <span className="gg-eyebrow">Why Greatergood</span>
+            <h2 className="gg-section-title" id="gg-home-mission-title">
+              A more considered way to make and wear.
+            </h2>
+            <p className="gg-serif-body">
+              We believe the story of a piece goes beyond how it looks. It is
+              shaped by the materials chosen, the hands and processes behind
+              it, and the thought given to the details. Greatergood brings
+              those parts of the story together through considered design and
+              a closer look at how things are made.
+            </p>
+            <Link to="/about" className="gg-editorial-link">
+              Discover our story <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {missionImage ? (
+            <figure className="gg-mission-image">
+              <img
+                src={missionImage}
+                alt="A detail from the Greatergood collection"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Designed with intention. Made to be considered.</figcaption>
+            </figure>
+          ) : (
+            <div className="gg-mission-image gg-mission-image--placeholder" aria-hidden="true" />
+          )}
+        </div>
+      </section>
+
+      {/* 6. JOURNAL */}
+      <section className="gg-section gg-journal-section" aria-labelledby="gg-home-journal-title">
+        <div className="gg-container">
+          <div className="gg-section-heading gg-section-heading--split">
+            <div>
+              <span className="gg-eyebrow">Notes, ideas & perspectives</span>
+              <h2 className="gg-section-title" id="gg-home-journal-title">
+                From the greatergood Journal
+              </h2>
+            </div>
+            <Link to="/journal" className="gg-editorial-link">
+              Explore the journal <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {quickReads.length > 0 ? (
+            <div className="gg-journal-home-grid">
+              {quickReads.map((post, index) => (
+                <Link
+                  key={post.slug}
+                  to="/journal/$slug"
+                  params={{ slug: post.slug }}
+                  className={`gg-journal-card gg-journal-card--${index + 1}`}
+                >
+                  <span className="gg-journal-thumb">
+                    <img
+                      src={post.image}
+                      alt={post.title || ""}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="gg-journal-image-arrow" aria-hidden="true">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </span>
+                  <span className="gg-journal-kicker">
+                    {[post.category, post.date].filter(Boolean).join(" · ")}
+                  </span>
+                  <span className="gg-journal-title">{post.title}</span>
+                  {post.excerpt ? (
+                    <span className="gg-journal-excerpt">{post.excerpt}</span>
+                  ) : null}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="gg-home-empty-state">Journal stories are coming soon.</p>
+          )}
+        </div>
+      </section>
+
+      {/* 7. SOCIAL + NEWSLETTER — grouped as in the homepage brief. */}
+      <section className="gg-section gg-community-section" aria-labelledby="gg-home-community-title">
+        <div className="gg-container">
+          <div className="gg-community-heading">
+            <div>
+              <span className="gg-eyebrow">
+                {homeInstagramFeed?.eyebrow || "A closer look"}
+              </span>
+              <h2 className="gg-section-title" id="gg-home-community-title">
+                {homeInstagramFeed?.title || "Follow the greatergood journey"}
+              </h2>
+            </div>
+            <div className="gg-community-actions">
+              {validInstagramPosts.length > 0 ? (
+                <button
+                  className="gg-instagram-motion-toggle"
+                  type="button"
+                  aria-label={
+                    instagramMarqueePaused
+                      ? "Resume Instagram posts"
+                      : "Pause Instagram posts"
+                  }
+                  aria-pressed={instagramMarqueePaused}
+                  onClick={() =>
+                    setInstagramMarqueePaused((paused) => !paused)
+                  }
+                >
+                  {instagramMarqueePaused ? (
+                    <Play size={15} aria-hidden="true" />
+                  ) : (
+                    <Pause size={15} aria-hidden="true" />
+                  )}
+                  <span>{instagramMarqueePaused ? "Play" : "Pause"}</span>
+                </button>
+              ) : null}
+              {instagramHref ? (
+                <a
+                  href={instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gg-editorial-link"
+                >
+                  {homeInstagramFeed?.ctaLabel || "Follow on Instagram"}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
+          </div>
+
+          {validInstagramPosts.length > 0 ? (
+            <div
+              className={`gg-instagram-grid${instagramMarqueePaused ? " is-paused" : ""}`}
+              role="region"
+              aria-label="Latest five Instagram posts, scrolling horizontally"
+              tabIndex={0}
+            >
+              <div className="gg-instagram-track">
+                {[false, true].map((isDuplicate) => (
+                  <div
+                    className="gg-instagram-group"
+                    aria-hidden={isDuplicate}
+                    key={isDuplicate ? "duplicate" : "original"}
+                  >
+                    {validInstagramPosts.map((post) => (
+                      <article
+                        className="gg-instagram-card"
+                        key={`${post.key}-${isDuplicate ? "duplicate" : "original"}`}
+                      >
+                        <div className="gg-instagram-card-embed">
+                          <iframe
+                            src={post.embedUrl}
+                            title={`Greatergood Instagram post from ${post.dateLabel}`}
+                            loading="lazy"
+                            scrolling="no"
+                            tabIndex={isDuplicate ? -1 : undefined}
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allow="encrypted-media; picture-in-picture; web-share"
+                          />
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="gg-newsletter-box">
+            <div className="gg-newsletter-copy">
+              <span className="gg-eyebrow">Letters from greatergood</span>
+              <h3>Thoughtful updates, occasionally.</h3>
+              <p className="gg-serif-body">
+                Get collection news, material stories and journal notes in your inbox.
               </p>
             </div>
 
-            <div>
-              {newsletterSubscribed ? (
-                <div
-                  role="status"
-                  style={{
-                    padding: "1.5rem",
-                    background: "var(--gg-cream)",
-                    border: "1px solid var(--gg-garden)",
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.75rem",
-                  }}
-                >
-                  <CheckCircle2
-                    size={22}
-                    style={{ color: "var(--gg-garden)", flexShrink: 0 }}
-                  />
+            <div className="gg-newsletter-form-wrap">
+              {newsletterSubmitted ? (
+                <div className="gg-newsletter-success" role="status" aria-live="polite">
+                  <CheckCircle2 size={22} aria-hidden="true" />
                   <div>
-                    <strong
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.25rem",
-                        color: "var(--gg-garden)",
-                      }}
-                    >
-                      Thank you for joining the greatergood community!
-                    </strong>
-                    <p
-                      style={{
-                        fontSize: "0.9rem",
-                        color: "var(--gg-muted)",
-                        marginTop: "0.3rem",
-                      }}
-                    >
-                      You&apos;ll receive our latest sustainable fabric stories and
-                      seasonal releases directly in your inbox.
-                    </p>
+                    <strong>Thank you.</strong>
+                    <span>
+                      The form interaction is working. Connect your newsletter
+                      service to receive and store subscriptions.
+                    </span>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleNewsletter} className="gg-newsletter-form">
-                  <label htmlFor="home-newsletter-email" className="sr-only">
+                  <label htmlFor="gg-home-newsletter-email" className="sr-only">
                     Email address
                   </label>
                   <input
-                    id="home-newsletter-email"
+                    id="gg-home-newsletter-email"
                     type="email"
+                    name="email"
+                    autoComplete="email"
                     required
-                    placeholder="Enter your email address"
+                    placeholder="Your email address"
                     value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    onChange={(event) => setNewsletterEmail(event.target.value)}
                     className="gg-newsletter-input"
                   />
-                  <button type="submit" className="gg-btn gg-btn-primary">
-                    Connect Now
+                  <button type="submit" className="gg-newsletter-submit">
+                    Sign up <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 </form>
               )}
+              <p className="gg-newsletter-note">No noise. Just considered updates.</p>
             </div>
           </div>
         </div>
       </section>
-    </div>
+
+    </main>
   );
 }

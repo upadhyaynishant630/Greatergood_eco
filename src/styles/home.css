@@ -1,2147 +1,2982 @@
+/* ==========================================================================
+   GREATERGOOD — HOMEPAGE EDITORIAL REDESIGN
+   Replace the previous homepage-only CSS with this file.
+   All selectors are scoped to .gg-home-page to avoid changing inner pages.
+   ========================================================================== */
 
+.gg-home-page {
+  --gg-home-ink: #2b2924;
+  --gg-home-ink-soft: #514b42;
+  --gg-home-paper: #f4f0e7;
+  --gg-home-cream: #ebe5d9;
+  --gg-home-cream-deep: #ddd4c5;
+  --gg-home-brown: #49352d;
+  --gg-home-brown-deep: #30251f;
+  --gg-home-rust: #96634e;
+  --gg-home-olive: #858777;
+  --gg-home-blue: #65747a;
+  --gg-home-line: rgba(57, 48, 39, 0.18);
+  --gg-home-muted: #777064;
+  --gg-home-container: 1320px;
 
-.gg-home-hero,
-.gg-home-hero *,
-.gg-categories-grid,
-.gg-categories-grid *,
-.gg-certs-band,
-.gg-certs-band *,
-.gg-values-grid,
-.gg-values-grid *,
-.gg-tomato-manifesto,
-.gg-tomato-manifesto *,
-.gg-details-grid,
-.gg-details-grid *,
-.gg-journal-home-grid,
-.gg-journal-home-grid *,
-.gg-instagram-marquee,
-.gg-instagram-marquee *,
-.gg-newsletter-box,
-.gg-newsletter-box * {
+  width: 100%;
+  overflow: clip;
+  background: var(--gg-home-paper, #f4f0e7);
+  color: var(--gg-home-ink, #2b2924);
+  font-family: var(--font-sans, Arial, sans-serif);
+}
+
+.gg-home-page,
+.gg-home-page *,
+.gg-home-page *::before,
+.gg-home-page *::after {
   box-sizing: border-box;
 }
 
-.gg-home-hero,
-.gg-certs-band,
-.gg-tomato-manifesto {
-  isolation: isolate;
-}
-
-.gg-home-hero img,
-.gg-cat-img-wrap img,
-.gg-value-card-img img,
-.gg-journal-home-grid img,
-.gg-instagram-post img {
+.gg-home-page img {
   display: block;
   max-width: 100%;
 }
 
-.gg-categories-grid > *,
-.gg-certs-grid > *,
-.gg-values-grid > *,
-.gg-details-grid > *,
-.gg-journal-home-grid > * {
+.gg-home-page a {
+  color: inherit;
+}
+
+.gg-home-page .gg-container {
+  width: min(calc(100% - 88px), var(--gg-home-container));
+  max-width: var(--gg-home-container);
+  margin-inline: auto;
+}
+
+.gg-home-page .gg-section {
+  padding-block: clamp(4.25rem, 7.2vw, 7.25rem);
+}
+
+.gg-home-page .gg-section-title {
+  margin: 0.45rem 0 0;
+  color: var(--gg-home-ink);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.35rem, 4.2vw, 4.6rem);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.gg-home-page .gg-eyebrow {
+  display: inline-block;
+  color: var(--gg-home-rust);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.gg-home-page .gg-eyebrow--light {
+  color: #d5b5a4;
+}
+
+.gg-home-page .gg-serif-body {
+  max-width: 62ch;
+  margin: 1.2rem 0 0;
+  color: var(--gg-home-ink-soft);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1rem, 1.15vw, 1.14rem);
+  font-weight: 400;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+.gg-home-page .gg-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.gg-home-page .gg-section-heading--split > div {
   min-width: 0;
 }
 
-/* ========================================================================== 
-   1. EDITORIAL HERO
+.gg-home-page .gg-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0.45rem 0 0.35rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--gg-home-ink);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 220ms ease, border-color 220ms ease, gap 220ms ease;
+}
+
+.gg-home-page .gg-editorial-link svg {
+  flex: 0 0 auto;
+  transition: transform 220ms ease;
+}
+
+.gg-home-page .gg-editorial-link--light {
+  color: var(--gg-home-paper);
+}
+
+.gg-home-page .gg-editorial-link:focus-visible,
+.gg-home-page a:focus-visible,
+.gg-home-page button:focus-visible,
+.gg-home-page input:focus-visible {
+  outline: 2px solid var(--gg-home-rust);
+  outline-offset: 4px;
+}
+
+/* 01 — TEXT-FREE HERO IMAGE */
+.gg-home-page .gg-home-hero--image-only {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(480px, 76svh, 860px);
+  min-height: 600px;
+  overflow: hidden;
+  background: #b9b2a5;
+}
+
+.gg-home-page .gg-home-hero-media,
+.gg-home-page .gg-home-hero-media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gg-home-page .gg-home-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: saturate(0.88) contrast(1.025);
+  transform: scale(1.005);
+  animation: ggHomeHeroSettle 1.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@keyframes ggHomeHeroSettle {
+  from { transform: scale(1.045); }
+  to { transform: scale(1.005); }
+}
+
+/* ==========================================================================
+   02 — COLLECTION / SHOP CATEGORIES
+   GREATERGOOD ECO | PREMIUM E-COMMERCE DESIGN
    ========================================================================== */
 
 
-/* ==========================================================
-   GREATERGOOD ECO
-   PREMIUM EDITORIAL HERO BANNER
-   DESKTOP / LAPTOP / TABLET / MOBILE
-========================================================== */
+/* --------------------------------------------------------------------------
+   MAIN COLLECTION SECTION
+   -------------------------------------------------------------------------- */
 
-.gg-home-hero {
-  --hero-green: #153c30;
-  --hero-green-dark: #09251d;
-  --hero-cream: #f1efe7;
-  --hero-white: #f8f5ec;
-  --hero-pink: #e8c5bf;
-  --hero-muted: #68766b;
-  --hero-border: #dedbd1;
+.gg-home-page .gg-home-collection {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: var(--gg-home-paper, #f7f5ee);
+  overflow: hidden;
+}
 
+/* Soft decorative background */
+
+.gg-home-page .gg-home-collection::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  right: 0;
+
+  width: min(38vw, 500px);
+  height: 100%;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(150, 99, 78, 0.09),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   CATEGORY GRID
+   ========================================================================== */
+
+.gg-home-page .gg-categories-grid {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: clamp(1rem, 1.65vw, 1.55rem);
+
+  width: 100%;
+
+  margin-top: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   CATEGORY CARD
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-cat-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  width: 100%;
+
+  color: var(--gg-home-ink, #29382e);
+  text-decoration: none;
+
+  transition: transform 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Card hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-cat-card:hover {
+    transform: translateY(-6px);
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   CATEGORY IMAGE WRAPPER
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-cat-img-wrap {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--gg-home-cream-deep, #e9e3d8);
+
+  border-radius: 3px;
+
+  box-shadow: 0 3px 12px rgba(38, 34, 29, 0.045);
+
+  transition: box-shadow 450ms ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   CATEGORY IMAGE
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-cat-img-wrap img {
+  position: relative;
+  z-index: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+
+  object-fit: cover;
+  object-position: center 35%;
+
+  transform: scale(1);
+
+  transition:
+    transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 500ms ease;
+
+  will-change: transform;
+}
+
+
+/* --------------------------------------------------------------------------
+   CATEGORY IMAGE GRADIENT
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-cat-img-wrap::after {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(26, 33, 24, 0.02) 0%,
+    rgba(26, 33, 24, 0) 45%,
+    rgba(26, 33, 24, 0.3) 100%
+  );
+
+  opacity: 0.8;
+
+  transition: opacity 450ms ease;
+}
+
+
+/* Image hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap {
+    box-shadow: 0 14px 30px rgba(38, 34, 29, 0.13);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img {
+    transform: scale(1.075);
+    filter: saturate(1.05);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap::after {
+    opacity: 1;
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   CATEGORY ARROW
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-cat-image-arrow {
+  position: absolute;
+  z-index: 2;
+
+  right: clamp(0.65rem, 1.1vw, 1rem);
+  bottom: clamp(0.65rem, 1.1vw, 1rem);
+
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+
+  background: rgba(39, 45, 35, 0.42);
+  color: #fff;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(9px) rotate(-30deg);
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  transition:
+    opacity 300ms ease,
+    visibility 300ms ease,
+    transform 400ms ease,
+    background 300ms ease,
+    color 300ms ease;
+}
+
+
+/* Arrow hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(0);
+  }
+
+  .gg-home-page .gg-cat-image-arrow:hover {
+    background: var(--gg-home-paper, #f7f5ee);
+    color: var(--gg-home-ink, #29382e);
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   CATEGORY META INFORMATION
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-cat-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  gap: 0.6rem;
+
+  min-width: 0;
+
+  padding: 1rem 0 0.85rem;
+
+  border-bottom: 1px solid var(--gg-home-line, rgba(55, 60, 48, 0.18));
+
+  transition: border-color 300ms ease;
+}
+
+
+/* Category name */
+
+.gg-home-page .gg-cat-name {
+  position: relative;
+
+  min-width: 0;
+
+  color: var(--gg-home-ink, #29382e);
+
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.08rem, 1.4vw, 1.43rem);
+  font-weight: 500;
+
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+
+  overflow-wrap: anywhere;
+
+  transition: color 300ms ease;
+}
+
+
+/* Category product count */
+
+.gg-home-page .gg-cat-count {
+  flex: 0 0 auto;
+
+  color: var(--gg-home-muted, #77766c);
+
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.61rem;
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* Meta hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-meta {
+    border-bottom-color: var(--gg-home-rust, #a65d43);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-name {
+    color: var(--gg-home-rust, #a65d43);
+  }
+
+}
+
+
+/* Category keyboard accessibility */
+
+.gg-home-page .gg-cat-card:focus-visible {
+  outline: 2px solid var(--gg-home-rust, #a65d43);
+  outline-offset: 5px;
+}
+
+
+/* ==========================================================================
+   02B — SHOP BY FABRIC
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   FABRIC SECTION
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-section {
   position: relative;
   isolation: isolate;
 
+  width: 100%;
+
+  padding-block: clamp(3.8rem, 6.3vw, 6.3rem);
+
+  border-block: 1px solid var(--gg-home-line, rgba(55, 60, 48, 0.16));
+
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(255, 255, 255, 0.32),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #eae3d8 0%,
+      #e5ddcf 48%,
+      #e9e2d7 100%
+    );
+
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC HEADING
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-fabric-heading {
+  position: relative;
+
+  width: 100%;
+  max-width: 760px;
+
+  margin: 0 auto clamp(2rem, 3.2vw, 3rem);
+
+  text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC GRID
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-grid {
   display: grid;
+
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: clamp(0.8rem, 1.45vw, 1.35rem);
+
+  width: 100%;
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC CARD
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
   align-items: center;
 
+  min-width: 0;
   width: 100%;
-  min-height: clamp(
-    620px,
-    calc(100svh - var(--gg-header-height, 76px)),
-    900px
-  );
 
-  overflow: hidden;
+  padding: clamp(0.55rem, 1vw, 0.85rem);
 
-  background: var(--hero-green);
-  color: var(--hero-cream);
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  background: rgba(249, 247, 240, 0.4);
+
+  color: var(--gg-home-ink, #29382e);
+
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    background 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+
+  -webkit-tap-highlight-color: transparent;
 }
 
 
-/* ==========================================================
-   01. BACKGROUND IMAGE
-========================================================== */
+/* Fabric card hover */
 
-.gg-home-hero-media {
-  position: absolute;
-  inset: 0;
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-home-fabric-card:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(73, 53, 45, 0.16);
+
+    background: rgba(250, 248, 242, 0.94);
+
+    box-shadow: 0 14px 35px rgba(55, 45, 33, 0.075);
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC IMAGE WRAPPER
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-image {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 1 / 1.08;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #d4cabc;
+
+  border-radius: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC IMAGE
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-image img {
+  position: relative;
   z-index: 0;
 
+  display: block;
+
   width: 100%;
   height: 100%;
+  max-width: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  transform: scale(1);
+
+  transition:
+    transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 500ms ease;
+
+  will-change: transform;
+}
+
+
+/* Fabric image subtle overlay */
+
+.gg-home-page .gg-home-fabric-image::after {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(35, 38, 29, 0.02),
+    transparent 65%,
+    rgba(35, 38, 29, 0.12)
+  );
+
+  opacity: 0.7;
+
+  transition: opacity 350ms ease;
+}
+
+
+/* Fabric image hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img {
+    transform: scale(1.07);
+    filter: saturate(1.06);
+  }
+
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image::after {
+    opacity: 1;
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC NAME
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-name {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  margin-top: 1rem;
+
+  color: var(--gg-home-ink, #29382e);
+
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 500;
+
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+
+  overflow-wrap: anywhere;
+
+  transition: color 300ms ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   FABRIC ARROW
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-fabric-arrow {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 auto;
+
+  width: 32px;
+  height: 32px;
+
+  margin-top: 0.7rem;
+
+  border: 1px solid rgba(73, 53, 45, 0.23);
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--gg-home-rust, #a65d43);
+
+  transform: translateY(0);
+
+  transition:
+    transform 300ms ease,
+    color 300ms ease,
+    background 300ms ease,
+    border-color 300ms ease;
+}
+
+
+/* Fabric arrow hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-arrow {
+    transform: translateY(-2px);
+
+    background: var(--gg-home-ink, #29382e);
+    border-color: var(--gg-home-ink, #29382e);
+
+    color: var(--gg-home-paper, #f7f5ee);
+  }
+
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-name {
+    color: var(--gg-home-rust, #a65d43);
+  }
+
+}
+
+
+/* Fabric card keyboard accessibility */
+
+.gg-home-page .gg-home-fabric-card:focus-visible {
+  outline: 2px solid var(--gg-home-rust, #a65d43);
+  outline-offset: 5px;
+}
+
+
+/* ==========================================================================
+   CATEGORY & FABRIC — LARGE TABLET
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+
+  /* Category grid */
+
+  .gg-home-page .gg-categories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1.8rem 1.25rem;
+  }
+
+  .gg-home-page .gg-cat-img-wrap {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .gg-home-page .gg-cat-name {
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  }
+
+
+  /* Fabric grid */
+
+  .gg-home-page .gg-home-fabric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1.25rem;
+  }
+
+  .gg-home-page .gg-home-fabric-card {
+    padding: 0.8rem;
+  }
+
+  .gg-home-page .gg-home-fabric-name {
+    font-size: 1.15rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   TABLET — 767px
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+  /* Category section */
+
+  .gg-home-page .gg-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1.65rem 1rem;
+
+    margin-top: 1.9rem;
+  }
+
+  .gg-home-page .gg-cat-img-wrap {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gg-home-page .gg-cat-image-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gg-home-page .gg-cat-meta {
+    gap: 0.4rem;
+    padding-top: 0.85rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .gg-home-page .gg-cat-name {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  }
+
+  .gg-home-page .gg-cat-count {
+    font-size: 0.56rem;
+  }
+
+
+  /* Fabric section */
+
+  .gg-home-page .gg-home-fabric-section {
+    padding-block: 3.5rem;
+  }
+
+  .gg-home-page .gg-fabric-heading {
+    margin-bottom: 2rem;
+  }
+
+  .gg-home-page .gg-home-fabric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+  }
+
+  .gg-home-page .gg-home-fabric-card {
+    padding: 0.65rem;
+  }
+
+  .gg-home-page .gg-home-fabric-image {
+    aspect-ratio: 1 / 1.02;
+  }
+
+  .gg-home-page .gg-home-fabric-name {
+    margin-top: 0.8rem;
+    font-size: 1.1rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   SMALL MOBILE — 480px
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  /* Category cards */
+
+  .gg-home-page .gg-categories-grid {
+    gap: 1.4rem 0.8rem;
+    margin-top: 1.6rem;
+  }
+
+  .gg-home-page .gg-cat-img-wrap {
+    aspect-ratio: 3 / 4.1;
+  }
+
+  .gg-home-page .gg-cat-image-arrow {
+    right: 0.55rem;
+    bottom: 0.55rem;
+
+    width: 34px;
+    height: 34px;
+  }
+
+  .gg-home-page .gg-cat-meta {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 0.35rem;
+
+    padding-top: 0.75rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .gg-home-page .gg-cat-name {
+    font-size: clamp(1rem, 4.7vw, 1.2rem);
+  }
+
+  .gg-home-page .gg-cat-count {
+    font-size: 0.54rem;
+  }
+
+
+  /* Fabric cards */
+
+  .gg-home-page .gg-home-fabric-section {
+    padding-block: 2.8rem;
+  }
+
+  .gg-home-page .gg-home-fabric-grid {
+    gap: 0.8rem;
+  }
+
+  .gg-home-page .gg-home-fabric-card {
+    padding: 0.5rem;
+  }
+
+  .gg-home-page .gg-home-fabric-image {
+    aspect-ratio: 1 / 1.04;
+  }
+
+  .gg-home-page .gg-home-fabric-name {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+  }
+
+  .gg-home-page .gg-home-fabric-arrow {
+    width: 29px;
+    height: 29px;
+    margin-top: 0.55rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   TOUCH DEVICES — KEEP CATEGORY ARROW VISIBLE
+   ========================================================================== */
+
+@media (hover: none) {
+
+  .gg-home-page .gg-cat-image-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(0);
+  }
+
+}
+
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gg-home-page .gg-cat-card,
+  .gg-home-page .gg-cat-img-wrap img,
+  .gg-home-page .gg-cat-img-wrap::after,
+  .gg-home-page .gg-cat-image-arrow,
+  .gg-home-page .gg-cat-meta,
+  .gg-home-page .gg-cat-name,
+  .gg-home-page .gg-home-fabric-card,
+  .gg-home-page .gg-home-fabric-image img,
+  .gg-home-page .gg-home-fabric-image::after,
+  .gg-home-page .gg-home-fabric-name,
+  .gg-home-page .gg-home-fabric-arrow {
+    transition: none !important;
+  }
+
+  .gg-home-page .gg-cat-card:hover,
+  .gg-home-page .gg-home-fabric-card:hover {
+    transform: none;
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img,
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img {
+    transform: none;
+  }
+
+}
+
+
+/* 03 — SUSTAINABILITY / CERTIFICATIONS */
+.gg-home-page .gg-certs-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--gg-home-brown-deep);
+  color: var(--gg-home-paper);
+}
+
+.gg-home-page .gg-certs-band::before,
+.gg-home-page .gg-certs-band::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.gg-home-page .gg-certs-band::before {
+  inset: 0;
+  opacity: 0.24;
+  background-image: radial-gradient(rgba(236, 229, 217, 0.2) 0.65px, transparent 0.8px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(90deg, #000, transparent 78%);
+}
+
+.gg-home-page .gg-certs-band::after {
+  top: -35%;
+  right: -8%;
+  width: 52%;
+  height: 150%;
+  border: 1px solid rgba(236, 229, 217, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgba(236, 229, 217, 0.025), 0 0 0 70px rgba(236, 229, 217, 0.02);
+}
+
+.gg-home-page .gg-certs-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.gg-home-page .gg-certs-copy {
+  max-width: 760px;
+}
+
+.gg-home-page .gg-certs-band .gg-section-title {
+  max-width: 16ch;
+  color: var(--gg-home-paper);
+}
+
+.gg-home-page .gg-certs-band .gg-serif-body {
+  max-width: 65ch;
+  color: rgba(244, 240, 231, 0.78);
+}
+
+.gg-home-page .gg-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(2.6rem, 4.5vw, 4rem);
+  border: 1px solid rgba(244, 240, 231, 0.22);
+  background: rgba(244, 240, 231, 0.22);
+}
+
+.gg-home-page .gg-cert-card {
+  display: flex;
+  min-width: 0;
+  min-height: 225px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.2rem, 2vw, 1.75rem);
+  background: rgba(73, 53, 45, 0.72);
+  color: var(--gg-home-paper);
+  text-decoration: none;
+  transition: background 260ms ease;
+}
+
+.gg-home-page .gg-cert-card-top {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  color: #d8b7a1;
+}
+
+.gg-home-page .gg-cert-card-top svg {
+  flex: 0 0 auto;
+}
+
+.gg-home-page .gg-cert-code {
+  color: var(--gg-home-paper);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.3rem, 1.75vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.gg-home-page .gg-cert-scope {
+  display: block;
+  margin-top: 1rem;
+  color: #d4a88e;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.gg-home-page .gg-cert-description {
+  display: block;
+  margin-top: 0.65rem;
+  color: rgba(244, 240, 231, 0.74);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.gg-home-page .gg-cert-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  color: #e4c2ae;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   04 — WHY GREATERGOOD / MISSION
+
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   SECTION
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-section {
+  position: relative;
+  width: 100%;
+  background: var(--gg-home-cream, #efede4);
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   MAIN LAYOUT
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+
+  align-items: center;
+
+  column-gap: clamp(2.5rem, 6vw, 6.5rem);
+  row-gap: 3rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   LEFT CONTENT
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-copy {
+  position: relative;
+
+  width: 100%;
+  max-width: 610px;
+  min-width: 0;
+
+  padding-block: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   SECTION TITLE
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-copy .gg-section-title {
+  max-width: 13ch;
+
+  margin-top: 0;
+
+  color: var(--gg-home-ink, #28382e);
+
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.8rem, 4.7vw, 5rem);
+  font-weight: 500;
+
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+
+  text-wrap: balance;
+}
+
+
+/* --------------------------------------------------------------------------
+   BODY CONTENT
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-copy .gg-serif-body {
+  max-width: 54ch;
+
+  margin-top: 1.4rem;
+  margin-bottom: 1.7rem;
+
+  color: var(--gg-home-muted, #74736a);
+
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(0.98rem, 1.08vw, 1.1rem);
+  font-weight: 400;
+
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+
+/* --------------------------------------------------------------------------
+   MISSION IMAGE FRAME
+   Important: Aspect ratio is applied to the image,
+   NOT the entire figure, so caption will not get cropped.
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-image {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+
+  padding: clamp(0.55rem, 1.15vw, 0.9rem);
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(73, 53, 45, 0.24);
+
+  background: rgba(250, 248, 241, 0.78);
+
+  border-radius: 3px;
+
+  box-shadow:
+    0 2px 5px rgba(49, 42, 32, 0.025),
+    0 16px 42px rgba(49, 42, 32, 0.075),
+    0 35px 65px rgba(49, 42, 32, 0.035);
 
   overflow: hidden;
-  background: var(--hero-green);
+
+  transition:
+    box-shadow 400ms ease,
+    border-color 400ms ease;
 }
 
-.gg-home-hero-media picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 
-.gg-home-hero-media img {
+/* --------------------------------------------------------------------------
+   MAIN IMAGE
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-image img {
+  position: relative;
+  z-index: 0;
+
   display: block;
 
   width: 100%;
-  height: 100%;
+  max-width: 100%;
+
+  height: auto;
+  aspect-ratio: 4 / 4.45;
 
   object-fit: cover;
   object-position: center 42%;
 
-  filter:
-    saturate(0.93)
-    contrast(1.06)
-    brightness(0.83);
+  border-radius: 2px;
 
-  transform: scale(1.025);
+  transform: scale(1);
 
   transition:
-    transform 1.3s cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 800ms ease;
+    transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 600ms ease;
 }
 
 
-/* ==========================================================
-   02. PREMIUM BACKGROUND OVERLAY
-========================================================== */
+/* --------------------------------------------------------------------------
+   IMAGE HOVER EFFECT
+   -------------------------------------------------------------------------- */
 
-.gg-home-hero-scrim {
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-mission-image:hover {
+    border-color: rgba(73, 53, 45, 0.38);
+
+    box-shadow:
+      0 3px 8px rgba(49, 42, 32, 0.04),
+      0 22px 55px rgba(49, 42, 32, 0.11);
+  }
+
+  .gg-home-page .gg-mission-image:hover img {
+    transform: scale(1.025);
+    filter: brightness(1.025);
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   IMAGE CAPTION
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-image figcaption {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 1rem 0.2rem 0.15rem;
+
+  background: rgba(250, 248, 241, 0.78);
+
+  color: var(--gg-home-muted, #74736a);
+
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(0.8rem, 0.9vw, 0.88rem);
+
+  font-style: italic;
+  font-weight: 400;
+
+  line-height: 1.65;
+}
+
+
+/* --------------------------------------------------------------------------
+   IMAGE PLACEHOLDER
+   For cases where the actual image is not available.
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-mission-image--placeholder {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: clamp(340px, 42vw, 560px);
+
+  aspect-ratio: 4 / 4.45;
+
+  border: 1px solid rgba(73, 53, 45, 0.18);
+  border-radius: 3px;
+
+  background:
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(255, 255, 255, 0.32),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #ded5c7 0%,
+      #bbb6a6 48%,
+      #788274 100%
+    );
+
+  overflow: hidden;
+}
+
+
+/* ==========================================================================
+   LARGE TABLET — 1024px
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .gg-home-page .gg-mission-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+
+    column-gap: clamp(1.8rem, 3.5vw, 3rem);
+    row-gap: 2.5rem;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-section-title {
+    font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+  }
+
+  .gg-home-page .gg-mission-copy .gg-serif-body {
+    font-size: 0.98rem;
+    line-height: 1.8;
+  }
+
+  .gg-home-page .gg-mission-image img {
+    aspect-ratio: 4 / 4.35;
+    object-position: center 40%;
+  }
+
+}
+
+
+/* ==========================================================================
+   TABLET PORTRAIT — 900px
+   Switch to a spacious stacked layout.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  .gg-home-page .gg-mission-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 2.4rem;
+  }
+
+  .gg-home-page .gg-mission-copy {
+    max-width: 720px;
+    padding-block: 0;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-section-title {
+    max-width: 15ch;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+  }
+
+  .gg-home-page .gg-mission-copy .gg-serif-body {
+    max-width: 65ch;
+    margin-top: 1.1rem;
+  }
+
+  .gg-home-page .gg-mission-image {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+
+  .gg-home-page .gg-mission-image img {
+    aspect-ratio: 4 / 4.3;
+    object-position: center 40%;
+  }
+
+}
+
+
+/* ==========================================================================
+   MOBILE — 767px
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+  .gg-home-page .gg-mission-layout {
+    gap: 2rem;
+  }
+
+  .gg-home-page .gg-mission-copy {
+    max-width: 100%;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-section-title {
+    max-width: 13ch;
+
+    font-size: clamp(2.45rem, 8vw, 3.5rem);
+
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-serif-body {
+    max-width: 100%;
+
+    margin-top: 1rem;
+    margin-bottom: 1.3rem;
+
+    font-size: 0.97rem;
+    line-height: 1.8;
+  }
+
+  .gg-home-page .gg-mission-image {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 0.55rem;
+  }
+
+  .gg-home-page .gg-mission-image img {
+    aspect-ratio: 4 / 4.25;
+    object-position: center 37%;
+  }
+
+  .gg-home-page .gg-mission-image figcaption {
+    padding: 0.8rem 0.15rem 0.1rem;
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .gg-home-page .gg-mission-image--placeholder {
+    min-height: 380px;
+    aspect-ratio: 4 / 4.25;
+  }
+
+}
+
+
+/* ==========================================================================
+   SMALL MOBILE — 480px
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  .gg-home-page .gg-mission-layout {
+    gap: 1.6rem;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-section-title {
+    font-size: clamp(2.25rem, 9vw, 2.9rem);
+    line-height: 1.08;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-serif-body {
+    font-size: 0.93rem;
+    line-height: 1.75;
+  }
+
+  .gg-home-page .gg-mission-image {
+    padding: 0.45rem;
+  }
+
+  .gg-home-page .gg-mission-image img {
+    aspect-ratio: 4 / 4.2;
+    object-position: center 35%;
+  }
+
+  .gg-home-page .gg-mission-image figcaption {
+    padding-top: 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .gg-home-page .gg-mission-image--placeholder {
+    min-height: 320px;
+  }
+
+}
+
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gg-home-page .gg-mission-image,
+  .gg-home-page .gg-mission-image img {
+    transition: none !important;
+  }
+
+  .gg-home-page .gg-mission-image:hover img {
+    transform: none;
+  }
+
+}
+
+
+
+/* ==========================================================================
+   06 — JOURNAL SECTION
+   GREATERGOOD ECO | PREMIUM EDITORIAL DESIGN
+   Desktop: 3 Columns | Tablet: 2 Columns | Mobile: 1 Column
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   SECTION
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-top: clamp(3rem, 5vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 5vw, 5.5rem);
+  background: var(--gg-home-paper, #f7f5ee);
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   JOURNAL GRID
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+
+  gap: clamp(1.4rem, 2.4vw, 2.4rem);
+
+  width: 100%;
+  margin-top: clamp(2.2rem, 3.5vw, 3.5rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   JOURNAL CARD
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  color: var(--gg-home-ink, #26382e);
+  text-decoration: none;
+
+  transition: transform 400ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle card movement */
+
+@media (hover: hover) and (pointer: fine) {
+  .gg-home-page .gg-journal-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   JOURNAL IMAGE WRAPPER
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-thumb {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4 / 3.1;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--gg-home-cream-deep, #e9e5d9);
+
+  border-radius: 3px;
+}
+
+/* Featured first card */
+
+.gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+  aspect-ratio: 4 / 3.45;
+}
+
+
+/* --------------------------------------------------------------------------
+   IMAGE STYLING
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-thumb img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  transform: scale(1);
+
+  transition:
+    transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 700ms ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   IMAGE OVERLAY
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-thumb::after {
+  content: "";
+
   position: absolute;
   inset: 0;
   z-index: 1;
 
   pointer-events: none;
 
-  background:
+  background: linear-gradient(
+    180deg,
+    rgba(20, 30, 20, 0.06) 0%,
+    transparent 38%,
+    rgba(20, 30, 20, 0.24) 100%
+  );
 
-    /* Left side readability */
-    linear-gradient(
-      90deg,
-      rgba(7, 27, 21, 0.95) 0%,
-      rgba(11, 36, 27, 0.88) 28%,
-      rgba(15, 44, 33, 0.68) 55%,
-      rgba(17, 46, 35, 0.34) 100%
-    ),
+  opacity: 0.75;
 
-    /* Bottom depth */
-    linear-gradient(
-      0deg,
-      rgba(7, 25, 19, 0.75) 0%,
-      rgba(7, 25, 19, 0.12) 45%,
-      rgba(7, 25, 19, 0.16) 100%
-    ),
-
-    /* Soft warm light */
-    radial-gradient(
-      circle at 78% 40%,
-      rgba(232, 197, 191, 0.13),
-      transparent 43%
-    );
+  transition: opacity 500ms ease;
 }
 
 
-/* ==========================================================
-   03. MAIN CONTENT LAYOUT
-========================================================== */
+/* --------------------------------------------------------------------------
+   IMAGE NUMBER LABEL
+   -------------------------------------------------------------------------- */
 
-.gg-home-hero .gg-home-hero-content {
-  position: relative;
+.gg-home-page .gg-journal-thumb::before {
+  position: absolute;
   z-index: 2;
 
+  top: 1rem;
+  left: 1rem;
+
   display: grid;
+  place-items: center;
 
-  grid-template-columns:
-    minmax(0, 1.25fr)
-    minmax(280px, 0.72fr);
-
-  align-items: center;
-
-  gap: clamp(2.5rem, 5vw, 5.5rem);
-
-  width: min(1280px, calc(100% - 80px));
-  max-width: 1280px;
-
-  margin-inline: auto;
-  padding: clamp(3.5rem, 6vh, 5.5rem) 0;
-}
-
-.gg-home-hero-content > * {
-  min-width: 0;
-}
-
-
-/* ==========================================================
-   04. LEFT SIDE CONTENT
-========================================================== */
-
-.gg-hero-copy {
-  width: 100%;
-  max-width: 780px;
-  min-width: 0;
-}
-
-
-/* ==========================================================
-   05. BRAND TAGS
-========================================================== */
-
-.gg-hero-tags {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-
-  gap: 0.65rem;
-
-  margin: 0 0 clamp(1.5rem, 2.5vw, 2rem);
-
-  animation: ggHeroReveal 800ms 100ms both;
-}
-
-.gg-hero-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 33px;
-  padding: 0.43rem 0.95rem;
-
-  border: 1px solid rgba(241, 239, 231, 0.34);
-  border-radius: 100px;
-
-  background: rgba(241, 239, 231, 0.08);
-
-  color: var(--hero-cream);
-
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.65rem;
-  font-weight: 700;
-
-  letter-spacing: 0.13em;
-  line-height: 1.3;
-  text-transform: uppercase;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  transition:
-    background 250ms ease,
-    border-color 250ms ease,
-    transform 250ms ease;
-}
-
-@media (hover: hover) {
-  .gg-hero-tag:hover {
-    background: rgba(241, 239, 231, 0.17);
-    border-color: rgba(241, 239, 231, 0.65);
-    transform: translateY(-2px);
-  }
-}
-
-
-/* ==========================================================
-   06. MAIN HERO TYPOGRAPHY
-========================================================== */
-
-.gg-hero-title {
-  display: block;
-
-  max-width: 780px;
-  width: 100%;
-
-  margin: 0;
-
-  color: var(--hero-white);
-
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(3.5rem, 6vw, 5.9rem);
-
-  font-weight: 500;
-  line-height: 0.98;
-
-  letter-spacing: -0.055em;
-
-  text-wrap: balance;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
-/* Main heading lines */
-
-.gg-hero-title-line {
-  display: block;
-  width: 100%;
-
-  animation: ggHeroReveal 900ms 170ms both;
-}
-
-/* Second heading line */
-
-.gg-hero-title-second {
-  margin-top: 0.04em;
-
-  animation-delay: 270ms;
-}
-
-/* Highlighted words */
-
-.gg-hero-title-line em {
-  color: var(--hero-pink);
-
-  font-style: italic;
-  font-weight: 400;
-
-  letter-spacing: -0.045em;
-}
-
-/* Supporting headline */
-
-.gg-hero-title-note {
-  display: block;
-
-  max-width: 28ch;
-
-  margin-top: clamp(0.85rem, 1.5vw, 1.15rem);
-
-  color: rgba(248, 245, 236, 0.91);
-
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.5rem, 2.35vw, 2.25rem);
-
-  font-weight: 400;
-  line-height: 1.25;
-
-  letter-spacing: -0.025em;
-
-  text-wrap: pretty;
-  overflow-wrap: anywhere;
-
-  animation: ggHeroReveal 900ms 350ms both;
-}
-
-.gg-hero-title-note em {
-  color: var(--hero-pink);
-  font-style: italic;
-  font-weight: 400;
-}
-
-
-/* ==========================================================
-   07. DESCRIPTION
-========================================================== */
-
-.gg-hero-lead {
-  max-width: 54ch;
-
-  margin: clamp(1.2rem, 2vw, 1.6rem) 0 0;
-
-  color: rgba(248, 245, 236, 0.88);
-
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
-
-  font-weight: 400;
-  line-height: 1.8;
-
-  letter-spacing: 0.005em;
-
-  text-wrap: pretty;
-
-  animation: ggHeroReveal 900ms 430ms both;
-}
-
-
-/* ==========================================================
-   08. CTA BUTTONS
-========================================================== */
-
-.gg-hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-
-  gap: 0.85rem;
-
-  margin-top: clamp(1.8rem, 3vw, 2.35rem);
-
-  animation: ggHeroReveal 900ms 520ms both;
-}
-
-.gg-hero-actions > a {
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 0.65rem;
-
-  min-height: 53px;
-  max-width: 100%;
-
-  padding: 0.9rem 1.45rem;
-
-  border: 1px solid transparent;
-  border-radius: 100px;
-
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.82rem;
-  font-weight: 700;
-
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-
-  overflow-wrap: anywhere;
-
-  transition:
-    transform 250ms ease,
-    background 250ms ease,
-    border-color 250ms ease,
-    box-shadow 250ms ease;
-
-  cursor: pointer;
-}
-
-
-/* Primary button */
-
-.gg-hero-actions > .gg-hero-primary-btn {
-  background: var(--hero-cream);
-  border-color: var(--hero-cream);
-
-  color: var(--hero-green);
-
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
-}
-
-.gg-hero-primary-btn svg {
-  flex-shrink: 0;
-  transition: transform 250ms ease;
-}
-
-@media (hover: hover) {
-  .gg-hero-primary-btn:hover {
-    background: #ffffff;
-
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-
-    transform: translateY(-3px);
-  }
-
-  .gg-hero-primary-btn:hover svg {
-    transform: translateX(4px);
-  }
-}
-
-
-/* Secondary button */
-
-.gg-hero-actions > .gg-hero-secondary-btn {
-  background: rgba(241, 239, 231, 0.07);
-
-  border-color: rgba(241, 239, 231, 0.55);
-
-  color: var(--hero-white);
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.gg-hero-secondary-btn svg {
-  flex-shrink: 0;
-  transition: transform 250ms ease;
-}
-
-@media (hover: hover) {
-  .gg-hero-secondary-btn:hover {
-    background: rgba(241, 239, 231, 0.16);
-
-    border-color: var(--hero-cream);
-
-    transform: translateY(-3px);
-  }
-
-  .gg-hero-secondary-btn:hover svg {
-    transform: translate(2px, -2px);
-  }
-}
-
-
-/* Keyboard accessibility */
-
-.gg-hero-actions a:focus-visible {
-  outline: 3px solid var(--hero-pink);
-  outline-offset: 4px;
-}
-
-
-/* ==========================================================
-   09. FLOATING INFORMATION CARD
-========================================================== */
-
-.gg-hero-floating-card {
-  position: relative;
-
-  justify-self: end;
-  align-self: center;
-
-  width: 100%;
-  max-width: 375px;
-
-  min-width: 0;
-
-  padding: clamp(1.6rem, 2.5vw, 2.1rem);
-
-  overflow: hidden;
+  width: 42px;
+  height: 42px;
 
   border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 22px;
+  border-radius: 50%;
 
-  background: rgba(248, 246, 238, 0.96);
+  background: rgba(249, 247, 239, 0.92);
+  color: var(--gg-home-ink, #26382e);
 
-  color: var(--gg-garden, #244a3b);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 
-  box-shadow:
-    0 25px 65px rgba(0, 0, 0, 0.20),
-    0 5px 15px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  pointer-events: none;
+}
 
-  animation: ggHeroReveal 1000ms 450ms both;
+.gg-home-page .gg-journal-card:nth-child(1) .gg-journal-thumb::before {
+  content: "01";
+}
+
+.gg-home-page .gg-journal-card:nth-child(2) .gg-journal-thumb::before {
+  content: "02";
+}
+
+.gg-home-page .gg-journal-card:nth-child(3) .gg-journal-thumb::before {
+  content: "03";
+}
+
+
+/* --------------------------------------------------------------------------
+   IMAGE HOVER
+   -------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img {
+    transform: scale(1.07);
+  }
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-thumb::after {
+    opacity: 1;
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   IMAGE ARROW
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-journal-image-arrow {
+  position: absolute;
+  z-index: 3;
+
+  right: 1rem;
+  bottom: 1rem;
+
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  background: var(--gg-home-paper, #f7f5ee);
+  color: var(--gg-home-ink, #26382e);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(10px) rotate(-35deg);
 
   transition:
-    transform 350ms ease,
-    box-shadow 350ms ease;
+    opacity 350ms ease,
+    visibility 350ms ease,
+    transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    background 300ms ease,
+    color 300ms ease;
+}
+
+/* Arrow SVG */
+
+.gg-home-page .gg-journal-image-arrow svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 300ms ease;
+}
+
+/* Hover arrow */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(0);
+  }
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow svg {
+    transform: translateX(2px);
+  }
+
+  .gg-home-page .gg-journal-image-arrow:hover {
+    background: var(--gg-home-ink, #26382e);
+    color: var(--gg-home-paper, #f7f5ee);
+  }
+
 }
 
 
-/* Decorative gradient border */
+/* --------------------------------------------------------------------------
+   JOURNAL CONTENT
+   -------------------------------------------------------------------------- */
 
-.gg-hero-floating-card::before {
+.gg-home-page .gg-journal-kicker {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  width: fit-content;
+
+  margin-top: 1.35rem;
+
+  color: var(--gg-home-rust, #a65d43);
+
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.67rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+/* Small decorative category dot */
+
+.gg-home-page .gg-journal-kicker::before {
   content: "";
 
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: inline-block;
+  flex: 0 0 6px;
 
-  width: 100%;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 
-  background: linear-gradient(
-    90deg,
-    #bd6658 0%,
-    #d6ad82 50%,
-    #728e6c 100%
-  );
+  border-radius: 50%;
+
+  background: var(--gg-home-rust, #a65d43);
 }
 
 
-/* Card heading */
+/* --------------------------------------------------------------------------
+   JOURNAL TITLE
+   -------------------------------------------------------------------------- */
 
-.gg-hero-card-title {
-  margin: 0.7rem 0 0;
+.gg-home-page .gg-journal-title {
+  position: relative;
 
-  color: var(--gg-garden, #244a3b);
+  display: block;
+
+  max-width: 25ch;
+
+  margin-top: 0.65rem;
+
+  color: var(--gg-home-ink, #26382e);
 
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.55rem, 2.1vw, 1.9rem);
-
+  font-size: clamp(1.55rem, 2.15vw, 2.1rem);
   font-weight: 500;
-  line-height: 1.2;
 
-  letter-spacing: -0.03em;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+
   text-wrap: balance;
+
+  transition: color 300ms ease;
+}
+
+/* Elegant title separator */
+
+.gg-home-page .gg-journal-title::after {
+  content: "";
+
+  display: block;
+
+  width: 34px;
+  height: 1px;
+
+  margin-top: 0.95rem;
+
+  background: var(--gg-home-rust, #a65d43);
+
+  transition: width 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* Title hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-title {
+    color: var(--gg-home-rust, #a65d43);
+  }
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-title::after {
+    width: 68px;
+  }
+
 }
 
 
-/* Card description */
+/* --------------------------------------------------------------------------
+   JOURNAL DESCRIPTION
+   -------------------------------------------------------------------------- */
 
-.gg-hero-card-copy {
-  margin: 0.75rem 0 0;
+.gg-home-page .gg-journal-excerpt {
+  display: block;
 
-  color: var(--hero-muted);
+  max-width: 52ch;
+
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+
+  color: var(--gg-home-muted, #77766c);
 
   font-family: var(--font-serif, Georgia, serif);
-  font-size: 1rem;
-
+  font-size: clamp(0.92rem, 1vw, 1.02rem);
   font-weight: 400;
-  line-height: 1.7;
+
+  line-height: 1.8;
 
   text-wrap: pretty;
 }
 
 
-/* ==========================================================
-   10. STATISTICS
-========================================================== */
+/* --------------------------------------------------------------------------
+   CARD BOTTOM DETAIL
+   -------------------------------------------------------------------------- */
 
-.gg-hero-stat-row {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 0.7rem;
-
-  margin-top: 1.5rem;
-  padding-top: 1.2rem;
-
-  border-top: 1px solid var(--hero-border);
+.gg-home-page .gg-journal-card {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(50, 60, 45, 0.15);
 }
 
-.gg-hero-stat-row > div {
-  min-width: 0;
-}
+@media (hover: hover) and (pointer: fine) {
 
-.gg-hero-stat-row strong {
-  display: block;
-
-  margin-bottom: 0.35rem;
-
-  color: #bd6658;
-
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
-
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-
-.gg-hero-stat-row span {
-  display: block;
-
-  color: var(--hero-muted);
-
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.62rem;
-
-  font-weight: 700;
-
-  line-height: 1.5;
-  letter-spacing: 0.045em;
-
-  text-transform: uppercase;
-
-  overflow-wrap: anywhere;
-}
-
-
-/* ==========================================================
-   11. REVEAL ANIMATION
-========================================================== */
-
-@keyframes ggHeroReveal {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-
-/* ==========================================================
-   12. LARGE LAPTOPS
-========================================================== */
-
-@media (max-width: 1200px) {
-
-  .gg-home-hero .gg-home-hero-content {
-    width: calc(100% - 64px);
-
-    grid-template-columns:
-      minmax(0, 1.18fr)
-      minmax(260px, 0.75fr);
-
-    gap: 2.75rem;
-  }
-
-  .gg-hero-title {
-    font-size: clamp(3.2rem, 6vw, 5.2rem);
-  }
-
-  .gg-hero-floating-card {
-    max-width: 350px;
+  .gg-home-page .gg-journal-card:hover {
+    border-bottom-color: var(--gg-home-rust, #a65d43);
   }
 
 }
 
 
-/* ==========================================================
-   13. TABLET LAYOUT
-========================================================== */
+/* --------------------------------------------------------------------------
+   KEYBOARD ACCESSIBILITY
+   -------------------------------------------------------------------------- */
 
-@media (max-width: 900px) {
+.gg-home-page .gg-journal-card:focus-visible {
+  outline: 2px solid var(--gg-home-rust, #a65d43);
+  outline-offset: 6px;
+}
 
-  .gg-home-hero {
-    min-height: auto;
+.gg-home-page .gg-journal-card:focus-visible .gg-journal-image-arrow {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) rotate(0);
+}
+
+
+/* ==========================================================================
+   TABLET RESPONSIVE — 1024px
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .gg-home-page .gg-journal-home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4rem 1.5rem;
+    margin-top: 2.5rem;
   }
 
-  .gg-home-hero .gg-home-hero-content {
-    width: min(720px, calc(100% - 64px));
-
-    grid-template-columns: minmax(0, 1fr);
-
-    align-items: start;
-
-    gap: 2.75rem;
-
-    padding-block: 5.5rem;
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+    aspect-ratio: 4 / 3;
   }
 
-  .gg-hero-copy {
-    max-width: 720px;
+  .gg-home-page .gg-journal-title {
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   }
 
-  .gg-hero-title {
-    font-size: clamp(3.7rem, 8vw, 5.5rem);
+  .gg-home-page .gg-journal-excerpt {
+    font-size: 0.96rem;
   }
 
-  .gg-hero-title-note {
-    font-size: clamp(1.55rem, 3vw, 2rem);
-  }
-
-  .gg-hero-lead {
-    max-width: 600px;
-  }
-
-  .gg-hero-floating-card {
-    justify-self: start;
-
-    max-width: 470px;
-  }
-
-  .gg-home-hero-scrim {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(7, 27, 21, 0.93),
-        rgba(11, 36, 27, 0.76)
-      ),
-      linear-gradient(
-        0deg,
-        rgba(7, 25, 19, 0.75),
-        transparent
-      );
+  .gg-home-page .gg-journal-image-arrow {
+    width: 42px;
+    height: 42px;
   }
 
 }
 
 
-/* ==========================================================
-   14. MOBILE
-========================================================== */
+/* ==========================================================================
+   MOBILE RESPONSIVE — 767px
+   ========================================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
 
-  .gg-home-hero {
-    min-height: 0;
-    min-height: max(
-      690px,
-      calc(100svh - var(--gg-header-height, 76px))
-    );
-
-    align-items: center;
+  .gg-home-page .gg-journal-section {
+    padding-top: 3.2rem;
+    padding-bottom: 3.2rem;
   }
 
-  .gg-home-hero-media img {
-    object-position: 58% center;
+  .gg-home-page .gg-journal-home-grid {
+    grid-template-columns: 1fr;
 
-    filter:
-      saturate(0.90)
-      contrast(1.05)
-      brightness(0.74);
+    gap: 2.5rem;
+
+    margin-top: 2rem;
   }
 
-  .gg-home-hero .gg-home-hero-content {
-    width: calc(100% - 38px);
-    max-width: 440px;
-
-    grid-template-columns: minmax(0, 1fr);
-
-    gap: 2.2rem;
-
-    padding-top: 4.5rem;
-    padding-bottom: 3.5rem;
+  .gg-home-page .gg-journal-card {
+    width: 100%;
+    padding-bottom: 1.3rem;
   }
 
-  /* Tags */
-
-  .gg-hero-tags {
-    gap: 0.5rem;
-    margin-bottom: 1.4rem;
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+    aspect-ratio: 4 / 3;
   }
 
-  .gg-hero-tag {
-    min-height: 30px;
-
-    padding: 0.38rem 0.72rem;
-
-    font-size: 0.57rem;
-    letter-spacing: 0.09em;
+  .gg-home-page .gg-journal-thumb img {
+    object-position: center center;
   }
 
-  /* Main heading */
+  .gg-home-page .gg-journal-thumb::before {
+    top: 0.8rem;
+    left: 0.8rem;
 
-  .gg-hero-title {
-    max-width: 100%;
-
-    font-size: clamp(2.65rem, 10.5vw, 3.8rem);
-
-    line-height: 1.02;
-    letter-spacing: -0.05em;
+    width: 38px;
+    height: 38px;
   }
 
-  .gg-hero-title-line em {
-    letter-spacing: -0.04em;
+  .gg-home-page .gg-journal-image-arrow {
+    right: 0.8rem;
+    bottom: 0.8rem;
+
+    width: 40px;
+    height: 40px;
   }
 
-  /* Supporting headline */
-
-  .gg-hero-title-note {
-    max-width: 100%;
-
-    margin-top: 0.8rem;
-
-    font-size: clamp(1.3rem, 5.5vw, 1.65rem);
-
-    line-height: 1.35;
-    letter-spacing: -0.025em;
+  .gg-home-page .gg-journal-kicker {
+    margin-top: 1rem;
+    font-size: 0.64rem;
   }
 
-  /* Description */
+  .gg-home-page .gg-journal-title {
+    max-width: 30ch;
 
-  .gg-hero-lead {
-    max-width: 100%;
+    margin-top: 0.55rem;
 
-    margin-top: 1.1rem;
+    font-size: clamp(1.5rem, 5.5vw, 1.85rem);
+    line-height: 1.2;
+  }
 
-    font-size: 0.97rem;
+  .gg-home-page .gg-journal-title::after {
+    margin-top: 0.75rem;
+  }
+
+  .gg-home-page .gg-journal-excerpt {
+    max-width: 60ch;
+
+    margin-top: 0.7rem;
+
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+}
+
+
+/* ==========================================================================
+   SMALL MOBILE — 480px
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  .gg-home-page .gg-journal-section {
+    padding-top: 2.7rem;
+    padding-bottom: 2.7rem;
+  }
+
+  .gg-home-page .gg-journal-home-grid {
+    gap: 2rem;
+    margin-top: 1.7rem;
+  }
+
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gg-home-page .gg-journal-title {
+    font-size: clamp(1.4rem, 6vw, 1.65rem);
+  }
+
+  .gg-home-page .gg-journal-excerpt {
+    font-size: 0.91rem;
     line-height: 1.7;
   }
 
-  /* Buttons */
+}
 
-  .gg-hero-actions {
-    gap: 0.7rem;
-    margin-top: 1.6rem;
-  }
 
-  .gg-hero-actions > a {
-    min-height: 49px;
+/* ==========================================================================
+   TOUCH DEVICES — ALWAYS SHOW ARROW
+   ========================================================================== */
 
-    padding: 0.8rem 1.05rem;
+@media (hover: none) {
 
-    font-size: 0.76rem;
-  }
-
-  /* Card */
-
-  .gg-hero-floating-card {
-    justify-self: stretch;
-
-    width: 100%;
-    max-width: none;
-
-    padding: 1.4rem;
-
-    border-radius: 19px;
-  }
-
-  .gg-hero-card-title {
-    font-size: 1.5rem;
-  }
-
-  .gg-hero-card-copy {
-    font-size: 0.91rem;
-    line-height: 1.65;
-  }
-
-  /* Stats */
-
-  .gg-hero-stat-row {
-    gap: 0.45rem;
-
-    margin-top: 1.2rem;
-    padding-top: 1rem;
-  }
-
-  .gg-hero-stat-row strong {
-    font-size: clamp(1.2rem, 5vw, 1.55rem);
-  }
-
-  .gg-hero-stat-row span {
-    font-size: 0.56rem;
-    letter-spacing: 0.025em;
-  }
-
-  /* Mobile overlay */
-
-  .gg-home-hero-scrim {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(7, 27, 21, 0.82) 0%,
-        rgba(7, 27, 21, 0.87) 48%,
-        rgba(7, 27, 21, 0.96) 100%
-      ),
-      radial-gradient(
-        circle at 75% 15%,
-        rgba(232, 197, 191, 0.13),
-        transparent 46%
-      );
+  .gg-home-page .gg-journal-image-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(0);
   }
 
 }
 
 
-/* ==========================================================
-   15. EXTRA SMALL MOBILE
-========================================================== */
-
-@media (max-width: 380px) {
-
-  .gg-home-hero .gg-home-hero-content {
-    width: calc(100% - 30px);
-
-    gap: 1.8rem;
-
-    padding-block: 4rem 3rem;
-  }
-
-  .gg-hero-title {
-    font-size: clamp(2.5rem, 10.5vw, 3.1rem);
-  }
-
-  .gg-hero-title-note {
-    font-size: 1.28rem;
-  }
-
-  .gg-hero-lead {
-    font-size: 0.91rem;
-  }
-
-  .gg-hero-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .gg-hero-actions > a {
-    width: 100%;
-  }
-
-  .gg-hero-floating-card {
-    padding: 1.2rem;
-  }
-
-  .gg-hero-stat-row {
-    gap: 0.35rem;
-  }
-
-  .gg-hero-stat-row span {
-    font-size: 0.52rem;
-  }
-
-}
-
-
-/* ==========================================================
-   16. SHORT DESKTOP SCREENS
-========================================================== */
-
-@media (min-width: 901px) and (max-height: 760px) {
-
-  .gg-home-hero {
-    min-height: 620px;
-  }
-
-  .gg-home-hero .gg-home-hero-content {
-    padding-block: 3rem;
-    gap: 2.5rem;
-  }
-
-  .gg-hero-title {
-    font-size: clamp(3.1rem, 5vw, 4.8rem);
-  }
-
-  .gg-hero-title-note {
-    margin-top: 0.7rem;
-    font-size: clamp(1.35rem, 2vw, 1.8rem);
-  }
-
-  .gg-hero-lead {
-    margin-top: 1rem;
-    line-height: 1.65;
-  }
-
-  .gg-hero-actions {
-    margin-top: 1.5rem;
-  }
-
-  .gg-hero-floating-card {
-    padding: 1.4rem;
-  }
-
-  .gg-hero-stat-row {
-    margin-top: 1rem;
-    padding-top: 0.9rem;
-  }
-
-}
-
-
-/* ==========================================================
-   17. ACCESSIBILITY — REDUCED MOTION
-========================================================== */
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .gg-home-hero *,
-  .gg-home-hero *::before,
-  .gg-home-hero *::after {
-    animation: none !important;
+  .gg-home-page .gg-journal-card,
+  .gg-home-page .gg-journal-thumb img,
+  .gg-home-page .gg-journal-thumb::after,
+  .gg-home-page .gg-journal-image-arrow,
+  .gg-home-page .gg-journal-image-arrow svg,
+  .gg-home-page .gg-journal-title,
+  .gg-home-page .gg-journal-title::after {
     transition: none !important;
-    scroll-behavior: auto !important;
   }
 
-  .gg-home-hero-media img {
+  .gg-home-page .gg-journal-card:hover {
+    transform: none;
+  }
+
+  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img {
     transform: none;
   }
 
 }
 
-
-/* ========================================================================== 
-   2. SHOP CATEGORIES
-   ========================================================================== */
-
-.gg-categories-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: stretch;
-  gap: clamp(0.8rem, 1.5vw, 1.25rem);
-  width: 100%;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+/* 07 — SOCIAL + NEWSLETTER */
+.gg-home-page .gg-community-section {
+  background: #e7e0d4;
 }
 
-.gg-cat-card {
-  position: relative;
+.gg-home-page .gg-community-heading {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--gg-border, #dedbd1);
-  border-radius: 8px;
-  background: var(--gg-cream-soft, #f8f6ee);
-  color: inherit;
-  text-decoration: none;
-  box-shadow: 0 3px 12px rgba(20, 54, 44, 0.035);
-  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
-}
-
-.gg-cat-img-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: var(--gg-cream-deep, #eae7dc);
-}
-
-.gg-cat-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  transform: scale(1.001);
-  transition: transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 450ms ease;
-}
-
-.gg-cat-meta {
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  flex: 1;
-  gap: 0.55rem;
-  min-width: 0;
-  padding: 0.9rem 0.95rem;
-  border-top: 1px solid var(--gg-border, #dedbd1);
+  gap: 1.5rem;
 }
 
-.gg-cat-meta h3 {
-  min-width: 0;
-  margin: 0;
-  color: var(--gg-garden, #244a3b);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
-  font-weight: 600;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+.gg-home-page .gg-community-heading .gg-section-title {
+  max-width: 16ch;
 }
 
-.gg-cat-meta span {
+.gg-home-page .gg-community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.gg-home-page .gg-instagram-motion-toggle {
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
-  color: var(--gg-tomato, #bd6658);
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.62rem;
-  font-weight: 750;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  gap: 0.4rem;
+  padding: 0.45rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--gg-home-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
-.gg-home-fabric-section {
-  padding-block: clamp(2.75rem, 5vw, 4.25rem);
-  border-block: 1px solid var(--gg-border);
-  background: var(--gg-cream-soft);
+.gg-home-page .gg-instagram-motion-toggle:hover {
+  color: var(--gg-home-ink);
 }
 
-.gg-home-fabric-title {
-  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
-  text-align: center;
-}
-
-.gg-home-fabric-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.8vw, 1.5rem);
-}
-
-.gg-home-fabric-card {
-  min-width: 0;
-  color: var(--gg-garden);
-  text-align: center;
-  text-decoration: none;
-}
-
-.gg-home-fabric-image {
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--gg-cream-deep);
-}
-
-.gg-home-fabric-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 450ms ease;
-}
-
-.gg-home-fabric-name {
-  display: block;
-  margin-top: 0.65rem;
-  font-family: var(--font-serif);
-  font-size: clamp(0.88rem, 1.15vw, 1.05rem);
-  line-height: 1.35;
-}
-
-.gg-home-fabric-card:hover .gg-home-fabric-image img {
-  transform: scale(1.045);
-}
-
-.gg-home-fabric-card:focus-visible {
-  outline: 3px solid var(--gg-tomato);
+.gg-home-page .gg-instagram-motion-toggle:focus-visible,
+.gg-home-page .gg-instagram-grid:focus-visible {
+  outline: 2px solid var(--gg-home-ink);
   outline-offset: 4px;
 }
 
-@media (max-width: 900px) {
-  .gg-home-fabric-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.gg-home-page .gg-instagram-grid {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  margin-top: clamp(1.8rem, 3.3vw, 2.8rem);
 }
 
-@media (max-width: 520px) {
-  .gg-home-fabric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 0.75rem;
-  }
+.gg-home-page .gg-instagram-grid::-webkit-scrollbar {
+  display: none;
 }
 
-/* ========================================================================== 
-   4. SUSTAINABILITY & CERTIFICATIONS
-   ========================================================================== */
-
-.gg-certs-band {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--gg-garden-deep, #153c30), var(--gg-garden, #244a3b));
-  color: var(--gg-cream, #f1efe7);
-}
-
-.gg-certs-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle at 8% 12%, rgba(215, 177, 141, 0.13), transparent 34%),
-              radial-gradient(circle at 92% 88%, rgba(189, 102, 88, 0.12), transparent 36%);
-}
-
-.gg-certs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 1rem;
-  width: 100%;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.gg-cert-pill-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-  min-height: 150px;
-  padding: 1.3rem;
-  overflow: hidden;
-  border: 1px solid rgba(241, 239, 231, 0.2);
-  border-radius: 12px;
-  background: rgba(241, 239, 231, 0.065);
-  color: var(--gg-cream, #f1efe7);
-  text-decoration: none;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: background 260ms ease, border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease;
-}
-
-.gg-cert-code {
-  display: block;
-  color: var(--gg-cream-soft, #f7f3e9);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.3rem, 2vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.gg-cert-scope {
-  display: block;
-  margin-top: 0.55rem;
-  color: #e7b3ad;
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-/* ========================================================================== 
-   4. EDITORIAL VALUES SECTION
-   ========================================================================== */
-
-.gg-values-header {
-  width: min(100%, 680px);
-  margin-inline: auto;
-  text-align: center;
-}
-
-.gg-values-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(1rem, 2vw, 1.5rem);
-  width: 100%;
-  margin-top: clamp(2rem, 3.5vw, 3rem);
-}
-
-.gg-value-card {
-  min-width: 0;
-}
-
-.gg-value-card-img {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 1px solid var(--gg-border, #dedbd1);
-  border-radius: 7px;
-  background: var(--gg-cream-deep, #eae7dc);
-}
-
-.gg-value-card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 450ms ease;
-}
-
-.gg-value-title {
-  margin: 1rem 0 0;
-  color: var(--gg-garden, #244a3b);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-
-.gg-value-desc {
-  margin: 0.4rem 0 0;
-  color: var(--gg-muted, #718075);
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 1rem;
-  line-height: 1.65;
-  overflow-wrap: break-word;
-}
-
-/* ========================================================================== 
-   5. TOMATO BOTANICAL MANIFESTO BAND
-   ========================================================================== */
-
-.gg-tomato-manifesto {
-  position: relative;
-  overflow: hidden;
-  padding-block: clamp(4rem, 7vw, 6.5rem);
-  background-color: var(--gg-tomato, #bd6658);
-  background-image:
-    radial-gradient(circle at 20% 25%, rgba(241, 239, 231, 0.09) 1px, transparent 1.5px),
-    radial-gradient(circle at 80% 75%, rgba(241, 239, 231, 0.07) 1px, transparent 1.5px),
-    linear-gradient(125deg, rgba(116, 42, 39, 0.14), transparent 55%);
-  background-size: 28px 28px, 36px 36px, 100% 100%;
-  color: var(--gg-cream, #f1efe7);
-  text-align: center;
-}
-
-.gg-tomato-manifesto::after {
-  content: "";
-  position: absolute;
-  inset: -35% -15%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.09), transparent 58%);
-  transform: translate3d(-8%, 0, 0);
-  animation: ggManifestoGlow 12s ease-in-out infinite alternate;
-}
-
-.gg-tomato-frame {
-  position: relative;
-  width: min(100% - 2rem, 780px);
-  margin-inline: auto;
-  padding: clamp(2rem, 5vw, 3.75rem);
-  border: 1px solid rgba(241, 239, 231, 0.34);
-  border-radius: 4px;
-}
-
-.gg-tomato-frame::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(241, 239, 231, 0.17);
-  pointer-events: none;
-}
-
-/* ========================================================================== 
-   6. PRODUCT DETAILS / CRAFTSMANSHIP STRIP
-   ========================================================================== */
-
-.gg-details-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
-  gap: clamp(0.85rem, 1.6vw, 1.25rem);
-  width: 100%;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.gg-detail-pillar {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  min-width: 0;
-  height: 100%;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  border: 1px solid var(--gg-border, #dedbd1);
-  border-radius: 10px;
-  background: var(--gg-cream-soft, #f8f6ee);
-  box-shadow: 0 3px 14px rgba(20, 54, 44, 0.035);
-  transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
-}
-
-.gg-detail-pillar-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
-  border: 1px solid rgba(189, 102, 88, 0.13);
-  border-radius: 50%;
-  background: var(--gg-tomato-soft, #f1e1dc);
-  color: var(--gg-tomato, #bd6658);
-}
-
-/* ========================================================================== 
-   7. JOURNAL PREVIEW
-   ========================================================================== */
-
-.gg-journal-home-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: clamp(1.1rem, 2vw, 1.75rem);
-  width: 100%;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.gg-journal-home-grid > * {
-  min-width: 0;
-}
-
-.gg-journal-home-grid img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-/* ==========================================================================
-   8. INSTAGRAM PREVIEW
-   ========================================================================== */
-
-.gg-instagram-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
-}
-
-.gg-instagram-marquee {
-  --gg-instagram-gap: clamp(0.75rem, 1.5vw, 1.25rem);
-  overflow: hidden;
-  width: 100%;
-}
-
-.gg-instagram-track {
+.gg-home-page .gg-instagram-track {
   display: flex;
   width: max-content;
-  animation: gg-instagram-scroll 36s linear infinite;
+  animation: ggInstagramMarquee 48s linear infinite;
+  will-change: transform;
 }
 
-.gg-instagram-group {
-  display: flex;
-  flex: 0 0 auto;
-  gap: var(--gg-instagram-gap);
-  padding-right: var(--gg-instagram-gap);
-}
-
-.gg-instagram-post {
-  position: relative;
-  display: block;
-  flex: 0 0 clamp(180px, 21vw, 260px);
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: var(--gg-cream-soft);
-}
-
-.gg-instagram-post img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.gg-instagram-post-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(20, 54, 44, 0.45);
-  color: var(--gg-cream-soft);
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-.gg-instagram-post:hover .gg-instagram-post-overlay,
-.gg-instagram-post:focus-visible .gg-instagram-post-overlay {
-  opacity: 1;
-}
-
-.gg-instagram-post:focus-visible {
-  outline: 2px solid var(--gg-tomato);
-  outline-offset: 3px;
-}
-
-@keyframes gg-instagram-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.gg-instagram-marquee:hover .gg-instagram-track,
-.gg-instagram-marquee:focus-within .gg-instagram-track {
+.gg-home-page .gg-instagram-grid:hover .gg-instagram-track,
+.gg-home-page .gg-instagram-grid:focus-within .gg-instagram-track,
+.gg-home-page .gg-instagram-grid.is-paused .gg-instagram-track {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gg-instagram-track {
-    animation: none;
-  }
-
-  .gg-instagram-group[aria-hidden="true"] {
-    display: none;
-  }
+.gg-home-page .gg-instagram-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: clamp(1rem, 1.8vw, 1.6rem);
+  padding-right: clamp(1rem, 1.8vw, 1.6rem);
 }
 
-/* ==========================================================================
-   9. NEWSLETTER SECTION
-   ========================================================================== */
+.gg-home-page .gg-instagram-card {
+  flex: 0 0 clamp(220px, 27vw, 330px);
+  overflow: hidden;
+  border: 1px solid var(--gg-home-line);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(43, 41, 36, 0.08);
+}
 
-.gg-newsletter-box {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
+.gg-home-page .gg-instagram-card-embed {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--gg-home-cream);
+}
+
+.gg-home-page .gg-instagram-card-embed iframe {
+  position: absolute;
+  top: -72px;
+  left: 0;
+  display: block;
   width: 100%;
-  padding: clamp(1.5rem, 4.5vw, 3.5rem);
-  border: 1px solid var(--gg-border-strong, #c9c7ba);
-  border-radius: 12px;
-  background: var(--gg-cream-soft, #f8f6ee);
-  box-shadow: 0 8px 28px rgba(20, 54, 44, 0.045);
+  height: 760px;
+  border: 0;
 }
 
-.gg-newsletter-form {
+@keyframes ggInstagramMarquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gg-home-page .gg-newsletter-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: clamp(1.8rem, 4vw, 4.5rem);
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+  padding: clamp(1.7rem, 3.7vw, 3.4rem) 0 0;
+  border-top: 1px solid var(--gg-home-line);
+}
+
+.gg-home-page .gg-newsletter-copy h3 {
+  max-width: 16ch;
+  margin: 0.55rem 0 0;
+  color: var(--gg-home-ink);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.gg-home-page .gg-newsletter-copy .gg-serif-body {
+  margin-top: 0.8rem;
+}
+
+.gg-home-page .gg-newsletter-form-wrap {
+  min-width: 0;
+}
+
+.gg-home-page .gg-newsletter-form {
   display: flex;
   align-items: stretch;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  min-width: 0;
+  gap: 0.55rem;
   width: 100%;
 }
 
-.gg-newsletter-input {
-  flex: 1 1 220px;
+.gg-home-page .gg-newsletter-input {
+  flex: 1 1 auto;
   width: 100%;
   min-width: 0;
-  min-height: 48px;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--gg-border-strong, #c9c7ba);
-  border-radius: 6px;
+  min-height: 54px;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(57, 48, 39, 0.34);
+  border-radius: 0;
   outline: none;
-  background: var(--gg-white, #ffffff);
-  color: var(--gg-ink, #283c32);
+  background: rgba(244, 240, 231, 0.78);
+  color: var(--gg-home-ink);
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.4;
-  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  transition: border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
 
-.gg-newsletter-input::placeholder {
-  color: var(--gg-muted, #718075);
-  opacity: 0.8;
+.gg-home-page .gg-newsletter-input::placeholder {
+  color: #81796d;
+  opacity: 1;
 }
 
-.gg-newsletter-input:focus {
-  border-color: var(--gg-tomato, #bd6658);
-  box-shadow: 0 0 0 3px rgba(189, 102, 88, 0.12);
+.gg-home-page .gg-newsletter-input:focus {
+  border-color: var(--gg-home-rust);
+  background: #f8f5ef;
+  box-shadow: 0 0 0 3px rgba(150, 99, 78, 0.12);
 }
 
-.gg-newsletter-form button,
-.gg-newsletter-form input[type="submit"] {
+.gg-home-page .gg-newsletter-submit {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  max-width: 100%;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid var(--gg-garden, #244a3b);
-  border-radius: 999px;
-  background: var(--gg-garden, #244a3b);
-  color: #ffffff;
+  gap: 0.65rem;
+  min-height: 54px;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid var(--gg-home-brown);
+  border-radius: 0;
+  background: var(--gg-home-brown);
+  color: #fff;
   font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.76rem;
-  font-weight: 750;
-  letter-spacing: 0.07em;
-  line-height: 1.3;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  text-decoration: none;
   cursor: pointer;
-  transition: transform 240ms ease, background 240ms ease, box-shadow 240ms ease;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
 }
 
-/* ========================================================================== 
-   9. HOVER STATES — ONLY DEVICES THAT SUPPORT HOVER
-   ========================================================================== */
+.gg-home-page .gg-newsletter-note {
+  margin: 0.65rem 0 0;
+  color: var(--gg-home-muted);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.82rem;
+  font-style: italic;
+}
 
+.gg-home-page .gg-newsletter-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(57, 48, 39, 0.24);
+  background: rgba(244, 240, 231, 0.78);
+  color: var(--gg-home-ink);
+}
+
+.gg-home-page .gg-newsletter-success svg {
+  flex: 0 0 auto;
+  color: var(--gg-home-rust);
+}
+
+.gg-home-page .gg-newsletter-success strong,
+.gg-home-page .gg-newsletter-success span {
+  display: block;
+}
+
+.gg-home-page .gg-newsletter-success strong {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.gg-home-page .gg-newsletter-success span {
+  margin-top: 0.25rem;
+  color: var(--gg-home-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+/* 08 — PRODUCTS */
+.gg-home-page .gg-products-section {
+  background: var(--gg-home-paper);
+}
+
+.gg-home-page .gg-products-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.5vw, 1.35rem);
+  margin-top: clamp(2rem, 3.5vw, 3.1rem);
+}
+
+.gg-home-page .gg-home-collection-products {
+  padding-top: clamp(2.5rem, 4.5vw, 4.25rem);
+  margin-top: clamp(2.5rem, 4.5vw, 4.25rem);
+  border-top: 1px solid var(--gg-home-line);
+}
+
+.gg-home-page .gg-products-grid-4 > * {
+  min-width: 0;
+}
+
+/* Empty states */
+.gg-home-page .gg-home-empty-state {
+  margin: 2rem 0 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--gg-home-line);
+  color: var(--gg-home-muted);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.gg-home-page .gg-home-empty-state--light {
+  border-color: rgba(244, 240, 231, 0.3);
+  color: rgba(244, 240, 231, 0.8);
+}
+
+/* Hover states — only on devices that actually support hover. */
 @media (hover: hover) and (pointer: fine) {
-  .gg-home-hero:hover .gg-home-hero-media img {
-    transform: scale(1);
-    filter: saturate(1) contrast(1.06) brightness(0.93);
+  .gg-home-page .gg-editorial-link:hover {
+    color: var(--gg-home-rust);
+    gap: 0.9rem;
   }
 
-  .gg-hero-tag:hover {
-    background: rgba(241, 239, 231, 0.17);
-    border-color: rgba(241, 239, 231, 0.65);
+  .gg-home-page .gg-editorial-link--light:hover {
+    color: #e2bda8;
+  }
+
+  .gg-home-page .gg-editorial-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img,
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img,
+  .gg-home-page .gg-value-card:hover .gg-value-card-img img,
+  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img {
+    transform: scale(1.045);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow,
+  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow {
+    background: rgba(38, 34, 29, 0.52);
+  }
+
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-arrow {
+    border-color: var(--gg-home-brown);
+    background: var(--gg-home-brown);
+    color: #fff;
+  }
+
+  .gg-home-page .gg-cert-card:hover {
+    background: #5b4035;
+  }
+
+  .gg-home-page .gg-newsletter-submit:hover {
     transform: translateY(-2px);
-  }
-
-  .gg-hero-floating-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.22), 0 5px 16px rgba(0, 0, 0, 0.08);
-  }
-
-  .gg-hero-actions > a:hover,
-  .gg-hero-actions > button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.17);
-  }
-
-  .gg-cat-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(189, 102, 88, 0.32);
-    box-shadow: var(--shadow-editorial, 0 14px 35px rgba(20, 54, 44, 0.12));
-  }
-
-  .gg-cat-card:hover .gg-cat-img-wrap img {
-    transform: scale(1.055);
-    filter: saturate(1.04);
-  }
-
-  .gg-cert-pill-card:hover {
-    background: rgba(241, 239, 231, 0.12);
-    border-color: rgba(241, 239, 231, 0.45);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-  }
-
-  .gg-value-card:hover .gg-value-card-img img {
-    transform: scale(1.05);
-    filter: saturate(1.04);
-  }
-
-  .gg-detail-pillar:hover {
-    transform: translateY(-4px);
-    border-color: rgba(189, 102, 88, 0.3);
-    box-shadow: 0 12px 28px rgba(20, 54, 44, 0.09);
-  }
-
-  .gg-newsletter-form button:hover,
-  .gg-newsletter-form input[type="submit"]:hover {
-    transform: translateY(-2px);
-    background: var(--gg-garden-deep, #153c30);
-    box-shadow: 0 8px 20px rgba(20, 54, 44, 0.16);
+    border-color: var(--gg-home-brown-deep);
+    background: var(--gg-home-brown-deep);
   }
 }
 
-/* ========================================================================== 
-   10. FOCUS STATES
-   ========================================================================== */
-
-.gg-hero-actions > a:focus-visible,
-.gg-hero-actions > button:focus-visible,
-.gg-hero-tag:focus-visible,
-.gg-cat-card:focus-visible,
-.gg-cert-pill-card:focus-visible,
-.gg-newsletter-form button:focus-visible,
-.gg-newsletter-form input:focus-visible,
-.gg-newsletter-form input[type="submit"]:focus-visible {
-  outline: 3px solid var(--gg-tomato, #bd6658);
-  outline-offset: 4px;
-}
-
-/* ========================================================================== 
-   11. LAPTOP / SMALL DESKTOP
-   ========================================================================== */
-
-@media (max-width: 1180px) {
-  .gg-home-hero-content {
-    grid-template-columns: minmax(0, 1fr) minmax(245px, 0.72fr);
-    gap: 2rem;
+/* Tablet and compact desktop */
+@media (max-width: 1100px) {
+  .gg-home-page .gg-container {
+    width: min(calc(100% - 56px), var(--gg-home-container));
   }
 
-  .gg-hero-title {
-    font-size: clamp(2.8rem, 5.6vw, 5.2rem);
-  }
-
-  .gg-categories-grid {
+  .gg-home-page .gg-categories-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .gg-values-grid,
-  .gg-details-grid {
+  .gg-home-page .gg-home-fabric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gg-home-page .gg-cert-card {
+    min-height: 205px;
+  }
+
+  .gg-home-page .gg-products-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ========================================================================== 
-   12. TABLET
-   ========================================================================== */
-
-@media (max-width: 900px) {
-  .gg-home-hero {
-    min-height: 0;
+@media (max-width: 820px) {
+  .gg-home-page .gg-section {
+    padding-block: 4.25rem;
   }
 
-  .gg-home-hero-content {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 2rem;
-    width: min(100% - 3rem, 780px);
-    padding-block: clamp(4.5rem, 8vw, 6rem);
+  .gg-home-page .gg-home-hero--image-only {
+    height: clamp(430px, 66svh, 650px);
+    min-height: 400px;
   }
 
-  .gg-hero-title {
-    max-width: 760px;
-    font-size: clamp(3rem, 7.3vw, 5.1rem);
-  }
-
-  .gg-hero-floating-card {
-    justify-self: start;
-    max-width: 460px;
-  }
-
-  .gg-home-hero-scrim {
-    background:
-      linear-gradient(90deg, rgba(9, 31, 24, 0.88), rgba(13, 42, 32, 0.62) 72%, rgba(17, 48, 37, 0.34)),
-      linear-gradient(0deg, rgba(8, 29, 23, 0.72), transparent 75%);
-  }
-
-  .gg-certs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gg-journal-home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gg-newsletter-box {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ========================================================================== 
-   13. MOBILE
-   ========================================================================== */
-
-@media (max-width: 640px) {
-  .gg-home-hero {
-    min-height: 0;
-  }
-
-  .gg-home-hero-media img {
-    object-position: 60% center;
-    transform: none;
-    filter: saturate(0.9) contrast(1.04) brightness(0.77);
-  }
-
-  .gg-home-hero-scrim {
-    background:
-      linear-gradient(180deg, rgba(10, 35, 27, 0.48) 0%, rgba(10, 35, 27, 0.72) 38%, rgba(10, 35, 27, 0.95) 100%),
-      linear-gradient(90deg, rgba(10, 35, 27, 0.24), rgba(10, 35, 27, 0.12));
-  }
-
-  .gg-home-hero-content {
-    width: calc(100% - 2rem);
-    gap: 1.8rem;
-    padding-block: 4.25rem 2.5rem;
-  }
-
-  .gg-hero-tags {
-    gap: 0.45rem;
-    margin-bottom: 1.15rem;
-  }
-
-  .gg-hero-tag {
-    min-height: 28px;
-    padding: 0.35rem 0.65rem;
-    font-size: 0.57rem;
-    letter-spacing: 0.09em;
-  }
-
-  .gg-hero-title {
-    max-width: 100%;
-    font-size: clamp(2.45rem, 10.4vw, 4.1rem);
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-  }
-
-  .gg-hero-lead {
-    max-width: 100%;
-    margin-top: 1rem;
-    font-size: 1rem;
-    line-height: 1.68;
-  }
-
-  .gg-hero-actions {
-    gap: 0.65rem;
-    margin-top: 1.45rem;
-  }
-
-  .gg-hero-actions > a,
-  .gg-hero-actions > button {
-    min-height: 47px;
-    padding: 0.75rem 1.05rem;
-    font-size: 0.79rem;
-  }
-
-  .gg-hero-floating-card {
-    justify-self: stretch;
-    width: 100%;
-    max-width: none;
-    padding: 1.25rem;
-    border-radius: 16px;
-  }
-
-  .gg-hero-stat-row {
-    gap: 0.45rem;
-    margin-top: 1.05rem;
-    padding-top: 0.95rem;
-  }
-
-  .gg-hero-stat-row strong {
-    font-size: clamp(1.12rem, 5vw, 1.4rem);
-  }
-
-  .gg-hero-stat-row span {
-    font-size: 0.54rem;
-    letter-spacing: 0.025em;
-  }
-
-  .gg-categories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 1.6rem;
-  }
-
-  .gg-cat-img-wrap {
-    aspect-ratio: 4 / 5;
-  }
-
-  .gg-cat-meta {
+  .gg-home-page .gg-certs-intro {
     align-items: flex-start;
-    padding: 0.7rem;
-    gap: 0.35rem;
+    flex-direction: column;
+    gap: 1.3rem;
   }
 
-  .gg-cat-meta h3 {
-    font-size: 0.98rem;
-  }
-
-  .gg-cat-meta span {
-    font-size: 0.55rem;
-  }
-
-  .gg-certs-grid {
+  .gg-home-page .gg-certs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
   }
 
-  .gg-cert-pill-card {
-    min-height: 125px;
-    padding: 1rem;
+  .gg-home-page .gg-mission-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 2rem;
   }
 
-  .gg-cert-code {
-    font-size: 1.18rem;
-  }
-
-  .gg-cert-scope {
-    font-size: 0.57rem;
-    letter-spacing: 0.09em;
-  }
-
-  .gg-values-grid,
-  .gg-details-grid {
+  .gg-home-page .gg-values-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem;
-    margin-top: 1.8rem;
+    row-gap: 2rem;
   }
 
-  .gg-value-title {
-    margin-top: 0.75rem;
-    font-size: 0.98rem;
-    letter-spacing: 0.025em;
+  .gg-home-page .gg-newsletter-box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .gg-home-page .gg-container {
+    width: calc(100% - 36px);
   }
 
-  .gg-value-desc {
-    font-size: 0.91rem;
-    line-height: 1.55;
-  }
-
-  .gg-tomato-manifesto {
+  .gg-home-page .gg-section {
     padding-block: 3.5rem;
   }
 
-  .gg-tomato-frame {
-    width: calc(100% - 1.5rem);
-    padding: 1.75rem 1.15rem;
+  .gg-home-page .gg-section-title {
+    font-size: clamp(2.15rem, 9.2vw, 3.25rem);
+    line-height: 1.02;
   }
 
-  .gg-detail-pillar {
-    padding: 1.15rem;
-    gap: 0.6rem;
+  .gg-home-page .gg-eyebrow {
+    font-size: 0.61rem;
+    letter-spacing: 0.14em;
   }
 
-  .gg-detail-pillar-icon {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
+  .gg-home-page .gg-section-heading,
+  .gg-home-page .gg-community-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.1rem;
   }
 
-  .gg-journal-home-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+  .gg-home-page .gg-editorial-link {
+    min-height: 36px;
+    font-size: 0.65rem;
+  }
+
+  .gg-home-page .gg-home-hero--image-only {
+    height: clamp(390px, 59svh, 560px);
+    min-height: 370px;
+  }
+
+  .gg-home-page .gg-home-hero-media img {
+    object-position: 55% center;
+    filter: saturate(0.86) contrast(1.02);
+  }
+
+  .gg-home-page .gg-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 0.7rem;
     margin-top: 1.75rem;
   }
 
-  .gg-newsletter-box {
-    gap: 1.35rem;
-    padding: 1.35rem;
-    border-radius: 9px;
+  .gg-home-page .gg-cat-img-wrap {
+    aspect-ratio: 3 / 4.2;
   }
 
-  .gg-newsletter-form {
-    flex-direction: column;
-  }
-
-  .gg-newsletter-input,
-  .gg-newsletter-form button,
-  .gg-newsletter-form input[type="submit"] {
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-/* ========================================================================== 
-   14. SMALL MOBILE
-   ========================================================================== */
-
-@media (max-width: 380px) {
-  .gg-home-hero-content {
-    width: calc(100% - 1.5rem);
-    padding-block: 3.6rem 2rem;
-  }
-
-  .gg-hero-title {
-    font-size: clamp(2.25rem, 10.2vw, 2.8rem);
-  }
-
-  .gg-hero-lead {
-    font-size: 0.94rem;
-  }
-
-  .gg-hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .gg-hero-actions > a,
-  .gg-hero-actions > button {
-    width: 100%;
-  }
-
-  .gg-hero-floating-card {
-    padding: 1.05rem;
-  }
-
-  .gg-hero-stat-row {
-    gap: 0.35rem;
-  }
-
-  .gg-hero-stat-row span {
-    font-size: 0.5rem;
-  }
-
-  .gg-cat-meta {
+  .gg-home-page .gg-cat-meta {
+    align-items: flex-start;
     flex-direction: column;
     gap: 0.25rem;
+    padding-top: 0.7rem;
   }
 
-  .gg-cat-meta h3 {
-    font-size: 0.92rem;
+  .gg-home-page .gg-cat-name {
+    font-size: 1.08rem;
   }
 
-  .gg-values-grid,
-  .gg-details-grid {
+  .gg-home-page .gg-cat-count {
+    font-size: 0.55rem;
+  }
+
+  .gg-home-page .gg-cat-image-arrow {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .gg-home-page .gg-home-fabric-section {
+    padding-block: 3.3rem;
+  }
+
+  .gg-home-page .gg-home-fabric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem 0.8rem;
+  }
+
+  .gg-home-page .gg-home-fabric-image {
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .gg-home-page .gg-home-fabric-name {
+    margin-top: 0.65rem;
+    font-size: 1.02rem;
+  }
+
+  .gg-home-page .gg-certs-band .gg-section-title {
+    font-size: clamp(2.25rem, 9vw, 3.2rem);
+  }
+
+  .gg-home-page .gg-certs-band .gg-serif-body {
+    font-size: 0.98rem;
+  }
+
+  .gg-home-page .gg-certs-grid {
+    margin-top: 2rem;
+  }
+
+  .gg-home-page .gg-cert-card {
+    min-height: 210px;
+    padding: 1rem;
+  }
+
+  .gg-home-page .gg-cert-code {
+    font-size: 1.22rem;
+  }
+
+  .gg-home-page .gg-cert-scope {
+    font-size: 0.57rem;
+    letter-spacing: 0.08em;
+  }
+
+  .gg-home-page .gg-cert-description {
+    font-size: 0.86rem;
+  }
+
+  .gg-home-page .gg-mission-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 
-  .gg-value-card-img {
-    aspect-ratio: 5 / 4;
+  .gg-home-page .gg-mission-copy .gg-section-title {
+    max-width: 13ch;
+    font-size: clamp(2.5rem, 10vw, 3.65rem);
   }
 
-  .gg-tomato-frame {
-    width: calc(100% - 1rem);
-    padding: 1.5rem 1rem;
+  .gg-home-page .gg-mission-image img {
+    aspect-ratio: 4 / 3.7;
+  }
+
+  .gg-home-page .gg-values-header .gg-section-title {
+    font-size: clamp(2.25rem, 9vw, 3.2rem);
+  }
+
+  .gg-home-page .gg-values-grid {
+    gap: 1.7rem 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .gg-home-page .gg-value-card-img {
+    aspect-ratio: 4 / 4.8;
+  }
+
+  .gg-home-page .gg-value-card-copy {
+    padding-top: 0.75rem;
+  }
+
+  .gg-home-page .gg-value-title {
+    font-size: 1.05rem;
+    letter-spacing: 0.025em;
+  }
+
+  .gg-home-page .gg-value-desc {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .gg-home-page .gg-journal-home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 1.8rem;
+  }
+
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+    aspect-ratio: 4 / 3.2;
+  }
+
+  .gg-home-page .gg-journal-image-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gg-home-page .gg-journal-title {
+    font-size: 1.65rem;
+  }
+
+  .gg-home-page .gg-instagram-group {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .gg-home-page .gg-instagram-card {
+    flex-basis: clamp(220px, 74vw, 300px);
+  }
+
+  .gg-home-page .gg-newsletter-box {
+    gap: 1.25rem;
+    margin-top: 2.6rem;
+    padding-top: 2rem;
+  }
+
+  .gg-home-page .gg-newsletter-copy h3 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
+  .gg-home-page .gg-newsletter-form {
+    flex-direction: column;
+  }
+
+  .gg-home-page .gg-newsletter-input,
+  .gg-home-page .gg-newsletter-submit {
+    width: 100%;
+    min-height: 51px;
+  }
+
+  .gg-home-page .gg-products-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 0.7rem;
+    margin-top: 1.8rem;
   }
 }
 
-/* ========================================================================== 
-   15. VERY NARROW SCREENS
-   ========================================================================== */
+/* Very small screens */
+@media (max-width: 380px) {
+  .gg-home-page .gg-container {
+    width: calc(100% - 28px);
+  }
 
-@media (max-width: 340px) {
-  .gg-categories-grid,
-  .gg-certs-grid {
+  .gg-home-page .gg-home-hero--image-only {
+    height: 390px;
+    min-height: 350px;
+  }
+
+  .gg-home-page .gg-categories-grid,
+  .gg-home-page .gg-certs-grid,
+  .gg-home-page .gg-values-grid,
+  .gg-home-page .gg-products-grid-4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .gg-cat-img-wrap {
+  .gg-home-page .gg-cat-img-wrap {
     aspect-ratio: 5 / 4;
   }
 
-  .gg-cert-pill-card {
-    min-height: 110px;
+  .gg-home-page .gg-cert-card {
+    min-height: 175px;
+  }
+
+  .gg-home-page .gg-value-card-img {
+    aspect-ratio: 5 / 4;
   }
 }
 
-/* ========================================================================== 
-   16. REDUCED-MOTION ACCESSIBILITY
-   ========================================================================== */
-
+/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .gg-home-hero *,
-  .gg-categories-grid *,
-  .gg-certs-band *,
-  .gg-values-grid *,
-  .gg-tomato-manifesto *,
-  .gg-details-grid *,
-  .gg-journal-home-grid *,
-  .gg-newsletter-box * {
+  .gg-home-page *,
+  .gg-home-page *::before,
+  .gg-home-page *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
 
-  .gg-home-hero-media img,
-  .gg-hero-floating-card,
-  .gg-hero-tag,
-  .gg-hero-actions > a,
-  .gg-hero-actions > button,
-  .gg-cat-card,
-  .gg-cat-img-wrap img,
-  .gg-cert-pill-card,
-  .gg-value-card-img img,
-  .gg-detail-pillar,
-  .gg-newsletter-form button,
-  .gg-newsletter-form input[type="submit"] {
+  .gg-home-page .gg-home-hero-media img,
+  .gg-home-page .gg-cat-card:hover img,
+  .gg-home-page .gg-home-fabric-card:hover img,
+  .gg-home-page .gg-value-card:hover img,
+  .gg-home-page .gg-journal-card:hover img {
     transform: none !important;
   }
+
 }
 
-.gg-home-hero--banner {
-  min-height: clamp(
-    460px,
-    calc(100svh - var(--gg-header-height, 76px)),
-    820px
-  );
+/* Consistent journal card and image proportions */
+.gg-home-page .gg-journal-home-grid {
+  align-items: stretch;
 }
 
-.gg-home-hero--banner .gg-home-hero-media img {
-  filter: saturate(0.95) contrast(1.02) brightness(0.92);
-  transform: translate3d(0, 1.5%, 0) scale(1.045);
+.gg-home-page .gg-journal-card,
+.gg-home-page .gg-journal-card--1 {
+  height: 100%;
+  padding-bottom: 1.25rem;
 }
 
-.gg-home-hero--banner .gg-home-hero-scrim {
-  background:
-    linear-gradient(90deg, rgba(7, 27, 21, 0.3), transparent 78%),
-    linear-gradient(0deg, rgba(7, 25, 19, 0.42), transparent 48%);
+.gg-home-page .gg-journal-thumb,
+.gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+  flex: none;
+  aspect-ratio: 4 / 3;
 }
 
-.gg-home-hero--banner .gg-home-hero-content {
-  display: flex;
-  align-items: flex-end;
-  width: min(1280px, calc(100% - 80px));
-  padding-block: clamp(2rem, 4vw, 3rem);
+.gg-home-page .gg-journal-thumb img {
+  object-fit: cover;
+  object-position: center 42%;
 }
 
-.gg-home-hero--banner .gg-hero-copy {
-  max-width: 700px;
+.gg-home-page .gg-journal-title {
+  min-height: 2.32em;
 }
 
-.gg-home-hero--banner .gg-hero-tags {
-  gap: 0.65rem;
-  margin: 0 0 clamp(1rem, 2vw, 1.4rem);
+.gg-home-page .gg-journal-excerpt {
+  min-height: 3.6em;
 }
 
-.gg-home-hero--banner .gg-hero-title {
-  max-width: 16ch;
-  font-size: clamp(2.7rem, 5.2vw, 4.8rem);
-  line-height: 1.02;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+@media (max-width: 1024px) {
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+    aspect-ratio: 4 / 3;
+  }
 }
 
-.gg-home-hero--banner .gg-hero-lead {
-  max-width: 38ch;
-  margin-top: 0.9rem;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.3);
-}
-
-.gg-home-hero--banner .gg-hero-actions {
-  margin-top: 1.25rem;
-}
-
-@media (max-width: 640px) {
-  .gg-home-hero--banner {
-    min-height: max(
-      460px,
-      calc(100svh - var(--gg-header-height, 76px))
-    );
+@media (max-width: 767px) {
+  .gg-home-page .gg-journal-card,
+  .gg-home-page .gg-journal-card--1 {
+    height: auto;
   }
 
-  .gg-home-hero--banner .gg-home-hero-content {
-    width: calc(100% - 2rem);
-    padding-block: 2.25rem;
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
+    aspect-ratio: 4 / 3;
   }
 
-  .gg-home-hero--banner .gg-hero-tags {
-    gap: 0.45rem;
+  .gg-home-page .gg-journal-title,
+  .gg-home-page .gg-journal-excerpt {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .gg-home-page .gg-community-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .gg-home-hero--banner .gg-home-hero-media img {
-    transform: translate3d(0, 1%, 0) scale(1.045);
+  .gg-home-page .gg-community-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-home-page .gg-instagram-track {
+    animation: none !important;
+    transform: none !important;
   }
 
-  .gg-home-hero--banner .gg-hero-title {
-    max-width: 13ch;
-    font-size: clamp(2.35rem, 10vw, 3.5rem);
-  }
-
-  .gg-home-hero--banner .gg-hero-lead {
-    margin-top: 0.75rem;
-    font-size: 0.98rem;
-  }
-
-  .gg-home-hero--banner .gg-hero-actions {
-    margin-top: 1rem;
+  .gg-home-page .gg-instagram-group[aria-hidden="true"],
+  .gg-home-page .gg-instagram-motion-toggle {
+    display: none;
   }
 }

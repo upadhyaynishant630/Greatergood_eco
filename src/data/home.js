@@ -26,7 +26,7 @@ export const homeCategoryCards = [
     id: "dresses",
     title: "Dresses",
     count: "14 Products",
-    image: "https://greatergoodeco.com/wp-content/uploads/2026/10/Belted-Pleated-Shirtdress-1.jpg",
+    image: "https://greatergoodeco.com/wp-content/uploads/2026/07/Black-Dress-2.jpg",
     to: "/shop?category=dresses",
   },
   {
@@ -106,3 +106,42 @@ export const homeInstagramFeed = {
   title: "Good things, shared.",
   ctaLabel: "Follow @greatergoodeco",
 };
+
+export const homeInstagramPosts = [
+  {
+    id: "DhNaZqVDU8f",
+    image:
+      "https://scontent.cdninstagram.com/v/t51.82787-15/966320201_17971692993229919_4738605779570289862_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=2Jepq3bAKzMQ7kNvwGvGaoE&_nc_oc=AdommpHCbzWN_rzBhOQUseWK_ykXxn6qydc3kk3KEaYLWND2F2UxM6NV-YkbVX8FOWt_xYwO-o2pUFWwBUbGqdD3&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=YNa1x7UWhQ8N5W8N2VUSWw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVbDDjFKwfgMssK2LIf56rl6CI-gOqidfqwFnnFu_eT4A&oe=6B3112FA",
+    link: "https://www.instagram.com/p/DhNaZqVDU8f/",
+    alt: "Latest Greatergood Instagram post, December 21, 2026",
+    timestamp: "2026-12-21T00:00:00.000Z",
+  },
+  {
+    id: "DhFyMUlNZYm",
+    image:
+      "https://scontent.cdninstagram.com/v/t51.82787-15/966320090_2667344470446350_7126299298287638645_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=uJ5jVfQwza0Q7kNvwEPx01o&_nc_oc=AdpDvQLB8sa-VW3twv0kqwXw08gx1eXecEnK_sTMXN9bcxnTV_8YIcxZtb6jIf7NlQj_VkN_hTt9B-rzcalaDf-V&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=YNa1x7UWhQ8N5W8N2VUSWw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQWkm0ZSp2axnAD4AZMyOpGjkKykFas3w56_5TKQTmc56Q&oe=6B312539",
+    link: "https://www.instagram.com/reel/DhFyMUlNZYm/",
+    alt: "Greatergood Instagram Reel, December 18, 2026",
+    timestamp: "2026-12-18T00:00:00.000Z",
+  },
+  {
+    id: "DhDLWPrtMmG",
+    image:
+      "https://scontent.cdninstagram.com/v/t51.82787-15/966321140_17971164159229919_9069681654370188705_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=-WyiJy6_CqkQ7kNvwGjhmRz&_nc_oc=AdqrbrdcVbc3AvMLsUpJucrsEwXPauU6YcIOaE7YwhOBXVJl3ldsSsCBTzoWgxUqvtlsZ80_AgmBH1u2hzFVo4zk&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=YNa1x7UWhQ8N5W8N2VUSWw&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQV7xby818DU7PD6slvfO6Bh1IiQ0xDcBQGPvBVA_Ug5Uw&oe=6B313451",
+    link: "https://www.instagram.com/p/DhDLWPrtMmG/",
+    alt: "Greatergood Instagram post, December 17, 2026",
+    timestamp: "2026-12-17T00:00:00.000Z",
+  },
+  {
+    id: "DgzmBhOtRmI",
+    link: "https://www.instagram.com/reel/DgzmBhOtRmI/",
+    alt: "Greatergood Instagram Reel, December 11, 2026",
+    timestamp: "2026-12-11T00:00:00.000Z",
+  },
+  {
+    id: "DgaK6FqmB5U",
+    link: "https://www.instagram.com/p/DgaK6FqmB5U/",
+    alt: "Greatergood Instagram post, December 1, 2026",
+    timestamp: "2026-12-01T00:00:00.000Z",
+  },
+];
