@@ -4,12 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { aboutData } from "@/data/sustainability";
 import { BotanicalTreeSketch } from "@/components/common/BotanicalDivider";
 
-/**
- * About Us Page matching sustainability/about us.docx:
- * - Hand-drawn tree sketch header (about us/image1.jpg)
- * - Split "WHO WE ARE" framed card (inspiration photos/image3.jpg)
- * - Founder Maitri Patel story & portrait (greatergoodeco.com/about)
- */
+
 export function AboutPage() {
   return (
     <div className="gg-paper-texture">
