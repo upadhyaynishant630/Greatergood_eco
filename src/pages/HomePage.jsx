@@ -24,7 +24,6 @@ import { fabricsList } from "@/data/fabrics";
 import { journalArticles } from "@/data/journal";
 import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
-import { ProductCard } from "@/components/product/ProductCard";
 import { getInstagramFeed } from "@/lib/instagramFeed";
 
 // Keep the homepage resilient if a data module is temporarily empty.
@@ -40,6 +39,101 @@ const safeValueCards = Array.isArray(homeValues?.cards) ? homeValues.cards : [];
 const homeShopFabrics = safeFabrics.filter((fabric) =>
   safeProducts.some((product) => product?.fabricKey === fabric?.slug),
 );
+
+const homeCategoryProductGroups = safeCategories.map((category) =>
+  safeProducts.filter(
+    (product) =>
+      product?.category === category.id &&
+      typeof product?.images?.[0] === "string",
+  ),
+);
+
+const homeCategoryProducts = [];
+for (let productIndex = 0; homeCategoryProducts.length < 12; productIndex += 1) {
+  const nextProducts = homeCategoryProductGroups
+    .map((group) => group[productIndex])
+    .filter(Boolean);
+
+  if (nextProducts.length === 0) break;
+
+  homeCategoryProducts.push(
+    ...nextProducts.slice(0, 12 - homeCategoryProducts.length),
+  );
+}
+
+/*
+ * Prepare two equal, sufficiently wide marquee rows.
+ * Repeating items within each group prevents an empty gap on wide screens
+ * when the product catalogue contains only a few category images.
+ */
+const buildCategoryMarqueeItems = (items, minimumItems = 8) => {
+  if (!Array.isArray(items) || items.length === 0) return [];
+
+  const itemCount = Math.max(items.length, minimumItems);
+
+  return Array.from(
+    { length: itemCount },
+    (_, index) => items[index % items.length],
+  );
+};
+
+const categoryMarqueeSplitIndex = Math.ceil(homeCategoryProducts.length / 2);
+const topCategoryMarqueeSource = homeCategoryProducts.slice(
+  0,
+  categoryMarqueeSplitIndex,
+);
+const bottomCategoryMarqueeSource = homeCategoryProducts.slice(
+  categoryMarqueeSplitIndex,
+);
+const bottomCategoryMarqueeBase =
+  bottomCategoryMarqueeSource.length > 0
+    ? bottomCategoryMarqueeSource
+    : topCategoryMarqueeSource;
+
+const topCategoryMarqueeProducts = buildCategoryMarqueeItems(
+  topCategoryMarqueeSource,
+);
+const bottomCategoryMarqueeProducts = buildCategoryMarqueeItems(
+  bottomCategoryMarqueeBase,
+);
+
+function renderCategoryMarqueeItems(
+  items,
+  rowName,
+  isDuplicate = false,
+  originalItemCount = items.length,
+) {
+  return items.map((product, index) => {
+    const isDecorativeRepeat = isDuplicate || index >= originalItemCount;
+
+    return (
+      <Link
+        key={`${rowName}-${product.slug}-${index}`}
+        to="/shop"
+        search={{ category: product.category }}
+        className="gg-home-category-tile"
+        tabIndex={isDecorativeRepeat ? -1 : undefined}
+        aria-hidden={isDecorativeRepeat ? true : undefined}
+        aria-label={
+          isDecorativeRepeat
+            ? undefined
+            : `Explore ${product.name} collection`
+        }
+      >
+        <img
+          src={product.images[0]}
+          alt={isDecorativeRepeat ? "" : product.name}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+        <span className="gg-home-category-tile-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </Link>
+    );
+  });
+}
 
 export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -151,8 +245,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. SHOP CATEGORIES */}
-      <section className="gg-section gg-home-collection" aria-labelledby="gg-home-categories-title">
+      {/* 2. SHOP CATEGORIES — two-row continuous marquee. */}
+      <section
+        className="gg-section gg-home-collection"
+        aria-labelledby="gg-home-categories-title"
+      >
         <div className="gg-container">
           <div className="gg-section-heading gg-section-heading--split">
             <div>
@@ -162,58 +259,82 @@ export function HomePage() {
               </h2>
             </div>
             <Link to="/shop" className="gg-editorial-link">
-              {homeProductShowcase?.title || "Explore the collection"} <ArrowUpRight size={16} aria-hidden="true" />
+              {homeProductShowcase?.title || "Explore the collection"}{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          {safeCategories.length > 0 ? (
-            <div className="gg-categories-grid">
-              {safeCategories.map((category) => (
-                <Link
-                  key={category.id}
-                  to="/shop"
-                  search={{ category: category.id }}
-                  className="gg-cat-card"
-                >
-                  <span className="gg-cat-img-wrap">
-                    <img
-                      src={category.image}
-                      alt={category.title || ""}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="gg-cat-image-arrow" aria-hidden="true">
-                      <ArrowUpRight size={18} />
-                    </span>
-                  </span>
-                  <span className="gg-cat-meta">
-                    <span className="gg-cat-name">{category.title}</span>
-                    {category.count ? (
-                      <span className="gg-cat-count">{category.count}</span>
-                    ) : null}
-                  </span>
-                </Link>
-              ))}
+          {homeCategoryProducts.length > 0 ? (
+            <div
+              className="gg-home-category-marquee"
+              role="group"
+              aria-label="Browse product categories"
+            >
+              {/* Upper row: moves from left to right. */}
+              <div className="gg-home-marquee-row gg-home-marquee-row--right">
+                <div className="gg-home-marquee-track gg-home-marquee-track--right">
+                  <div className="gg-home-marquee-group">
+                    {renderCategoryMarqueeItems(
+                      topCategoryMarqueeProducts,
+                      "top",
+                      false,
+                      topCategoryMarqueeSource.length,
+                    )}
+                  </div>
+
+                  <div
+                    className="gg-home-marquee-group gg-home-marquee-group--duplicate"
+                    aria-hidden="true"
+                  >
+                    {renderCategoryMarqueeItems(
+                      topCategoryMarqueeProducts,
+                      "top-copy",
+                      true,
+                      topCategoryMarqueeSource.length,
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Lower row: moves from right to left. */}
+              <div className="gg-home-marquee-row gg-home-marquee-row--left">
+                <div className="gg-home-marquee-track gg-home-marquee-track--left">
+                  <div className="gg-home-marquee-group">
+                    {renderCategoryMarqueeItems(
+                      bottomCategoryMarqueeProducts,
+                      "bottom",
+                      false,
+                      bottomCategoryMarqueeBase.length,
+                    )}
+                  </div>
+
+                  <div
+                    className="gg-home-marquee-group gg-home-marquee-group--duplicate"
+                    aria-hidden="true"
+                  >
+                    {renderCategoryMarqueeItems(
+                      bottomCategoryMarqueeProducts,
+                      "bottom-copy",
+                      true,
+                      bottomCategoryMarqueeBase.length,
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           ) : (
-            <p className="gg-home-empty-state">New collection categories are coming soon.</p>
+            <p className="gg-home-empty-state">
+              New collection categories are coming soon.
+            </p>
           )}
-
-          {safeProducts.length > 0 ? (
-            <div
-              className="gg-products-grid-4 gg-home-collection-products"
-              aria-label="Explore the collection"
-            >
-              {safeProducts.slice(0, 4).map((product) => (
-                <ProductCard key={product.slug} product={product} />
-              ))}
-            </div>
-          ) : null}
         </div>
       </section>
 
       {/* Supporting collection discovery: fabrics remain close to Shop. */}
-      <section className="gg-home-fabric-section" aria-labelledby="gg-home-fabric-title">
+      <section
+        className="gg-home-fabric-section"
+        aria-labelledby="gg-home-fabric-title"
+      >
         <div className="gg-container">
           <div className="gg-fabric-heading">
             <span className="gg-eyebrow">Material Matters</span>
@@ -248,17 +369,24 @@ export function HomePage() {
               ))}
             </div>
           ) : (
-            <p className="gg-home-empty-state">Fabric details will be available soon.</p>
+            <p className="gg-home-empty-state">
+              Fabric details will be available soon.
+            </p>
           )}
         </div>
       </section>
 
       {/* 3. SUSTAINABILITY AND CERTIFICATIONS */}
-      <section className="gg-section gg-certs-band" aria-labelledby="gg-home-certs-title">
+      <section
+        className="gg-section gg-certs-band"
+        aria-labelledby="gg-home-certs-title"
+      >
         <div className="gg-container">
           <div className="gg-certs-intro">
             <div className="gg-certs-copy">
-              <span className="gg-eyebrow gg-eyebrow--light">A considered standard</span>
+              <span className="gg-eyebrow gg-eyebrow--light">
+                A considered standard
+              </span>
               <h2 className="gg-section-title" id="gg-home-certs-title">
                 Sustainability, with the details in view.
               </h2>
@@ -268,7 +396,10 @@ export function HomePage() {
                 and details worth understanding.
               </p>
             </div>
-            <Link to="/certifications" className="gg-editorial-link gg-editorial-link--light">
+            <Link
+              to="/certifications"
+              className="gg-editorial-link gg-editorial-link--light"
+            >
               Explore certifications <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -305,7 +436,10 @@ export function HomePage() {
       </section>
 
       {/* 4. WHY GREATERGOOD / MISSION — separate from the values grid. */}
-      <section className="gg-section gg-mission-section" aria-labelledby="gg-home-mission-title">
+      <section
+        className="gg-section gg-mission-section"
+        aria-labelledby="gg-home-mission-title"
+      >
         <div className="gg-container gg-mission-layout">
           <div className="gg-mission-copy">
             <span className="gg-eyebrow">Why Greatergood</span>
@@ -332,16 +466,24 @@ export function HomePage() {
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>Designed with intention. Made to be considered.</figcaption>
+              <figcaption>
+                Designed with intention. Made to be considered.
+              </figcaption>
             </figure>
           ) : (
-            <div className="gg-mission-image gg-mission-image--placeholder" aria-hidden="true" />
+            <div
+              className="gg-mission-image gg-mission-image--placeholder"
+              aria-hidden="true"
+            />
           )}
         </div>
       </section>
 
       {/* 6. JOURNAL */}
-      <section className="gg-section gg-journal-section" aria-labelledby="gg-home-journal-title">
+      <section
+        className="gg-section gg-journal-section"
+        aria-labelledby="gg-home-journal-title"
+      >
         <div className="gg-container">
           <div className="gg-section-heading gg-section-heading--split">
             <div>
@@ -386,13 +528,18 @@ export function HomePage() {
               ))}
             </div>
           ) : (
-            <p className="gg-home-empty-state">Journal stories are coming soon.</p>
+            <p className="gg-home-empty-state">
+              Journal stories are coming soon.
+            </p>
           )}
         </div>
       </section>
 
       {/* 7. SOCIAL + NEWSLETTER — grouped as in the homepage brief. */}
-      <section className="gg-section gg-community-section" aria-labelledby="gg-home-community-title">
+      <section
+        className="gg-section gg-community-section"
+        aria-labelledby="gg-home-community-title"
+      >
         <div className="gg-container">
           <div className="gg-community-heading">
             <div>
@@ -489,7 +636,11 @@ export function HomePage() {
 
             <div className="gg-newsletter-form-wrap">
               {newsletterSubmitted ? (
-                <div className="gg-newsletter-success" role="status" aria-live="polite">
+                <div
+                  className="gg-newsletter-success"
+                  role="status"
+                  aria-live="polite"
+                >
                   <CheckCircle2 size={22} aria-hidden="true" />
                   <div>
                     <strong>Thank you.</strong>
@@ -520,12 +671,13 @@ export function HomePage() {
                   </button>
                 </form>
               )}
-              <p className="gg-newsletter-note">No noise. Just considered updates.</p>
+              <p className="gg-newsletter-note">
+                No noise. Just considered updates.
+              </p>
             </div>
           </div>
         </div>
       </section>
-
     </main>
   );
 }

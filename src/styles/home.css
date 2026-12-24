@@ -175,655 +175,558 @@
   to { transform: scale(1.005); }
 }
 
-/* ==========================================================================
-   02 — COLLECTION / SHOP CATEGORIES
-   GREATERGOOD ECO | PREMIUM E-COMMERCE DESIGN
-   ========================================================================== */
-
 
 /* --------------------------------------------------------------------------
-   MAIN COLLECTION SECTION
+   02. DESIGN TOKENS + SECTION FOUNDATION
    -------------------------------------------------------------------------- */
+.gg-home-page {
+  --gg-collection-paper: var(--gg-home-paper, #f7f5ee);
+  --gg-collection-paper-soft: #fbfaf5;
+  --gg-collection-ink: var(--gg-home-ink, #29382e);
+  --gg-collection-muted: var(--gg-home-muted, #77766c);
+  --gg-collection-rust: var(--gg-home-rust, #a65d43);
+  --gg-collection-line: var(--gg-home-line, rgba(55, 60, 48, 0.16));
+  --gg-collection-shadow: 0 14px 34px rgba(38, 34, 29, 0.09);
+  --gg-collection-shadow-hover: 0 22px 44px rgba(38, 34, 29, 0.15);
+  --gg-collection-ease: cubic-bezier(0.2, 0.65, 0.3, 1);
+}
 
-.gg-home-page .gg-home-collection {
+.gg-home-page .gg-home-collection,
+.gg-home-page .gg-home-fabric-section {
   position: relative;
   isolation: isolate;
   width: 100%;
-  background: var(--gg-home-paper, #f7f5ee);
   overflow: hidden;
 }
 
-/* Soft decorative background */
+.gg-home-page .gg-home-collection {
+  background: var(--gg-collection-paper);
+}
 
 .gg-home-page .gg-home-collection::before {
-  content: "";
-
   position: absolute;
   z-index: -1;
-
   top: 0;
   right: 0;
-
   width: min(38vw, 500px);
   height: 100%;
-
-  background:
-    radial-gradient(
-      ellipse at top right,
-      rgba(150, 99, 78, 0.09),
-      transparent 68%
-    );
-
+  content: "";
+  background: radial-gradient(
+    ellipse at top right,
+    rgba(150, 99, 78, 0.095),
+    transparent 68%
+  );
   pointer-events: none;
 }
 
-
-/* ==========================================================================
-   CATEGORY GRID
-   ========================================================================== */
-
-.gg-home-page .gg-categories-grid {
-  position: relative;
-
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-
-  align-items: start;
-
-  gap: clamp(1rem, 1.65vw, 1.55rem);
-
-  width: 100%;
-
-  margin-top: clamp(2rem, 3.5vw, 3.2rem);
+/* Quiet decorative ring, kept outside the content flow. */
+.gg-home-page .gg-home-collection::after {
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  right: -13rem;
+  width: clamp(17rem, 32vw, 29rem);
+  aspect-ratio: 1;
+  content: "";
+  border: 1px solid rgba(41, 56, 46, 0.055);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.2rem rgba(41, 56, 46, 0.018),
+    0 0 0 4.4rem rgba(41, 56, 46, 0.012);
+  pointer-events: none;
+  animation: gg-collection-orbit 28s linear infinite;
 }
 
+.gg-home-page .gg-home-collection img,
+.gg-home-page .gg-home-fabric-section img {
+  max-width: 100%;
+}
 
-/* --------------------------------------------------------------------------
-   CATEGORY CARD
-   -------------------------------------------------------------------------- */
-
-.gg-home-page .gg-cat-card {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-
-  min-width: 0;
-  width: 100%;
-
-  color: var(--gg-home-ink, #29382e);
-  text-decoration: none;
-
-  transition: transform 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
-
+.gg-home-page .gg-home-collection a,
+.gg-home-page .gg-home-fabric-section a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.gg-home-page .gg-home-collection a:focus-visible,
+.gg-home-page .gg-home-fabric-section a:focus-visible {
+  outline: 2px solid var(--gg-collection-rust);
+  outline-offset: 5px;
+}
 
-/* Card hover */
+/* --------------------------------------------------------------------------
+   02. CATEGORY GRID
+   -------------------------------------------------------------------------- */
+.gg-home-page .gg-categories-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 1.65vw, 1.55rem);
+  width: 100%;
+  margin-top: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+/* --------------------------------------------------------------------------
+   03. CATEGORY CARD
+   -------------------------------------------------------------------------- */
+.gg-home-page .gg-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  color: var(--gg-collection-ink);
+  text-decoration: none;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+  animation: gg-collection-rise 720ms var(--gg-collection-ease) both;
+  transition:
+    transform 420ms var(--gg-collection-ease),
+    color 240ms ease;
+}
+
+.gg-home-page .gg-cat-card:nth-child(1) { animation-delay: 50ms; }
+.gg-home-page .gg-cat-card:nth-child(2) { animation-delay: 110ms; }
+.gg-home-page .gg-cat-card:nth-child(3) { animation-delay: 170ms; }
+.gg-home-page .gg-cat-card:nth-child(4) { animation-delay: 230ms; }
+.gg-home-page .gg-cat-card:nth-child(5) { animation-delay: 290ms; }
+.gg-home-page .gg-cat-card:nth-child(n + 6) { animation-delay: 330ms; }
 
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-cat-card:hover {
     transform: translateY(-6px);
   }
-
 }
 
-
 /* --------------------------------------------------------------------------
-   CATEGORY IMAGE WRAPPER
+   04. CATEGORY IMAGE WRAPPER + IMAGE
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-cat-img-wrap {
   position: relative;
-
   display: block;
-
   width: 100%;
   aspect-ratio: 3 / 4.1;
-
   overflow: hidden;
   isolation: isolate;
-
   background: var(--gg-home-cream-deep, #e9e3d8);
-
-  border-radius: 3px;
-
-  box-shadow: 0 3px 12px rgba(38, 34, 29, 0.045);
-
-  transition: box-shadow 450ms ease;
+  border: 1px solid rgba(55, 60, 48, 0.075);
+  border-radius: 4px;
+  box-shadow: 0 5px 16px rgba(38, 34, 29, 0.055);
+  transition:
+    box-shadow 420ms ease,
+    border-color 420ms ease,
+    transform 420ms var(--gg-collection-ease);
 }
-
-
-/* --------------------------------------------------------------------------
-   CATEGORY IMAGE
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-cat-img-wrap img {
   position: relative;
   z-index: 0;
-
   display: block;
-
   width: 100%;
   height: 100%;
-  max-width: 100%;
-
   object-fit: cover;
   object-position: center 35%;
-
-  transform: scale(1);
-
+  transform: scale(1.001);
+  backface-visibility: hidden;
   transition:
-    transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    transform 800ms var(--gg-collection-ease),
     filter 500ms ease;
-
-  will-change: transform;
 }
 
-
-/* --------------------------------------------------------------------------
-   CATEGORY IMAGE GRADIENT
-   -------------------------------------------------------------------------- */
-
+/* Soft darkening at the bottom keeps the image treatment editorial. */
 .gg-home-page .gg-cat-img-wrap::after {
-  content: "";
-
   position: absolute;
   z-index: 1;
-
   inset: 0;
-
-  pointer-events: none;
-
+  content: "";
   background: linear-gradient(
     180deg,
-    rgba(26, 33, 24, 0.02) 0%,
-    rgba(26, 33, 24, 0) 45%,
-    rgba(26, 33, 24, 0.3) 100%
+    rgba(26, 33, 24, 0.015) 0%,
+    rgba(26, 33, 24, 0) 46%,
+    rgba(26, 33, 24, 0.32) 100%
   );
-
-  opacity: 0.8;
-
-  transition: opacity 450ms ease;
+  opacity: 0.76;
+  pointer-events: none;
+  transition: opacity 420ms ease;
 }
 
-
-/* Image hover */
+/* A restrained light sweep appears only on pointer hover. */
+.gg-home-page .gg-cat-img-wrap::before {
+  position: absolute;
+  z-index: 2;
+  top: -35%;
+  left: -75%;
+  width: 48%;
+  height: 170%;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.17),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(15deg);
+}
 
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap {
-    box-shadow: 0 14px 30px rgba(38, 34, 29, 0.13);
+    border-color: rgba(41, 56, 46, 0.16);
+    box-shadow: var(--gg-collection-shadow-hover);
   }
 
   .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img {
-    transform: scale(1.075);
-    filter: saturate(1.05);
+    transform: scale(1.065);
+    filter: saturate(1.045) contrast(1.015);
   }
 
   .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap::after {
     opacity: 1;
   }
 
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap::before {
+    opacity: 1;
+    animation: gg-collection-image-sweep 850ms ease-out both;
+  }
 }
-
 
 /* --------------------------------------------------------------------------
-   CATEGORY ARROW
+   05. CATEGORY IMAGE ARROW
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-cat-image-arrow {
   position: absolute;
-  z-index: 2;
-
+  z-index: 3;
   right: clamp(0.65rem, 1.1vw, 1rem);
   bottom: clamp(0.65rem, 1.1vw, 1rem);
-
   display: grid;
   place-items: center;
-
   width: 42px;
   height: 42px;
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
-
-  background: rgba(39, 45, 35, 0.42);
   color: #fff;
-
+  background: rgba(39, 45, 35, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 50%;
   opacity: 0;
   visibility: hidden;
-
-  transform: translateY(9px) rotate(-30deg);
-
+  transform: translate3d(0, 9px, 0) rotate(-25deg);
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
-
   transition:
-    opacity 300ms ease,
-    visibility 300ms ease,
-    transform 400ms ease,
-    background 300ms ease,
-    color 300ms ease;
+    opacity 260ms ease,
+    visibility 260ms ease,
+    transform 360ms var(--gg-collection-ease),
+    background-color 260ms ease,
+    color 260ms ease;
 }
 
-
-/* Arrow hover */
+.gg-home-page .gg-cat-image-arrow svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 260ms ease;
+}
 
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) rotate(0);
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow svg {
+    transform: translateX(1px);
   }
 
   .gg-home-page .gg-cat-image-arrow:hover {
-    background: var(--gg-home-paper, #f7f5ee);
-    color: var(--gg-home-ink, #29382e);
+    color: var(--gg-collection-ink);
+    background: var(--gg-collection-paper);
   }
-
 }
 
-
 /* --------------------------------------------------------------------------
-   CATEGORY META INFORMATION
+   06. CATEGORY META + TYPOGRAPHY
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-cat-meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-
   gap: 0.6rem;
-
   min-width: 0;
-
   padding: 1rem 0 0.85rem;
-
-  border-bottom: 1px solid var(--gg-home-line, rgba(55, 60, 48, 0.18));
-
+  border-bottom: 1px solid var(--gg-collection-line);
   transition: border-color 300ms ease;
 }
 
-
-/* Category name */
-
 .gg-home-page .gg-cat-name {
   position: relative;
-
   min-width: 0;
-
-  color: var(--gg-home-ink, #29382e);
-
+  color: var(--gg-collection-ink);
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(1.08rem, 1.4vw, 1.43rem);
   font-weight: 500;
-
   line-height: 1.2;
   letter-spacing: -0.025em;
-
   overflow-wrap: anywhere;
-
-  transition: color 300ms ease;
+  transition: color 260ms ease;
 }
-
-
-/* Category product count */
 
 .gg-home-page .gg-cat-count {
   flex: 0 0 auto;
-
-  color: var(--gg-home-muted, #77766c);
-
+  color: var(--gg-collection-muted);
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.61rem;
   font-weight: 700;
-
   letter-spacing: 0.1em;
   line-height: 1.5;
-
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-
-/* Meta hover */
-
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-cat-card:hover .gg-cat-meta {
-    border-bottom-color: var(--gg-home-rust, #a65d43);
+    border-bottom-color: var(--gg-collection-rust);
   }
 
   .gg-home-page .gg-cat-card:hover .gg-cat-name {
-    color: var(--gg-home-rust, #a65d43);
+    color: var(--gg-collection-rust);
   }
-
 }
 
-
-/* Category keyboard accessibility */
-
 .gg-home-page .gg-cat-card:focus-visible {
-  outline: 2px solid var(--gg-home-rust, #a65d43);
+  outline: 2px solid var(--gg-collection-rust);
   outline-offset: 5px;
 }
 
-
-/* ==========================================================================
-   02B — SHOP BY FABRIC
-   ========================================================================== */
-
-
 /* --------------------------------------------------------------------------
-   FABRIC SECTION
+   07. SHOP BY FABRIC SECTION
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-home-fabric-section {
-  position: relative;
-  isolation: isolate;
-
-  width: 100%;
-
   padding-block: clamp(3.8rem, 6.3vw, 6.3rem);
-
-  border-block: 1px solid var(--gg-home-line, rgba(55, 60, 48, 0.16));
-
+  border-block: 1px solid var(--gg-collection-line);
   background:
-    radial-gradient(
-      ellipse at 10% 0%,
-      rgba(255, 255, 255, 0.32),
-      transparent 38%
-    ),
-    linear-gradient(
-      135deg,
-      #eae3d8 0%,
-      #e5ddcf 48%,
-      #e9e2d7 100%
-    );
-
-  overflow: hidden;
+    radial-gradient(ellipse at 10% 0%, rgba(255, 255, 255, 0.38), transparent 38%),
+    linear-gradient(135deg, #eee8de 0%, #e5ddcf 48%, #eee8de 100%);
 }
 
+/* Soft ambient shapes are decorative and do not affect interaction. */
+.gg-home-page .gg-home-fabric-section::before,
+.gg-home-page .gg-home-fabric-section::after {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  content: "";
+  border: 1px solid rgba(73, 53, 45, 0.075);
+  border-radius: 50%;
+  pointer-events: none;
+}
 
-/* --------------------------------------------------------------------------
-   FABRIC HEADING
-   -------------------------------------------------------------------------- */
+.gg-home-page .gg-home-fabric-section::before {
+  top: -12rem;
+  right: -8rem;
+  width: clamp(18rem, 36vw, 34rem);
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 2rem rgba(73, 53, 45, 0.018),
+    0 0 0 4rem rgba(73, 53, 45, 0.012);
+  animation: gg-collection-orbit 34s linear infinite reverse;
+}
+
+.gg-home-page .gg-home-fabric-section::after {
+  bottom: -13rem;
+  left: -8rem;
+  width: clamp(14rem, 25vw, 23rem);
+  aspect-ratio: 1;
+  opacity: 0.55;
+}
+
+.gg-home-page .gg-fabric-heading,
+.gg-home-page .gg-home-fabric-grid {
+  position: relative;
+  z-index: 1;
+}
 
 .gg-home-page .gg-fabric-heading {
-  position: relative;
-
   width: 100%;
   max-width: 760px;
-
   margin: 0 auto clamp(2rem, 3.2vw, 3rem);
-
   text-align: center;
+  animation: gg-collection-rise 760ms var(--gg-collection-ease) both;
 }
-
-
-/* --------------------------------------------------------------------------
-   FABRIC GRID
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-home-fabric-grid {
   display: grid;
-
   grid-template-columns: repeat(6, minmax(0, 1fr));
-
   align-items: stretch;
-
   gap: clamp(0.8rem, 1.45vw, 1.35rem);
-
   width: 100%;
 }
 
-
 /* --------------------------------------------------------------------------
-   FABRIC CARD
+   08. FABRIC CARD
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-home-fabric-card {
   position: relative;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  min-width: 0;
   width: 100%;
-
+  min-width: 0;
   padding: clamp(0.55rem, 1vw, 0.85rem);
-
-  border: 1px solid transparent;
-  border-radius: 3px;
-
-  background: rgba(249, 247, 240, 0.4);
-
-  color: var(--gg-home-ink, #29382e);
-
+  color: var(--gg-collection-ink);
   text-align: center;
   text-decoration: none;
-
-  transition:
-    transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    background 350ms ease,
-    border-color 350ms ease,
-    box-shadow 350ms ease;
-
+  background: rgba(249, 247, 240, 0.48);
+  border: 1px solid rgba(73, 53, 45, 0.075);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(55, 45, 33, 0.025);
   -webkit-tap-highlight-color: transparent;
+  animation: gg-collection-rise 760ms var(--gg-collection-ease) both;
+  transition:
+    transform 380ms var(--gg-collection-ease),
+    background-color 320ms ease,
+    border-color 320ms ease,
+    box-shadow 320ms ease;
 }
 
-
-/* Fabric card hover */
+.gg-home-page .gg-home-fabric-card:nth-child(1) { animation-delay: 60ms; }
+.gg-home-page .gg-home-fabric-card:nth-child(2) { animation-delay: 120ms; }
+.gg-home-page .gg-home-fabric-card:nth-child(3) { animation-delay: 180ms; }
+.gg-home-page .gg-home-fabric-card:nth-child(4) { animation-delay: 240ms; }
+.gg-home-page .gg-home-fabric-card:nth-child(5) { animation-delay: 300ms; }
+.gg-home-page .gg-home-fabric-card:nth-child(6) { animation-delay: 360ms; }
+.gg-home-page .gg-home-fabric-card:nth-child(n + 7) { animation-delay: 400ms; }
 
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-home-fabric-card:hover {
     transform: translateY(-6px);
-
-    border-color: rgba(73, 53, 45, 0.16);
-
-    background: rgba(250, 248, 242, 0.94);
-
-    box-shadow: 0 14px 35px rgba(55, 45, 33, 0.075);
+    border-color: rgba(73, 53, 45, 0.18);
+    background: rgba(252, 250, 244, 0.96);
+    box-shadow: 0 16px 36px rgba(55, 45, 33, 0.085);
   }
-
 }
 
-
 /* --------------------------------------------------------------------------
-   FABRIC IMAGE WRAPPER
+   09. FABRIC IMAGE
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-home-fabric-image {
   position: relative;
-
   display: block;
-
   width: 100%;
-
   aspect-ratio: 1 / 1.08;
-
   overflow: hidden;
   isolation: isolate;
-
   background: #d4cabc;
-
-  border-radius: 2px;
+  border: 1px solid rgba(73, 53, 45, 0.08);
+  border-radius: 3px;
 }
-
-
-/* --------------------------------------------------------------------------
-   FABRIC IMAGE
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-home-fabric-image img {
   position: relative;
   z-index: 0;
-
   display: block;
-
   width: 100%;
   height: 100%;
-  max-width: 100%;
-
   object-fit: cover;
-  object-position: center center;
-
-  transform: scale(1);
-
+  object-position: center;
+  transform: scale(1.001);
+  backface-visibility: hidden;
   transition:
-    transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 500ms ease;
-
-  will-change: transform;
+    transform 760ms var(--gg-collection-ease),
+    filter 480ms ease;
 }
-
-
-/* Fabric image subtle overlay */
 
 .gg-home-page .gg-home-fabric-image::after {
-  content: "";
-
   position: absolute;
   z-index: 1;
-
   inset: 0;
-
-  pointer-events: none;
-
+  content: "";
   background: linear-gradient(
     180deg,
-    rgba(35, 38, 29, 0.02),
-    transparent 65%,
-    rgba(35, 38, 29, 0.12)
+    rgba(35, 38, 29, 0.015),
+    transparent 64%,
+    rgba(35, 38, 29, 0.16)
   );
-
-  opacity: 0.7;
-
-  transition: opacity 350ms ease;
+  opacity: 0.76;
+  pointer-events: none;
+  transition: opacity 320ms ease;
 }
 
-
-/* Fabric image hover */
-
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img {
-    transform: scale(1.07);
-    filter: saturate(1.06);
+    transform: scale(1.075);
+    filter: saturate(1.055) contrast(1.015);
   }
 
   .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image::after {
     opacity: 1;
   }
-
 }
 
-
 /* --------------------------------------------------------------------------
-   FABRIC NAME
+   10. FABRIC NAME + ARROW
    -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-home-fabric-name {
-  position: relative;
-
   display: block;
-
   width: 100%;
-
   margin-top: 1rem;
-
-  color: var(--gg-home-ink, #29382e);
-
+  color: var(--gg-collection-ink);
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(1rem, 1.2vw, 1.25rem);
   font-weight: 500;
-
   line-height: 1.25;
   letter-spacing: -0.02em;
-
   overflow-wrap: anywhere;
-
-  transition: color 300ms ease;
+  transition: color 260ms ease;
 }
-
-
-/* --------------------------------------------------------------------------
-   FABRIC ARROW
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-home-fabric-arrow {
   display: grid;
   place-items: center;
-
   flex: 0 0 auto;
-
-  width: 32px;
-  height: 32px;
-
-  margin-top: 0.7rem;
-
-  border: 1px solid rgba(73, 53, 45, 0.23);
+  width: 34px;
+  height: 34px;
+  margin-top: 0.72rem;
+  color: var(--gg-collection-rust);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(73, 53, 45, 0.24);
   border-radius: 50%;
-
-  background: transparent;
-
-  color: var(--gg-home-rust, #a65d43);
-
   transform: translateY(0);
-
   transition:
-    transform 300ms ease,
-    color 300ms ease,
-    background 300ms ease,
-    border-color 300ms ease;
+    transform 260ms ease,
+    color 260ms ease,
+    background-color 260ms ease,
+    border-color 260ms ease;
 }
 
-
-/* Fabric arrow hover */
+.gg-home-page .gg-home-fabric-arrow svg {
+  width: 15px;
+  height: 15px;
+}
 
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-arrow {
-    transform: translateY(-2px);
-
-    background: var(--gg-home-ink, #29382e);
-    border-color: var(--gg-home-ink, #29382e);
-
-    color: var(--gg-home-paper, #f7f5ee);
+    color: var(--gg-collection-paper);
+    background: var(--gg-collection-ink);
+    border-color: var(--gg-collection-ink);
+    transform: translateY(-2px) rotate(-8deg);
   }
 
   .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-name {
-    color: var(--gg-home-rust, #a65d43);
+    color: var(--gg-collection-rust);
   }
-
 }
 
-
-/* Fabric card keyboard accessibility */
-
 .gg-home-page .gg-home-fabric-card:focus-visible {
-  outline: 2px solid var(--gg-home-rust, #a65d43);
+  outline: 2px solid var(--gg-collection-rust);
   outline-offset: 5px;
 }
 
-
-/* ==========================================================================
-   CATEGORY & FABRIC — LARGE TABLET
-   ========================================================================== */
-
+/* --------------------------------------------------------------------------
+   11. LARGE TABLET / SMALL DESKTOP
+   -------------------------------------------------------------------------- */
 @media (max-width: 1100px) {
-
-  /* Category grid */
-
   .gg-home-page .gg-categories-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 1.8rem 1.25rem;
   }
 
@@ -835,12 +738,8 @@
     font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   }
 
-
-  /* Fabric grid */
-
   .gg-home-page .gg-home-fabric-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 1.25rem;
   }
 
@@ -851,23 +750,15 @@
   .gg-home-page .gg-home-fabric-name {
     font-size: 1.15rem;
   }
-
 }
 
-
-/* ==========================================================================
-   TABLET — 767px
-   ========================================================================== */
-
+/* --------------------------------------------------------------------------
+   12. TABLET
+   -------------------------------------------------------------------------- */
 @media (max-width: 767px) {
-
-  /* Category section */
-
   .gg-home-page .gg-categories-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 1.65rem 1rem;
-
     margin-top: 1.9rem;
   }
 
@@ -878,6 +769,9 @@
   .gg-home-page .gg-cat-image-arrow {
     width: 38px;
     height: 38px;
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
   }
 
   .gg-home-page .gg-cat-meta {
@@ -894,9 +788,6 @@
     font-size: 0.56rem;
   }
 
-
-  /* Fabric section */
-
   .gg-home-page .gg-home-fabric-section {
     padding-block: 3.5rem;
   }
@@ -907,7 +798,6 @@
 
   .gg-home-page .gg-home-fabric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 1rem;
   }
 
@@ -923,18 +813,12 @@
     margin-top: 0.8rem;
     font-size: 1.1rem;
   }
-
 }
 
-
-/* ==========================================================================
-   SMALL MOBILE — 480px
-   ========================================================================== */
-
+/* --------------------------------------------------------------------------
+   13. SMALL MOBILE
+   -------------------------------------------------------------------------- */
 @media (max-width: 480px) {
-
-  /* Category cards */
-
   .gg-home-page .gg-categories-grid {
     gap: 1.4rem 0.8rem;
     margin-top: 1.6rem;
@@ -947,7 +831,6 @@
   .gg-home-page .gg-cat-image-arrow {
     right: 0.55rem;
     bottom: 0.55rem;
-
     width: 34px;
     height: 34px;
   }
@@ -955,9 +838,7 @@
   .gg-home-page .gg-cat-meta {
     align-items: flex-start;
     flex-direction: column;
-
     gap: 0.35rem;
-
     padding-top: 0.75rem;
     padding-bottom: 0.65rem;
   }
@@ -969,9 +850,6 @@
   .gg-home-page .gg-cat-count {
     font-size: 0.54rem;
   }
-
-
-  /* Fabric cards */
 
   .gg-home-page .gg-home-fabric-section {
     padding-block: 2.8rem;
@@ -995,39 +873,68 @@
   }
 
   .gg-home-page .gg-home-fabric-arrow {
-    width: 29px;
-    height: 29px;
+    width: 30px;
+    height: 30px;
     margin-top: 0.55rem;
   }
-
 }
 
+/* --------------------------------------------------------------------------
+   14. VERY SMALL PHONES
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .gg-home-page .gg-categories-grid {
+    gap: 1.15rem 0.65rem;
+  }
 
-/* ==========================================================================
-   TOUCH DEVICES — KEEP CATEGORY ARROW VISIBLE
-   ========================================================================== */
+  .gg-home-page .gg-cat-name {
+    font-size: 0.96rem;
+  }
 
+  .gg-home-page .gg-cat-count {
+    font-size: 0.51rem;
+  }
+
+  .gg-home-page .gg-home-fabric-grid {
+    gap: 0.65rem;
+  }
+
+  .gg-home-page .gg-home-fabric-card {
+    padding: 0.42rem;
+  }
+
+  .gg-home-page .gg-home-fabric-name {
+    font-size: 0.94rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. TOUCH + REDUCED-MOTION ACCESSIBILITY
+   -------------------------------------------------------------------------- */
 @media (hover: none) {
-
   .gg-home-page .gg-cat-image-arrow {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) rotate(0);
+    transform: translate3d(0, 0, 0);
   }
-
 }
 
-
-/* ==========================================================================
-   REDUCED MOTION ACCESSIBILITY
-   ========================================================================== */
-
 @media (prefers-reduced-motion: reduce) {
+  .gg-home-page .gg-home-collection::after,
+  .gg-home-page .gg-home-fabric-section::before,
+  .gg-home-page .gg-cat-card,
+  .gg-home-page .gg-fabric-heading,
+  .gg-home-page .gg-home-fabric-card {
+    animation: none !important;
+  }
 
   .gg-home-page .gg-cat-card,
+  .gg-home-page .gg-cat-img-wrap,
   .gg-home-page .gg-cat-img-wrap img,
+  .gg-home-page .gg-cat-img-wrap::before,
   .gg-home-page .gg-cat-img-wrap::after,
   .gg-home-page .gg-cat-image-arrow,
+  .gg-home-page .gg-cat-image-arrow svg,
   .gg-home-page .gg-cat-meta,
   .gg-home-page .gg-cat-name,
   .gg-home-page .gg-home-fabric-card,
@@ -1035,6 +942,7 @@
   .gg-home-page .gg-home-fabric-image::after,
   .gg-home-page .gg-home-fabric-name,
   .gg-home-page .gg-home-fabric-arrow {
+    scroll-behavior: auto !important;
     transition: none !important;
   }
 
@@ -1047,9 +955,550 @@
   .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img {
     transform: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   16. LIGHTWEIGHT KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes gg-collection-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes gg-collection-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gg-collection-image-sweep {
+  0% {
+    left: -75%;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   GREATERGOOD ECO — TWO ROW INFINITE CATEGORY MARQUEE
+   Top: Right direction
+   Bottom: Left direction
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. MAIN MARQUEE WRAPPER
+   ========================================================================== */
+
+.gg-home-page .gg-home-category-marquee {
+  --gg-marquee-gap: clamp(0.8rem, 1.5vw, 1.4rem);
+  --gg-marquee-card-width: clamp(220px, 24vw, 340px);
+
+  position: relative;
+
+  display: grid;
+  gap: clamp(0.85rem, 1.5vw, 1.4rem);
+
+  width: 100%;
+
+  margin-top: clamp(2rem, 3.5vw, 3.2rem);
+
+  isolation: isolate;
+}
+
+
+/* ==========================================================================
+   02. MARQUEE ROW
+   ========================================================================== */
+
+.gg-home-page .gg-home-marquee-row {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  overflow: hidden;
+
+  isolation: isolate;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 4%,
+    #000 96%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 4%,
+    #000 96%,
+    transparent 100%
+  );
+}
+
+
+/* ==========================================================================
+   03. MOVING TRACK
+   ========================================================================== */
+
+.gg-home-page .gg-home-marquee-track {
+  display: flex;
+
+  width: max-content;
+  max-width: none;
+
+  flex-wrap: nowrap;
+  align-items: stretch;
+
+  gap: 0;
+
+  will-change: transform;
+
+  transform: translate3d(0, 0, 0);
+
+  backface-visibility: hidden;
+}
+
+
+/* Upper row — right direction */
+
+.gg-home-page .gg-home-marquee-track--right {
+  animation: gg-category-marquee-right 42s linear infinite;
+}
+
+
+/* Lower row — left direction */
+
+.gg-home-page .gg-home-marquee-track--left {
+  animation: gg-category-marquee-left 46s linear infinite;
+}
+
+
+/* ==========================================================================
+   04. ORIGINAL + DUPLICATE GROUP
+   ========================================================================== */
+
+.gg-home-page .gg-home-marquee-group {
+  display: flex;
+
+  flex: 0 0 auto;
+
+  flex-wrap: nowrap;
+  align-items: stretch;
+
+  gap: var(--gg-marquee-gap);
+
+  width: max-content;
+
+  padding-right: var(--gg-marquee-gap);
+}
+
+
+/* ==========================================================================
+   05. CATEGORY IMAGE TILE
+   ========================================================================== */
+
+.gg-home-page .gg-home-category-tile {
+  position: relative;
+
+  display: block;
+
+  flex: 0 0 var(--gg-marquee-card-width);
+
+  width: var(--gg-marquee-card-width);
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--gg-home-cream-deep, #e9e3d8);
+
+  border: 1px solid rgba(55, 60, 48, 0.09);
+
+  border-radius: 3px;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 5px 16px rgba(38, 34, 29, 0.05);
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    transform 350ms ease;
+}
+
+
+/* ==========================================================================
+   06. IMAGE STYLING
+   ========================================================================== */
+
+.gg-home-page .gg-home-category-tile img {
+  position: relative;
+  z-index: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+
+  object-fit: cover;
+  object-position: center 32%;
+
+  transform: scale(1);
+
+  will-change: transform;
+
+  transition:
+    transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 500ms ease;
+}
+
+
+/* ==========================================================================
+   07. IMAGE OVERLAY
+   ========================================================================== */
+
+.gg-home-page .gg-home-category-tile::after {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(25, 35, 27, 0.02) 0%,
+    transparent 48%,
+    rgba(25, 35, 27, 0.2) 100%
+  );
+
+  opacity: 0.72;
+
+  transition: opacity 350ms ease;
+}
+
+
+/* ==========================================================================
+   08. IMAGE ARROW
+   ========================================================================== */
+
+.gg-home-page .gg-home-category-tile-arrow {
+  position: absolute;
+  z-index: 2;
+
+  right: 0.9rem;
+  bottom: 0.9rem;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: var(--gg-home-ink, #29382e);
+
+  background: rgba(248, 247, 240, 0.93);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  border-radius: 50%;
+
+  font-size: 1.1rem;
+  font-weight: 500;
+
+  opacity: 0;
+
+  transform: translateY(8px) rotate(-35deg);
+
+  transition:
+    opacity 300ms ease,
+    transform 350ms ease,
+    color 300ms ease,
+    background-color 300ms ease;
+}
+
+
+/* ==========================================================================
+   09. CATEGORY HOVER EFFECTS
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .gg-home-page .gg-home-category-tile:hover {
+    border-color: rgba(166, 93, 67, 0.4);
+
+    box-shadow:
+      0 15px 34px rgba(38, 34, 29, 0.15);
+  }
+
+  .gg-home-page .gg-home-category-tile:hover img {
+    transform: scale(1.065);
+
+    filter: saturate(1.07);
+  }
+
+  .gg-home-page .gg-home-category-tile:hover::after {
+    opacity: 1;
+  }
+
+  .gg-home-page .gg-home-category-tile:hover
+  .gg-home-category-tile-arrow {
+    opacity: 1;
+
+    transform: translateY(0) rotate(0);
+  }
+
+  .gg-home-page .gg-home-category-tile-arrow:hover {
+    color: white;
+
+    background: var(--gg-home-rust, #a65d43);
+  }
 
 }
 
+
+/* ==========================================================================
+   10. MARQUEE ANIMATION — MOVE RIGHT
+   ========================================================================== */
+
+@keyframes gg-category-marquee-right {
+
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+
+}
+
+
+/* ==========================================================================
+   11. MARQUEE ANIMATION — MOVE LEFT
+   ========================================================================== */
+
+@keyframes gg-category-marquee-left {
+
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+}
+
+
+/* ==========================================================================
+   12. PAUSE WHEN USER INTERACTS
+   ========================================================================== */
+
+.gg-home-page .gg-home-marquee-row:hover
+.gg-home-marquee-track,
+
+.gg-home-page .gg-home-marquee-row:focus-within
+.gg-home-marquee-track {
+  animation-play-state: paused;
+}
+
+
+/* ==========================================================================
+   13. ENTRY ANIMATION
+   ========================================================================== */
+
+.gg-home-page .gg-home-marquee-row {
+  animation: gg-category-marquee-reveal 800ms ease both;
+}
+
+.gg-home-page .gg-home-marquee-row--left {
+  animation-delay: 150ms;
+}
+
+@keyframes gg-category-marquee-reveal {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ==========================================================================
+   14. TABLET
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+  .gg-home-page .gg-home-category-marquee {
+    --gg-marquee-card-width: clamp(210px, 43vw, 290px);
+
+    gap: 0.9rem;
+
+    margin-top: 1.8rem;
+  }
+
+  .gg-home-page .gg-home-category-tile-arrow {
+    width: 36px;
+    height: 36px;
+
+    right: 0.7rem;
+    bottom: 0.7rem;
+
+    opacity: 1;
+
+    transform: none;
+  }
+
+}
+
+
+/* ==========================================================================
+   15. SMALL MOBILE
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  .gg-home-page .gg-home-category-marquee {
+    --gg-marquee-card-width: 72vw;
+
+    gap: 0.75rem;
+
+    margin-top: 1.5rem;
+  }
+
+  .gg-home-page .gg-home-category-tile {
+    aspect-ratio: 4 / 5.1;
+  }
+
+  .gg-home-page .gg-home-marquee-track--right {
+    animation-duration: 35s;
+  }
+
+  .gg-home-page .gg-home-marquee-track--left {
+    animation-duration: 39s;
+  }
+
+}
+
+
+/* ==========================================================================
+   16. TOUCH DEVICES
+   ========================================================================== */
+
+@media (hover: none) {
+
+  .gg-home-page .gg-home-category-tile-arrow {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: none;
+  }
+
+}
+
+
+/* ==========================================================================
+   17. REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gg-home-page .gg-home-marquee-row {
+    overflow-x: auto;
+
+    animation: none !important;
+
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    scrollbar-width: thin;
+  }
+
+  .gg-home-page .gg-home-marquee-track,
+  .gg-home-page .gg-home-marquee-track--right,
+  .gg-home-page .gg-home-marquee-track--left {
+    width: max-content;
+
+    animation: none !important;
+
+    transform: none !important;
+  }
+
+  .gg-home-page .gg-home-marquee-group--duplicate {
+    display: none;
+  }
+
+  .gg-home-page .gg-home-category-tile,
+  .gg-home-page .gg-home-category-tile img,
+  .gg-home-page .gg-home-category-tile-arrow {
+    transition: none !important;
+  }
+
+}
+
+/* =========================================================
+   MARQUEE — SLIGHTLY SMALLER IMAGE SIZE
+========================================================= */
+
+/* Desktop */
+.gg-home-page .gg-home-category-marquee {
+  --gg-marquee-card-width: clamp(190px, 20vw, 290px);
+  --gg-marquee-gap: clamp(0.7rem, 1.2vw, 1.1rem);
+}
+
+/* Tablet */
+@media (max-width: 767px) {
+  .gg-home-page .gg-home-category-marquee {
+    --gg-marquee-card-width: clamp(180px, 38vw, 255px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .gg-home-page .gg-home-category-marquee {
+    --gg-marquee-card-width: 64vw;
+    --gg-marquee-gap: 0.7rem;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+  .gg-home-page .gg-home-category-marquee {
+    --gg-marquee-card-width: 60vw;
+  }
+}
 
 /* 03 — SUSTAINABILITY / CERTIFICATIONS */
 .gg-home-page .gg-certs-band {
@@ -2978,5 +3427,67 @@
   .gg-home-page .gg-instagram-group[aria-hidden="true"],
   .gg-home-page .gg-instagram-motion-toggle {
     display: none;
+  }
+}
+
+/* Image-first collection gallery, scoped to the homepage category section. */
+.gg-home-page .gg-home-collection {
+  background: #fff;
+}
+
+.gg-home-page .gg-home-collection::before {
+  display: none;
+}
+
+.gg-home-page .gg-home-collection > .gg-container {
+  width: min(calc(100% - 40px), 1800px);
+  max-width: 1800px;
+}
+
+.gg-home-page .gg-home-category-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(0.65rem, 1.4vw, 1.5rem);
+  width: 100%;
+  margin-top: clamp(2rem, 3vw, 2.8rem);
+}
+
+.gg-home-page .gg-home-category-tile {
+  display: block;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #fff;
+}
+
+.gg-home-page .gg-home-category-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 350ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gg-home-page .gg-home-category-tile:hover img {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 1100px) {
+  .gg-home-page .gg-home-category-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .gg-home-page .gg-home-category-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gg-home-page .gg-home-category-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
