@@ -104,21 +104,33 @@ export const valuesData = {
 export const dyesData = {
   eyebrow: "Non-Toxic Coloration",
   title: "Natural, Vegetable-Based & Azo-Free Dyes",
-  lead: "Conventional textile dyeing is one of the largest sources of industrial freshwater pollution globally. At greatergood, every colour begins with skin safety and clean water stewardship.",
+  lead: "Colour shapes a fabric’s finish, feel and environmental profile. We consider dye chemistry alongside the fibre, with botanical, low-impact AZO-free and undyed options in our palette.",
+  heroNote: "Botanical tones, considered chemistry and the beauty of natural colour variation.",
+  commitments: {
+    eyebrow: "Colour, considered",
+    title: "A thoughtful approach from fibre to finish.",
+    lead: "The right colour choice depends on the material, the shade and how the finished piece will be used. Our approach keeps those decisions connected.",
+  },
   pillars: [
     {
-      title: "100% AZO-Free Certification",
-      body: "We strictly ban synthetic AZO dyes that can cleave into harmful aromatic amines. Every dye house we partner with adheres to GOTS and EU REACH restricted substance lists.",
+      title: "AZO-free dye choices",
+      body: "We exclude AZO colorants, with restricted-substance requirements informing how we assess dye options.",
     },
     {
-      title: "Botanical & Vegetable Dye Baths",
-      body: "Across our artisanal capsules, pigments are extracted from natural indigo leaves, madder root, pomegranate rind, turmeric, myrobalan, and iron mordants.",
+      title: "Botanical colour",
+      body: "Our botanical palette draws on indigo, madder root, pomegranate, turmeric and myrobalan for considered, earthy tones.",
     },
     {
-      title: "Closed-Loop Water & Low-Temperature Baths",
-      body: "Using low-impact reactive and natural dyes cuts water heating energy, eliminates heavy metal runoff, and preserves the breathability of plant fibres.",
+      title: "Lower-impact alternatives",
+      body: "For shades beyond the botanical palette, we also use low-impact AZO-free reactive dyes. Where fabric and colour allow, lower-temperature processes can reduce heating demand.",
     },
   ],
+  palette: {
+    eyebrow: "A botanical colour library",
+    title: "Earthy shades, rooted in nature.",
+    lead: "Explore a selection of signature tones and the materials or dye sources behind them.",
+    referenceLabel: "Colour reference",
+  },
   swatches: [
     {
       name: "Botanical Garden",
@@ -149,6 +161,44 @@ export const dyesData = {
       note: "Soft muted botanical sage applied in small-batch cold dye baths.",
     },
   ],
+  methods: {
+    eyebrow: "More than one way to colour cloth",
+    title: "The colour route follows the material.",
+    lead: "Natural dyes, low-impact alternatives and undyed cloth each have a place in a considered collection.",
+    items: [
+      {
+        title: "Botanical dyes",
+        body: "Indigo, madder root, turmeric, pomegranate and myrobalan bring depth and variation to the palette.",
+      },
+      {
+        title: "Low-impact AZO-free dyes",
+        body: "When a particular shade calls for another route, low-impact AZO-free reactive dyes offer additional colour possibilities.",
+      },
+      {
+        title: "Naturally undyed",
+        body: "Raw Kala cotton and scoured hemp can keep their natural ecru tone, without added pigment.",
+      },
+    ],
+    variationNote:
+      "Plant-dyed and handloom textiles can show subtle shade differences from one piece or batch to another. These variations are part of the character of natural materials.",
+  },
+  care: {
+    eyebrow: "Keep colour in rotation",
+    title: "A little care goes a long way.",
+    lead: "Gentle washing helps preserve the colour and feel of your garment, and supports a wardrobe made to be worn longer.",
+    tips: [
+      "Hand wash cold or choose a gentle, delicate cycle.",
+      "Use a pH-neutral plant-based detergent.",
+      "Dry flat in the shade to help preserve colour.",
+    ],
+  },
+  closing: {
+    eyebrow: "For thoughtful collections",
+    title: "Planning a colour story for your next collection?",
+    body: "Explore our fabric library or talk with us about material and dye options for your private-label brief.",
+    fabricsLabel: "Explore fabrics",
+    contactLabel: "Discuss a private-label brief",
+  },
 };
 
 export const impactData = {

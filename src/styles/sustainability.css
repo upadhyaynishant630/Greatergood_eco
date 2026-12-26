@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Sustainability, About Us, Fabrics, Dyes, Impact & Ethical Pages CSS
-   Inspired by about us/image1.jpg (tree sketch), image2.jpg (editorial strips),
-   inspiration photos/image3.jpg (WHO WE ARE split frame)
-   ========================================================================== */
-
 .gg-editorial-hero {
   background: var(--gg-cream);
   border-bottom: 1px solid var(--gg-border);
@@ -378,7 +372,7 @@
 
 .gg-fabric-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-editorial);
+  box-shadow: var(--shadow-editorial, var(--shadow-lift));
 }
 
 .gg-fabric-card-img {
@@ -458,13 +452,485 @@
 .gg-dye-card {
   background: var(--gg-cream-soft);
   border: 1px solid var(--gg-border);
-  padding: 1.25rem;
+  padding: 1.15rem;
+  min-width: 0;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 220ms var(--ease-editorial),
+    box-shadow 220ms var(--ease-editorial);
 }
 
 .gg-dye-swatch-block {
-  height: 120px;
+  height: 170px;
   border: 1px solid var(--gg-border);
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  background-color: var(--gg-cream-deep);
+  border-radius: 2px;
+}
+
+.gg-dyes-hero {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(189, 102, 88, 0.08), transparent 36%),
+    var(--gg-cream);
+  text-align: left;
+}
+
+.gg-dyes-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.gg-dyes-hero-copy {
+  max-width: 650px;
+}
+
+.gg-dyes-hero .gg-display-title {
+  max-width: 13ch;
+  margin: 0.65rem 0 0;
+  color: var(--gg-garden);
+}
+
+.gg-dyes-hero .gg-serif-body {
+  max-width: 58ch;
+  margin: 1.15rem 0 1.5rem;
+  color: var(--gg-muted);
+}
+
+.gg-dyes-hero-note {
+  margin: 1rem 0 0;
+  color: var(--gg-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.035em;
+}
+
+.gg-dyes-hero-art {
+  position: relative;
+  display: flex;
+  min-height: clamp(300px, 38vw, 455px);
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border: 1px solid rgba(241, 239, 231, 0.26);
+  border-radius: 4px 96px 4px 4px;
+  background:
+    radial-gradient(ellipse at 70% 24%, rgba(215, 177, 141, 0.22), transparent 35%),
+    linear-gradient(145deg, #244a3b, #14362c 72%);
+  box-shadow: var(--shadow-lift);
+  isolation: isolate;
+}
+
+.gg-dyes-hero-art::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(241, 239, 231, 0.17);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.gg-dyes-art-label,
+.gg-dyes-art-caption {
+  color: rgba(241, 239, 231, 0.82);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.gg-dyes-art-caption {
+  align-self: flex-end;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.gg-dyes-art-orbit {
+  position: relative;
+  width: min(100%, 17rem);
+  aspect-ratio: 1;
+  align-self: center;
+  border: 1px solid rgba(241, 239, 231, 0.2);
+  border-radius: 50%;
+}
+
+.gg-dyes-art-orbit::before,
+.gg-dyes-art-orbit::after {
+  position: absolute;
+  border: 1px solid rgba(241, 239, 231, 0.14);
+  border-radius: 50%;
+  content: "";
+  inset: 12%;
+}
+
+.gg-dyes-art-orbit::after {
+  inset: 25%;
+}
+
+.gg-dyes-art-swatch {
+  position: absolute;
+  width: 31%;
+  aspect-ratio: 1;
+  border: 5px solid rgba(241, 239, 231, 0.82);
+  border-radius: 48% 52% 57% 43%;
+  box-shadow: 0 12px 28px rgba(7, 27, 21, 0.24);
+}
+
+.gg-dyes-art-swatch:nth-child(1) {
+  top: 4%;
+  left: 34%;
+}
+
+.gg-dyes-art-swatch:nth-child(2) {
+  top: 34%;
+  right: 1%;
+  width: 25%;
+}
+
+.gg-dyes-art-swatch:nth-child(3) {
+  bottom: 3%;
+  left: 30%;
+  width: 35%;
+}
+
+.gg-dyes-art-swatch:nth-child(4) {
+  bottom: 27%;
+  left: 1%;
+  width: 24%;
+}
+
+.gg-dyes-commitments {
+  background: var(--gg-cream);
+}
+
+.gg-dyes-section-heading {
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.gg-dyes-section-heading .gg-section-title {
+  margin: 0.55rem 0 0;
+  color: var(--gg-garden);
+}
+
+.gg-dyes-section-heading .gg-serif-body {
+  margin: 0.8rem auto 0;
+  color: var(--gg-muted);
+}
+
+.gg-dyes-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.gg-dyes-pillar-card {
+  min-width: 0;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  border: 1px solid var(--gg-border);
+  background: var(--gg-cream-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.gg-dyes-pillar-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.gg-dyes-pillar-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(189, 102, 88, 0.28);
+  border-radius: 50%;
+  color: var(--gg-tomato);
+}
+
+.gg-dyes-pillar-number,
+.gg-dyes-method-number {
+  color: var(--gg-tomato);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.gg-dyes-pillar-card h3,
+.gg-dyes-method-card h3 {
+  margin: 0;
+  color: var(--gg-garden);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.gg-dyes-pillar-card p,
+.gg-dyes-method-card p {
+  margin: 0.65rem 0 0;
+  color: var(--gg-muted);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.gg-dyes-palette-section {
+  background: var(--gg-cream-soft);
+}
+
+.gg-dye-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+}
+
+.gg-dye-reference {
+  color: var(--gg-tomato);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.gg-dye-card h3 {
+  margin: 0.35rem 0 0;
+  color: var(--gg-garden);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.gg-dye-source {
+  margin: 0.5rem 0 0;
+  color: var(--gg-ink);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.gg-dye-note {
+  margin: 0.5rem 0 0;
+  color: var(--gg-muted);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.gg-dyes-methods {
+  background: var(--gg-cream);
+}
+
+.gg-dyes-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--gg-border);
+}
+
+.gg-dyes-method-card {
+  min-width: 0;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.gg-dyes-method-card + .gg-dyes-method-card {
+  border-left: 1px solid var(--gg-border);
+}
+
+.gg-dyes-method-card h3 {
+  margin-top: 1.1rem;
+}
+
+.gg-dyes-variation-note {
+  max-width: 850px;
+  margin: 1.5rem auto 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--gg-tomato);
+  color: var(--gg-muted);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin-left: 0px;
+}
+
+.gg-dyes-care-section {
+  background: var(--gg-cream-soft);
+}
+
+.gg-dyes-care-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.gg-dyes-care-copy .gg-section-title {
+  margin: 0.55rem 0 0;
+  color: var(--gg-garden);
+}
+
+.gg-dyes-care-copy .gg-serif-body {
+  margin: 0.85rem 0 0;
+  color: var(--gg-muted);
+}
+
+.gg-dyes-care-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--gg-border);
+  list-style: none;
+}
+
+.gg-dyes-care-list li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--gg-border);
+  color: var(--gg-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.gg-dyes-care-list li span {
+  color: var(--gg-tomato);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.gg-dyes-closing.surface-dark {
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(189, 102, 88, 0.18), transparent 36%),
+    var(--gg-garden);
+}
+
+.gg-dyes-closing-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.gg-dyes-closing .gg-section-title {
+  max-width: 18ch;
+  margin: 0.55rem 0 0;
+  color: var(--gg-cream);
+}
+
+.gg-dyes-closing .gg-serif-body {
+  max-width: 60ch;
+  margin: 0.8rem 0 0;
+  color: rgba(241, 239, 231, 0.82);
+}
+
+.gg-dyes-closing-actions {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.gg-dyes-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gg-cream);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.gg-dyes-text-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .gg-dyes-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gg-dyes-hero-copy {
+    max-width: 720px;
+  }
+
+  .gg-dyes-hero-art {
+    min-height: 330px;
+  }
+
+  .gg-dyes-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gg-dyes-method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gg-dyes-method-card + .gg-dyes-method-card {
+    border-top: 1px solid var(--gg-border);
+    border-left: 0;
+  }
+
+  .gg-dyes-care-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .gg-dyes-closing-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gg-dyes-closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .gg-dyes-hero {
+    padding-block: 3rem;
+  }
+
+  .gg-dyes-hero-art {
+    min-height: 290px;
+    border-top-right-radius: 64px;
+  }
+
+  .gg-dyes-art-orbit {
+    width: min(80%, 15rem);
+  }
+
+  .gg-dye-swatch-block {
+    height: 155px;
+  }
+
+  .gg-dyes-pillar-card,
+  .gg-dyes-method-card {
+    padding: 1.25rem;
+  }
 }
 
 /* Impact Comparison Table */
@@ -494,4 +960,182 @@
   text-transform: uppercase;
   background: var(--gg-garden);
   color: var(--gg-cream);
+}
+
+/* =========================================================
+   DYES PAGE: visual polish
+   Every rule is scoped to
+   .gg-dyes-page, so other pages are not affected.
+   ========================================================= */
+
+.gg-dyes-page { overflow-x: clip; }
+.gg-dyes-page *,
+.gg-dyes-page *::before,
+.gg-dyes-page *::after { box-sizing: border-box; }
+
+/* Even vertical rhythm */
+.gg-dyes-page .gg-section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.gg-dyes-page .gg-section [id] { scroll-margin-top: 6rem; }
+
+.gg-dyes-page :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; }
+.gg-dyes-page p { text-wrap: pretty; }
+
+/* ---------- Hero ---------- */
+.gg-dyes-page .gg-dyes-hero {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(189, 102, 88, 0.13), transparent 40%),
+    radial-gradient(ellipse at 92% 96%, rgba(36, 74, 59, 0.09), transparent 42%),
+    var(--gg-cream);
+}
+.gg-dyes-page .gg-dyes-hero-copy { min-width: 0; }
+.gg-dyes-page .gg-dyes-hero .gg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.gg-dyes-page .gg-dyes-hero .gg-eyebrow::before {
+  width: 2.25rem;
+  height: 1px;
+  flex: none;
+  background: var(--gg-tomato);
+  content: "";
+}
+.gg-dyes-page .gg-dyes-hero .gg-display-title { line-height: 1.05; }
+.gg-dyes-page .gg-dyes-hero .gg-btn { gap: 0.6rem; }
+.gg-dyes-page .gg-dyes-hero .gg-btn svg { transition: transform 220ms var(--ease-editorial); }
+.gg-dyes-page .gg-dyes-hero .gg-btn:hover svg { transform: translateX(4px); }
+
+.gg-dyes-page .gg-dyes-hero-art {
+  min-width: 0;
+  gap: 1rem;
+  border-radius: 6px 120px 6px 6px;
+  box-shadow: var(--shadow-lift), inset 0 0 0 10px rgba(241, 239, 231, 0.04);
+}
+.gg-dyes-page .gg-dyes-art-swatch { transition: transform 420ms var(--ease-editorial); }
+.gg-dyes-page .gg-dyes-hero-art:hover .gg-dyes-art-swatch { transform: scale(1.07) rotate(8deg); }
+/* The artwork has four positions; hide extras so they never pile up */
+.gg-dyes-page .gg-dyes-art-swatch:nth-child(n + 5) { display: none; }
+
+/* ---------- Section headings ---------- */
+.gg-dyes-page .gg-dyes-section-heading { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.gg-dyes-page .gg-dyes-section-heading::after {
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin: 1.4rem auto 0;
+  background: var(--gg-tomato);
+  content: "";
+}
+.gg-dyes-page .gg-dyes-section-heading .gg-serif-body { max-width: 60ch; }
+
+/* ---------- Commitment cards ---------- */
+.gg-dyes-page .gg-dyes-pillar-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px 36px 4px 4px;
+  transition: transform 260ms var(--ease-editorial), box-shadow 260ms var(--ease-editorial);
+}
+.gg-dyes-page .gg-dyes-pillar-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gg-tomato), var(--gg-garden));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease-editorial);
+}
+.gg-dyes-page .gg-dyes-pillar-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
+.gg-dyes-page .gg-dyes-pillar-card:hover::before { transform: scaleX(1); }
+.gg-dyes-page .gg-dyes-pillar-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  background: rgba(189, 102, 88, 0.08);
+  transition: background-color 260ms, color 260ms;
+}
+.gg-dyes-page .gg-dyes-pillar-card:hover .gg-dyes-pillar-icon {
+  background: var(--gg-garden);
+  color: var(--gg-cream);
+}
+
+/* ---------- Methods ---------- */
+.gg-dyes-page .gg-dyes-methods { background: var(--gg-cream-soft); }
+.gg-dyes-page .gg-dyes-method-grid {
+  border: 1px solid var(--gg-border);
+  border-radius: 6px;
+  background: var(--gg-cream);
+  box-shadow: var(--shadow-card);
+}
+.gg-dyes-page .gg-dyes-method-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition: background-color 260ms;
+}
+.gg-dyes-page .gg-dyes-method-card:hover { background: rgba(189, 102, 88, 0.05); }
+.gg-dyes-page .gg-dyes-method-number {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(189, 102, 88, 0.35);
+  border-radius: 50%;
+  letter-spacing: 0.04em;
+}
+.gg-dyes-page .gg-dyes-variation-note {
+  padding: 1rem 1.25rem;
+  border-left-width: 3px;
+  border-radius: 0 6px 6px 0;
+  background: rgba(189, 102, 88, 0.07);
+}
+
+/* ---------- Care guide ---------- */
+.gg-dyes-page .gg-dyes-care-section { background: var(--gg-cream); }
+.gg-dyes-page .gg-dyes-care-copy { min-width: 0; }
+.gg-dyes-page .gg-dyes-care-list { gap: 0.75rem; border-top: 0; }
+.gg-dyes-page .gg-dyes-care-list li {
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--gg-border);
+  border-radius: 6px;
+  background: var(--gg-cream-soft);
+  overflow-wrap: anywhere;
+  transition: transform 220ms var(--ease-editorial), border-color 220ms;
+}
+.gg-dyes-page .gg-dyes-care-list li:hover {
+  border-color: rgba(189, 102, 88, 0.5);
+  transform: translateX(4px);
+}
+.gg-dyes-page .gg-dyes-care-list li span {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gg-garden);
+  color: var(--gg-cream);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .gg-dyes-page .gg-dyes-pillar-grid,
+  .gg-dyes-page .gg-dyes-method-grid { max-width: 640px; margin-inline: auto; }
+}
+
+@media (max-width: 520px) {
+  .gg-dyes-page .gg-dyes-hero { padding-block: 3rem; }
+  .gg-dyes-page .gg-section { padding-block: 3rem; }
+  .gg-dyes-page .gg-dyes-hero-art { border-radius: 6px 72px 6px 6px; }
+  .gg-dyes-page .gg-dyes-hero .gg-btn { width: 100%; justify-content: center; }
+  .gg-dyes-page .gg-dyes-method-card { padding: 1.25rem; }
+  .gg-dyes-page .gg-dyes-care-list li { padding: 0.9rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-dyes-page *,
+  .gg-dyes-page *::before { transition: none !important; }
+  .gg-dyes-page :is(.gg-dyes-pillar-card, .gg-dyes-care-list li, .gg-dyes-art-swatch):hover,
+  .gg-dyes-page .gg-dyes-hero-art:hover .gg-dyes-art-swatch { transform: none !important; }
 }
