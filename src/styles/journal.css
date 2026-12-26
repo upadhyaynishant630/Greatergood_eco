@@ -7,6 +7,27 @@
 /* 1. JOURNAL GRID
 --------------------------------------------------------- */
 
+.gg-journal-page {
+  min-width: 0;
+}
+
+.gg-journal-page .gg-journal-hero {
+  padding-block: clamp(2.25rem, 3.6vw, 3.25rem);
+}
+
+.gg-journal-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  padding-inline: 0.25rem;
+}
+
+.gg-journal-page .gg-journal-listing {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
 .gg-journal-grid {
   display: grid;
   width: min(100%, 1280px);
@@ -238,6 +259,20 @@
 --------------------------------------------------------- */
 
 @media (max-width: 560px) {
+
+  .gg-journal-page .gg-journal-hero {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .gg-journal-filter-bar {
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+    padding-inline: 0;
+  }
+
+  .gg-journal-page .gg-journal-listing {
+    padding-block: 2.25rem 3rem;
+  }
 
   .gg-journal-grid {
     width: 100%;

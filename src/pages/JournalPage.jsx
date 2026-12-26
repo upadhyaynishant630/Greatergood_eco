@@ -17,8 +17,8 @@ export function JournalPage() {
   }, [catFilter]);
 
   return (
-    <div className="gg-paper-texture">
-      <section className="gg-editorial-hero">
+    <div className="gg-paper-texture gg-journal-page">
+      <section className="gg-editorial-hero gg-journal-hero">
         <div className="gg-container">
           <span className="gg-eyebrow">Sustainable Fashion Insights</span>
           <h1 className="gg-display-title" style={{ marginTop: "0.55rem" }}>
@@ -36,15 +36,7 @@ export function JournalPage() {
             handloom heritage, and building slow-fashion brands without greenwashing.
           </p>
 
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "0.55rem",
-              marginTop: "2rem",
-            }}
-          >
+          <div className="gg-journal-filter-bar">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -60,7 +52,7 @@ export function JournalPage() {
         </div>
       </section>
 
-      <section className="gg-section">
+      <section className="gg-section gg-journal-listing">
         <div className="gg-container">
           <div className="gg-journal-grid">
             {filtered.map((post) => (
