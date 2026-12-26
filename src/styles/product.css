@@ -409,3 +409,143 @@
   justify-content: space-between;
   gap: 1.5rem;
 }
+
+/* ==========================================================================
+   DESIGN + MOTION LAYER (additive)
+   Nothing above this line was edited. Delete from here down to undo.
+   ========================================================================== */
+
+/* ---------- Surfaces and depth ---------- */
+.gg-pdp-stage,
+.gg-pdp-thumb-btn { border-radius: 6px; }
+
+.gg-pdp-stage { box-shadow: 0 18px 44px rgba(38, 34, 29, 0.1); }
+
+.gg-pdp-arrow {
+  z-index: 1;
+  box-shadow: 0 6px 16px rgba(38, 34, 29, 0.16);
+}
+
+.gg-pdp-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 0.8rem;
+  background: var(--gg-tomato);
+}
+
+.gg-pdp-moq { border: 1px solid var(--gg-border); }
+
+.gg-pdp-size-btn,
+.gg-pdp-trust-row,
+.gg-pdp-benefit-card,
+.gg-pie-card,
+.gg-pdp-impact-section,
+.gg-pdp-fabric-redirect { border-radius: 6px; }
+
+.gg-pdp-trust-item + .gg-pdp-trust-item { border-left: 1px solid var(--gg-border); }
+
+.gg-pdp-impact-section {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.11), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(0, 0, 0, 0.18), transparent 50%);
+  box-shadow: 0 24px 50px rgba(38, 34, 29, 0.14);
+}
+
+.gg-pdp-benefit-card {
+  border-top: 3px solid var(--gg-tomato);
+  box-shadow: 0 6px 18px rgba(38, 34, 29, 0.05);
+}
+
+.gg-pdp-fabric-redirect {
+  background-image:
+    radial-gradient(circle at 92% 50%, rgba(255, 255, 255, 0.16) 0 90px, transparent 91px),
+    radial-gradient(circle at 92% 50%, rgba(255, 255, 255, 0.08) 0 160px, transparent 161px),
+    linear-gradient(120deg, transparent 40%, rgba(0, 0, 0, 0.14));
+}
+
+/* ---------- Keyboard focus ---------- */
+.gg-pdp-thumb-btn:focus-visible,
+.gg-pdp-arrow:focus-visible,
+.gg-pdp-swatch-btn:focus-visible,
+.gg-pdp-size-btn:focus-visible,
+.gg-accordion-trigger:focus-visible {
+  outline: 2px solid var(--gg-tomato);
+  outline-offset: 3px;
+}
+
+/* ---------- Motion (only if the visitor has not asked for less) ---------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  /* Transitions */
+  .gg-pdp-stage img { transform-origin: 50% 20%; transition: scale 600ms ease; }
+  .gg-pdp-thumb-btn { transition: opacity 200ms ease, border-color 200ms ease, translate 200ms ease; }
+  .gg-pdp-arrow { transition: background-color 200ms ease, color 200ms ease, scale 200ms ease; }
+  .gg-pdp-swatch-btn { transition: border-color 200ms ease, scale 200ms ease; }
+  .gg-pdp-size-btn { transition: all 180ms ease; }
+  .gg-pdp-benefit-card,
+  .gg-pie-card { transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; }
+  .gg-spec-row { transition: background-color 200ms ease, padding 200ms ease; }
+  .gg-accordion-trigger { transition: color 200ms ease, padding 200ms ease; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gg-pdp-stage:hover img { scale: 1.06; }
+    .gg-pdp-thumb-btn:hover { translate: 0 -2px; }
+    .gg-pdp-arrow:hover { scale: 1.1; }
+    .gg-pdp-swatch-btn:hover { scale: 1.14; }
+    .gg-pdp-size-btn:hover { translate: 0 -2px; border-color: var(--gg-garden); }
+    .gg-pdp-benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(38, 34, 29, 0.12);
+    }
+    .gg-pie-card:hover { transform: translateY(-5px); background-color: rgba(241, 239, 231, 0.11); }
+    .gg-spec-row:hover { padding-inline: 0.6rem; background-color: var(--gg-cream-deep); }
+    .gg-accordion-trigger:hover { color: var(--gg-tomato); padding-left: 0.35rem; }
+  }
+
+  /* Page-load entrance */
+  .gg-pdp-gallery,
+  .gg-pdp-sku,
+  .gg-pdp-title,
+  .gg-pdp-fabric-sub,
+  .gg-pdp-wholesale-terms,
+  .gg-pdp-trust-row,
+  .gg-pdp-main .gg-accordion {
+    animation: gg-pdp-rise 600ms cubic-bezier(0.2, 0.65, 0.3, 1) backwards;
+  }
+  .gg-pdp-title { animation-delay: 80ms; }
+  .gg-pdp-fabric-sub { animation-delay: 140ms; }
+  .gg-pdp-wholesale-terms { animation-delay: 200ms; }
+  .gg-pdp-trust-row { animation-delay: 260ms; }
+  .gg-pdp-main .gg-accordion { animation-delay: 320ms; }
+
+  /* Accordion content eases in when it opens */
+  .gg-accordion-body { animation: gg-pdp-drop 280ms ease both; }
+
+  /* Sections below the product appear as you scroll to them */
+  @supports (animation-timeline: view()) {
+    .gg-pdp-details-split,
+    .gg-pdp-impact-section,
+    .gg-pie-card,
+    .gg-pdp-benefit-card,
+    .gg-pdp-fabric-redirect {
+      animation-name: gg-pdp-rise;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  @keyframes gg-pdp-rise {
+    from { opacity: 0; translate: 0 24px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes gg-pdp-drop {
+    from { opacity: 0; translate: 0 -8px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+}

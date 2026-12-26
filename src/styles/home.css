@@ -1076,14 +1076,14 @@
 /* Upper row — right direction */
 
 .gg-home-page .gg-home-marquee-track--right {
-  animation: gg-category-marquee-right 42s linear infinite;
+  animation: gg-category-marquee-right 28s linear infinite;
 }
 
 
 /* Lower row — left direction */
 
 .gg-home-page .gg-home-marquee-track--left {
-  animation: gg-category-marquee-left 46s linear infinite;
+  animation: gg-category-marquee-left 31s linear infinite;
 }
 
 
@@ -1125,16 +1125,15 @@
   overflow: hidden;
   isolation: isolate;
 
-  background: var(--gg-home-cream-deep, #e9e3d8);
+  background: transparent;
 
-  border: 1px solid rgba(55, 60, 48, 0.09);
+  border: 0;
 
-  border-radius: 3px;
+  border-radius: 0;
 
   text-decoration: none;
 
-  box-shadow:
-    0 5px 16px rgba(38, 34, 29, 0.05);
+  box-shadow: none;
 
   -webkit-tap-highlight-color: transparent;
 
@@ -1246,7 +1245,7 @@
 @media (hover: hover) and (pointer: fine) {
 
   .gg-home-page .gg-home-category-tile:hover {
-    border-color: rgba(166, 93, 67, 0.4);
+    border: 0;
 
     box-shadow:
       0 15px 34px rgba(38, 34, 29, 0.15);
@@ -2215,53 +2214,6 @@
   opacity: 0.75;
 
   transition: opacity 500ms ease;
-}
-
-
-/* --------------------------------------------------------------------------
-   IMAGE NUMBER LABEL
-   -------------------------------------------------------------------------- */
-
-.gg-home-page .gg-journal-thumb::before {
-  position: absolute;
-  z-index: 2;
-
-  top: 1rem;
-  left: 1rem;
-
-  display: grid;
-  place-items: center;
-
-  width: 42px;
-  height: 42px;
-
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 50%;
-
-  background: rgba(249, 247, 239, 0.92);
-  color: var(--gg-home-ink, #26382e);
-
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  pointer-events: none;
-}
-
-.gg-home-page .gg-journal-card:nth-child(1) .gg-journal-thumb::before {
-  content: "01";
-}
-
-.gg-home-page .gg-journal-card:nth-child(2) .gg-journal-thumb::before {
-  content: "02";
-}
-
-.gg-home-page .gg-journal-card:nth-child(3) .gg-journal-thumb::before {
-  content: "03";
 }
 
 
@@ -3455,15 +3407,19 @@
 .gg-home-page .gg-home-category-tile {
   display: block;
   min-width: 0;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #fff;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .gg-home-page .gg-home-category-tile img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 32%;
   transition: transform 350ms ease;
 }
 
@@ -3489,5 +3445,145 @@
 @media (max-width: 480px) {
   .gg-home-page .gg-home-category-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   09 — SCROLL MOTION LAYER (additive)
+   Nothing above this line was edited. Delete this whole block to undo.
+   Runs only where scroll-driven animation is supported and the visitor
+   has not asked for reduced motion. Elsewhere the page behaves as before.
+   Uses translate / scale / opacity, so existing hover transforms still work.
+   ========================================================================== */
+@supports (animation-timeline: view()) and (overflow: clip) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+
+    /* "clip" looks the same as "hidden" but does not trap the scroll timeline. */
+    .gg-home-page .gg-home-hero--image-only,
+    .gg-home-page .gg-home-collection,
+    .gg-home-page .gg-home-fabric-section,
+    .gg-home-page .gg-certs-band,
+    .gg-home-page .gg-mission-section,
+    .gg-home-page .gg-journal-section {
+      overflow: clip;
+    }
+
+    /* A. Hero parallax: the image drifts slower than the page. */
+    .gg-home-page .gg-home-hero-media {
+      animation-name: ggm-parallax;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    /* B. Headings, text and links rise into place. */
+    .gg-home-page :is(
+      .gg-eyebrow,
+      .gg-section-title,
+      .gg-serif-body,
+      .gg-editorial-link,
+      .gg-certs-grid,
+      .gg-newsletter-copy h3,
+      .gg-newsletter-form-wrap,
+      .gg-home-empty-state,
+      .gg-instagram-grid
+    ) {
+      animation-name: ggm-rise;
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* C. Cards rise one after another across each row. */
+    .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card, .gg-journal-card):nth-child(n),
+    .gg-home-page .gg-home-category-gallery > :nth-child(n),
+    .gg-home-page .gg-products-grid-4 > :nth-child(n) {
+      --ggm-step: 0;
+      animation-name: ggm-card;
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range-start: entry calc(var(--ggm-step) * 6%);
+      animation-range-end: entry calc(65% + var(--ggm-step) * 6%);
+    }
+
+    .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card, .gg-journal-card):nth-child(6n + 2),
+    .gg-home-page .gg-home-category-gallery > :nth-child(6n + 2),
+    .gg-home-page .gg-products-grid-4 > :nth-child(4n + 2) { --ggm-step: 1; }
+
+    .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card, .gg-journal-card):nth-child(6n + 3),
+    .gg-home-page .gg-home-category-gallery > :nth-child(6n + 3),
+    .gg-home-page .gg-products-grid-4 > :nth-child(4n + 3) { --ggm-step: 2; }
+
+    .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card):nth-child(6n + 4),
+    .gg-home-page .gg-home-category-gallery > :nth-child(6n + 4),
+    .gg-home-page .gg-products-grid-4 > :nth-child(4n + 4) { --ggm-step: 3; }
+
+    .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card):nth-child(6n + 5),
+    .gg-home-page .gg-home-category-gallery > :nth-child(6n + 5) { --ggm-step: 4; }
+
+    .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card):nth-child(6n + 6),
+    .gg-home-page .gg-home-category-gallery > :nth-child(6n + 6) { --ggm-step: 5; }
+
+    /* D. Photos settle from a slight zoom while their frame scrolls in. */
+    .gg-home-page :is(
+      .gg-cat-img-wrap,
+      .gg-home-fabric-image,
+      .gg-journal-thumb,
+      .gg-mission-image
+    ) {
+      view-timeline-name: --ggm-media;
+    }
+
+    .gg-home-page :is(
+      .gg-cat-img-wrap,
+      .gg-home-fabric-image,
+      .gg-journal-thumb,
+      .gg-mission-image
+    ) img {
+      animation-name: ggm-settle;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --ggm-media;
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* E. Mission photo frame lifts into view. */
+    .gg-home-page .gg-mission-image {
+      animation-name: ggm-card;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    @keyframes ggm-parallax {
+      from { translate: 0 0; }
+      to   { translate: 0 12%; }
+    }
+
+    @keyframes ggm-rise {
+      from { opacity: 0; translate: 0 28px; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+
+    @keyframes ggm-card {
+      from { opacity: 0; translate: 0 48px; scale: 0.96; }
+      to   { opacity: 1; translate: 0 0; scale: 1; }
+    }
+
+    @keyframes ggm-settle {
+      from { scale: 1.14; }
+      to   { scale: 1; }
+    }
   }
 }

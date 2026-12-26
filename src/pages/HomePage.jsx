@@ -66,14 +66,12 @@ for (let productIndex = 0; homeCategoryProducts.length < 12; productIndex += 1) 
  * Repeating items within each group prevents an empty gap on wide screens
  * when the product catalogue contains only a few category images.
  */
-const buildCategoryMarqueeItems = (items, minimumItems = 8) => {
+const buildCategoryMarqueeItems = (items) => {
   if (!Array.isArray(items) || items.length === 0) return [];
 
-  const itemCount = Math.max(items.length, minimumItems);
-
-  return Array.from(
-    { length: itemCount },
-    (_, index) => items[index % items.length],
+  return items.filter(
+    (product, index, allItems) =>
+      allItems.findIndex((item) => item?.slug === product?.slug) === index,
   );
 };
 
