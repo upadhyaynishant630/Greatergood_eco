@@ -1,8 +1,4 @@
-/* ==========================================================================
-   GREATERGOOD — HOMEPAGE EDITORIAL REDESIGN
-   Replace the previous homepage-only CSS with this file.
-   All selectors are scoped to .gg-home-page to avoid changing inner pages.
-   ========================================================================== */
+
 
 .gg-home-page {
   --gg-home-ink: #2b2924;
@@ -990,514 +986,7 @@
   }
 }
 
-/* ==========================================================================
-   GREATERGOOD ECO — TWO ROW INFINITE CATEGORY MARQUEE
-   Top: Right direction
-   Bottom: Left direction
-   ========================================================================== */
-
-
-/* ==========================================================================
-   01. MAIN MARQUEE WRAPPER
-   ========================================================================== */
-
-.gg-home-page .gg-home-category-marquee {
-  --gg-marquee-gap: clamp(0.8rem, 1.5vw, 1.4rem);
-  --gg-marquee-card-width: clamp(220px, 24vw, 340px);
-
-  position: relative;
-
-  display: grid;
-  gap: clamp(0.85rem, 1.5vw, 1.4rem);
-
-  width: 100%;
-
-  margin-top: clamp(2rem, 3.5vw, 3.2rem);
-
-  isolation: isolate;
-}
-
-
-/* ==========================================================================
-   02. MARQUEE ROW
-   ========================================================================== */
-
-.gg-home-page .gg-home-marquee-row {
-  position: relative;
-
-  display: block;
-
-  width: 100%;
-  overflow: hidden;
-
-  isolation: isolate;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 4%,
-    #000 96%,
-    transparent 100%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 4%,
-    #000 96%,
-    transparent 100%
-  );
-}
-
-
-/* ==========================================================================
-   03. MOVING TRACK
-   ========================================================================== */
-
-.gg-home-page .gg-home-marquee-track {
-  display: flex;
-
-  width: max-content;
-  max-width: none;
-
-  flex-wrap: nowrap;
-  align-items: stretch;
-
-  gap: 0;
-
-  will-change: transform;
-
-  transform: translate3d(0, 0, 0);
-
-  backface-visibility: hidden;
-}
-
-
-/* Upper row — right direction */
-
-.gg-home-page .gg-home-marquee-track--right {
-  animation: gg-category-marquee-right 28s linear infinite;
-}
-
-
-/* Lower row — left direction */
-
-.gg-home-page .gg-home-marquee-track--left {
-  animation: gg-category-marquee-left 31s linear infinite;
-}
-
-
-/* ==========================================================================
-   04. ORIGINAL + DUPLICATE GROUP
-   ========================================================================== */
-
-.gg-home-page .gg-home-marquee-group {
-  display: flex;
-
-  flex: 0 0 auto;
-
-  flex-wrap: nowrap;
-  align-items: stretch;
-
-  gap: var(--gg-marquee-gap);
-
-  width: max-content;
-
-  padding-right: var(--gg-marquee-gap);
-}
-
-
-/* ==========================================================================
-   05. CATEGORY IMAGE TILE
-   ========================================================================== */
-
-.gg-home-page .gg-home-category-tile {
-  position: relative;
-
-  display: block;
-
-  flex: 0 0 var(--gg-marquee-card-width);
-
-  width: var(--gg-marquee-card-width);
-
-  aspect-ratio: 4 / 5;
-
-  overflow: hidden;
-  isolation: isolate;
-
-  background: transparent;
-
-  border: 0;
-
-  border-radius: 0;
-
-  text-decoration: none;
-
-  box-shadow: none;
-
-  -webkit-tap-highlight-color: transparent;
-
-  transition:
-    border-color 350ms ease,
-    box-shadow 350ms ease,
-    transform 350ms ease;
-}
-
-
-/* ==========================================================================
-   06. IMAGE STYLING
-   ========================================================================== */
-
-.gg-home-page .gg-home-category-tile img {
-  position: relative;
-  z-index: 0;
-
-  display: block;
-
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-
-  object-fit: cover;
-  object-position: center 32%;
-
-  transform: scale(1);
-
-  will-change: transform;
-
-  transition:
-    transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 500ms ease;
-}
-
-
-/* ==========================================================================
-   07. IMAGE OVERLAY
-   ========================================================================== */
-
-.gg-home-page .gg-home-category-tile::after {
-  content: "";
-
-  position: absolute;
-  z-index: 1;
-
-  inset: 0;
-
-  pointer-events: none;
-
-  background: linear-gradient(
-    180deg,
-    rgba(25, 35, 27, 0.02) 0%,
-    transparent 48%,
-    rgba(25, 35, 27, 0.2) 100%
-  );
-
-  opacity: 0.72;
-
-  transition: opacity 350ms ease;
-}
-
-
-/* ==========================================================================
-   08. IMAGE ARROW
-   ========================================================================== */
-
-.gg-home-page .gg-home-category-tile-arrow {
-  position: absolute;
-  z-index: 2;
-
-  right: 0.9rem;
-  bottom: 0.9rem;
-
-  display: grid;
-  place-items: center;
-
-  width: 40px;
-  height: 40px;
-
-  color: var(--gg-home-ink, #29382e);
-
-  background: rgba(248, 247, 240, 0.93);
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
-
-  border-radius: 50%;
-
-  font-size: 1.1rem;
-  font-weight: 500;
-
-  opacity: 0;
-
-  transform: translateY(8px) rotate(-35deg);
-
-  transition:
-    opacity 300ms ease,
-    transform 350ms ease,
-    color 300ms ease,
-    background-color 300ms ease;
-}
-
-
-/* ==========================================================================
-   09. CATEGORY HOVER EFFECTS
-   ========================================================================== */
-
-@media (hover: hover) and (pointer: fine) {
-
-  .gg-home-page .gg-home-category-tile:hover {
-    border: 0;
-
-    box-shadow:
-      0 15px 34px rgba(38, 34, 29, 0.15);
-  }
-
-  .gg-home-page .gg-home-category-tile:hover img {
-    transform: scale(1.065);
-
-    filter: saturate(1.07);
-  }
-
-  .gg-home-page .gg-home-category-tile:hover::after {
-    opacity: 1;
-  }
-
-  .gg-home-page .gg-home-category-tile:hover
-  .gg-home-category-tile-arrow {
-    opacity: 1;
-
-    transform: translateY(0) rotate(0);
-  }
-
-  .gg-home-page .gg-home-category-tile-arrow:hover {
-    color: white;
-
-    background: var(--gg-home-rust, #a65d43);
-  }
-
-}
-
-
-/* ==========================================================================
-   10. MARQUEE ANIMATION — MOVE RIGHT
-   ========================================================================== */
-
-@keyframes gg-category-marquee-right {
-
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-
-}
-
-
-/* ==========================================================================
-   11. MARQUEE ANIMATION — MOVE LEFT
-   ========================================================================== */
-
-@keyframes gg-category-marquee-left {
-
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-
-}
-
-
-/* ==========================================================================
-   12. PAUSE WHEN USER INTERACTS
-   ========================================================================== */
-
-.gg-home-page .gg-home-marquee-row:hover
-.gg-home-marquee-track,
-
-.gg-home-page .gg-home-marquee-row:focus-within
-.gg-home-marquee-track {
-  animation-play-state: paused;
-}
-
-
-/* ==========================================================================
-   13. ENTRY ANIMATION
-   ========================================================================== */
-
-.gg-home-page .gg-home-marquee-row {
-  animation: gg-category-marquee-reveal 800ms ease both;
-}
-
-.gg-home-page .gg-home-marquee-row--left {
-  animation-delay: 150ms;
-}
-
-@keyframes gg-category-marquee-reveal {
-
-  from {
-    opacity: 0;
-
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0);
-  }
-
-}
-
-
-/* ==========================================================================
-   14. TABLET
-   ========================================================================== */
-
-@media (max-width: 767px) {
-
-  .gg-home-page .gg-home-category-marquee {
-    --gg-marquee-card-width: clamp(210px, 43vw, 290px);
-
-    gap: 0.9rem;
-
-    margin-top: 1.8rem;
-  }
-
-  .gg-home-page .gg-home-category-tile-arrow {
-    width: 36px;
-    height: 36px;
-
-    right: 0.7rem;
-    bottom: 0.7rem;
-
-    opacity: 1;
-
-    transform: none;
-  }
-
-}
-
-
-/* ==========================================================================
-   15. SMALL MOBILE
-   ========================================================================== */
-
-@media (max-width: 480px) {
-
-  .gg-home-page .gg-home-category-marquee {
-    --gg-marquee-card-width: 72vw;
-
-    gap: 0.75rem;
-
-    margin-top: 1.5rem;
-  }
-
-  .gg-home-page .gg-home-category-tile {
-    aspect-ratio: 4 / 5.1;
-  }
-
-  .gg-home-page .gg-home-marquee-track--right {
-    animation-duration: 35s;
-  }
-
-  .gg-home-page .gg-home-marquee-track--left {
-    animation-duration: 39s;
-  }
-
-}
-
-
-/* ==========================================================================
-   16. TOUCH DEVICES
-   ========================================================================== */
-
-@media (hover: none) {
-
-  .gg-home-page .gg-home-category-tile-arrow {
-    opacity: 1;
-
-    visibility: visible;
-
-    transform: none;
-  }
-
-}
-
-
-/* ==========================================================================
-   17. REDUCED MOTION ACCESSIBILITY
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .gg-home-page .gg-home-marquee-row {
-    overflow-x: auto;
-
-    animation: none !important;
-
-    -webkit-mask-image: none;
-    mask-image: none;
-
-    scrollbar-width: thin;
-  }
-
-  .gg-home-page .gg-home-marquee-track,
-  .gg-home-page .gg-home-marquee-track--right,
-  .gg-home-page .gg-home-marquee-track--left {
-    width: max-content;
-
-    animation: none !important;
-
-    transform: none !important;
-  }
-
-  .gg-home-page .gg-home-marquee-group--duplicate {
-    display: none;
-  }
-
-  .gg-home-page .gg-home-category-tile,
-  .gg-home-page .gg-home-category-tile img,
-  .gg-home-page .gg-home-category-tile-arrow {
-    transition: none !important;
-  }
-
-}
-
-/* =========================================================
-   MARQUEE — SLIGHTLY SMALLER IMAGE SIZE
-========================================================= */
-
-/* Desktop */
-.gg-home-page .gg-home-category-marquee {
-  --gg-marquee-card-width: clamp(190px, 20vw, 290px);
-  --gg-marquee-gap: clamp(0.7rem, 1.2vw, 1.1rem);
-}
-
-/* Tablet */
-@media (max-width: 767px) {
-  .gg-home-page .gg-home-category-marquee {
-    --gg-marquee-card-width: clamp(180px, 38vw, 255px);
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  .gg-home-page .gg-home-category-marquee {
-    --gg-marquee-card-width: 64vw;
-    --gg-marquee-gap: 0.7rem;
-  }
-}
-
-/* Very small mobile */
-@media (max-width: 360px) {
-  .gg-home-page .gg-home-category-marquee {
-    --gg-marquee-card-width: 60vw;
-  }
-}
+/* Category marquee styles are consolidated at the end of this file. */
 
 /* 03 — SUSTAINABILITY / CERTIFICATIONS */
 .gg-home-page .gg-certs-band {
@@ -3382,71 +2871,7 @@
   }
 }
 
-/* Image-first collection gallery, scoped to the homepage category section. */
-.gg-home-page .gg-home-collection {
-  background: #fff;
-}
-
-.gg-home-page .gg-home-collection::before {
-  display: none;
-}
-
-.gg-home-page .gg-home-collection > .gg-container {
-  width: min(calc(100% - 40px), 1800px);
-  max-width: 1800px;
-}
-
-.gg-home-page .gg-home-category-gallery {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 3.5rem) clamp(0.65rem, 1.4vw, 1.5rem);
-  width: 100%;
-  margin-top: clamp(2rem, 3vw, 2.8rem);
-}
-
-.gg-home-page .gg-home-category-tile {
-  display: block;
-  min-width: 0;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.gg-home-page .gg-home-category-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-  transition: transform 350ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-home-category-tile:hover img {
-    transform: scale(1.025);
-  }
-}
-
-@media (max-width: 1100px) {
-  .gg-home-page .gg-home-category-gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767px) {
-  .gg-home-page .gg-home-category-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 0.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .gg-home-page .gg-home-category-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+/* Category tile/gallery styling is consolidated below for the single-row marquee. */
 
 /* ==========================================================================
    09 — SCROLL MOTION LAYER (additive)
@@ -3585,5 +3010,909 @@
       from { scale: 1.14; }
       to   { scale: 1; }
     }
+  }
+}
+
+
+/* ==========================================================================
+   GREATERGOOD — SINGLE-ROW SHOP CATEGORY MARQUEE
+   One continuous row | Responsive card sizing | Seamless duplicate loop
+   Works with: .gg-home-category-marquee--single / --single row and track
+   ========================================================================== */
+
+.gg-home-page .gg-home-collection {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.gg-home-page .gg-home-category-marquee--single {
+   --gg-marquee-card-width: clamp(230px, 23vw, 320px);
+  --gg-marquee-gap: clamp(14px, 1.4vw, 20px);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: clamp(1.8rem, 3vw, 2.8rem);
+  padding: 10px 0 18px;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+/* The viewport clips the moving track, preventing page-level overflow. */
+.gg-home-page .gg-home-marquee-row--single {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+}
+
+/* Two equal groups make the -50% loop seamless. */
+.gg-home-page .gg-home-marquee-track--single {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: gg-category-single-row-scroll 42s linear infinite;
+}
+
+.gg-home-page .gg-home-marquee-track--single .gg-home-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--gg-category-card-gap);
+  width: max-content;
+  padding-right: var(--gg-category-card-gap);
+  box-sizing: border-box;
+}
+
+/* The tile is an image-only link; width + aspect-ratio control its footprint. */
+.gg-home-page .gg-home-category-tile {
+  position: relative;
+  display: block;
+  flex: 0 0 var(--gg-category-card-width);
+  width: var(--gg-category-card-width);
+  min-width: 0;
+  max-width: var(--gg-category-card-width);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(57, 48, 39, 0.12);
+  border-radius: 3px;
+  background: var(--gg-home-cream, #ebe5d9);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(38, 34, 29, 0.07);
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.gg-home-page .gg-home-category-tile img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.001);
+  backface-visibility: hidden;
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 450ms ease;
+}
+
+/* Subtle image overlay, kept separate from the actual image. */
+.gg-home-page .gg-home-category-tile::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgba(25, 35, 27, 0.015) 0%,
+    transparent 55%,
+    rgba(25, 35, 27, 0.24) 100%
+  );
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.gg-home-page .gg-home-category-tile-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(248, 247, 240, 0.94);
+  color: var(--gg-home-ink, #2b2924);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 7px, 0) rotate(-25deg);
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease,
+    transform 300ms ease,
+    color 250ms ease,
+    background-color 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gg-home-page .gg-home-category-tile:hover {
+    border-color: rgba(73, 53, 45, 0.28);
+    box-shadow: 0 14px 30px rgba(38, 34, 29, 0.14);
+  }
+
+  .gg-home-page .gg-home-category-tile:hover img {
+    transform: scale(1.055);
+    filter: saturate(1.045) contrast(1.01);
+  }
+
+  .gg-home-page .gg-home-category-tile:hover::after {
+    opacity: 1;
+  }
+
+  .gg-home-page .gg-home-category-tile:hover .gg-home-category-tile-arrow,
+  .gg-home-page .gg-home-category-tile:focus-visible .gg-home-category-tile-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+}
+
+.gg-home-page .gg-home-category-tile:focus-visible {
+  outline: 2px solid var(--gg-home-rust, #96634e);
+  outline-offset: 4px;
+}
+
+@keyframes gg-category-single-row-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Pause for keyboard and pointer interaction. */
+.gg-home-page .gg-home-category-marquee--single:hover .gg-home-marquee-track--single,
+.gg-home-page .gg-home-category-marquee--single:focus-within .gg-home-marquee-track--single {
+  animation-play-state: paused;
+}
+
+/* Tablet and compact laptop. */
+@media (max-width: 1024px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: clamp(142px, 17vw, 180px);
+    --gg-category-card-gap: 12px;
+  }
+
+  .gg-home-page .gg-home-marquee-track--single {
+    animation-duration: 38s;
+  }
+}
+
+/* Phone: keep the row compact and the page itself non-scrollable sideways. */
+@media (max-width: 767px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: clamp(132px, 40vw, 166px);
+    --gg-category-card-gap: 11px;
+    margin-top: 1.6rem;
+    padding-block: 8px 14px;
+  }
+
+  .gg-home-page .gg-home-marquee-track--single {
+    animation-duration: 34s;
+  }
+
+  .gg-home-page .gg-home-category-tile-arrow {
+    right: 8px;
+    bottom: 8px;
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: 128px;
+    --gg-category-card-gap: 9px;
+  }
+}
+
+@media (hover: none) {
+  .gg-home-page .gg-home-category-tile-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Reduced-motion users get a manually scrollable static row. */
+@media (prefers-reduced-motion: reduce) {
+  .gg-home-page .gg-home-category-marquee--single {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .gg-home-page .gg-home-marquee-row--single {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .gg-home-page .gg-home-marquee-track--single {
+    width: max-content;
+    min-width: 0;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .gg-home-page .gg-home-marquee-group--duplicate {
+    display: none !important;
+  }
+
+  .gg-home-page .gg-home-category-tile,
+  .gg-home-page .gg-home-category-tile img,
+  .gg-home-page .gg-home-category-tile::after,
+  .gg-home-page .gg-home-category-tile-arrow {
+    transition: none !important;
+  }
+}
+
+
+
+
+
+/* --------------------------------------------------------------------------
+   01. HOMEPAGE SECTION HEADINGS — REDUCED, MORE BALANCED SCALE
+   -------------------------------------------------------------------------- */
+.gg-home-page .gg-section-title {
+  font-size: clamp(2.05rem, 3.55vw, 3.85rem);
+  line-height: 1.035;
+  letter-spacing: -0.048em;
+}
+
+/* Keep the mission heading aligned with the smaller shared heading scale. */
+.gg-home-page .gg-mission-copy .gg-section-title {
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 3.85vw, 4.15rem);
+  line-height: 1.055;
+  letter-spacing: -0.043em;
+}
+
+/* The certification heading needs a little more width for its long title. */
+.gg-home-page .gg-certs-band .gg-section-title {
+  max-width: 17ch;
+  font-size: clamp(2.15rem, 3.55vw, 3.8rem);
+  line-height: 1.045;
+  letter-spacing: -0.047em;
+}
+
+.gg-home-page .gg-values-header .gg-section-title {
+  font-size: clamp(2.05rem, 3.5vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.gg-home-page .gg-community-heading .gg-section-title {
+  font-size: clamp(2.05rem, 3.5vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.gg-home-page .gg-newsletter-copy h3 {
+  font-size: clamp(1.8rem, 2.75vw, 2.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   02. SHOP BY CATEGORY — INCREASED IMAGE CARD SIZE
+   Maintain 4:5 editorial image shape and seamless single-row marquee.
+   -------------------------------------------------------------------------- */
+
+.gg-home-page .gg-home-category-marquee--single {
+  --gg-category-card-width: clamp(235px, 21vw, 280px);
+  --gg-category-card-gap: clamp(12px, 1.25vw, 18px);
+
+  margin-top: clamp(1.75rem, 2.8vw, 2.55rem);
+  padding-block: 12px 20px;
+}
+
+.gg-home-page .gg-home-category-tile {
+  aspect-ratio: 4 / 5.05;
+  border-radius: 4px;
+  box-shadow: 0 9px 24px rgba(38, 34, 29, 0.085);
+}
+
+.gg-home-page .gg-home-category-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+/* Laptop and tablet */
+@media (max-width: 1024px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: clamp(175px, 23vw, 225px);
+    --gg-category-card-gap: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: clamp(165px, 46vw, 195px);
+    --gg-category-card-gap: 12px;
+
+    margin-top: 1.45rem;
+    padding-block: 8px 16px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: 155px;
+    --gg-category-card-gap: 10px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   03. SUSTAINABILITY / CERTIFICATIONS — EDITORIAL FEATURE SECTION
+   Warm charcoal, olive undertones, soft light, refined borders and motion.
+   -------------------------------------------------------------------------- */
+.gg-home-page .gg-certs-band {
+  --gg-certs-ink: #f4f0e7;
+  --gg-certs-muted: rgba(244, 240, 231, 0.76);
+  --gg-certs-accent: #d7b49d;
+  --gg-certs-olive: #a8ad91;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 7.4vw, 7.4rem);
+  border-block: 1px solid rgba(244, 240, 231, 0.12);
+  background:
+    radial-gradient(ellipse at 88% 16%, rgba(151, 161, 128, 0.19), transparent 34%),
+    radial-gradient(ellipse at 8% 92%, rgba(150, 99, 78, 0.2), transparent 38%),
+    linear-gradient(125deg, #29251f 0%, #3a3d32 52%, #30251f 100%);
+  color: var(--gg-certs-ink);
+}
+
+.gg-home-page .gg-certs-band .gg-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fine grain-like dot field and a soft moving light. */
+.gg-home-page .gg-certs-band::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  opacity: 0.25;
+  background-image:
+    radial-gradient(rgba(244, 240, 231, 0.24) 0.65px, transparent 0.9px),
+    linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.035) 48%, transparent 70%);
+  background-size: 9px 9px, 220% 100%;
+  background-position: 0 0, -120% 0;
+  pointer-events: none;
+  animation: gg-certs-light-drift 18s ease-in-out infinite alternate;
+}
+
+/* Oversized ornamental rings stay behind the content. */
+.gg-home-page .gg-certs-band::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: -15rem;
+  width: clamp(25rem, 48vw, 47rem);
+  aspect-ratio: 1;
+  content: "";
+  border: 1px solid rgba(232, 222, 204, 0.17);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.2rem rgba(232, 222, 204, 0.025),
+    0 0 0 4.4rem rgba(232, 222, 204, 0.02),
+    0 0 0 7rem rgba(232, 222, 204, 0.014);
+  transform: translateY(-50%);
+  transform-origin: center;
+  pointer-events: none;
+  animation: gg-certs-orbit 46s linear infinite;
+}
+
+.gg-home-page .gg-certs-intro {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.gg-home-page .gg-certs-copy {
+  position: relative;
+  max-width: 780px;
+}
+
+.gg-home-page .gg-certs-band .gg-eyebrow--light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--gg-certs-accent);
+  letter-spacing: 0.2em;
+}
+
+.gg-home-page .gg-certs-band .gg-eyebrow--light::before {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, var(--gg-certs-accent), transparent);
+}
+
+.gg-home-page .gg-certs-band .gg-section-title {
+  max-width: 17ch;
+  margin-top: 0.75rem;
+  color: var(--gg-certs-ink);
+  text-wrap: balance;
+}
+
+.gg-home-page .gg-certs-band .gg-serif-body {
+  max-width: 62ch;
+  margin-top: 1.15rem;
+  color: var(--gg-certs-muted);
+  font-size: clamp(0.96rem, 1.05vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.gg-home-page .gg-certs-band .gg-editorial-link--light {
+  position: relative;
+  margin-bottom: 0.2rem;
+  color: var(--gg-certs-ink);
+  border-bottom-color: rgba(215, 180, 157, 0.72);
+}
+
+.gg-home-page .gg-certs-band .gg-editorial-link--light svg {
+  color: var(--gg-certs-accent);
+}
+
+/* Four separate cards create a more premium editorial grid. */
+.gg-home-page .gg-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(11px, 1.25vw, 17px);
+  margin-top: clamp(2.3rem, 4vw, 3.7rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gg-home-page .gg-cert-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 252px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(1.25rem, 1.8vw, 1.75rem);
+  border: 1px solid rgba(244, 240, 231, 0.18);
+  border-radius: 4px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)),
+    rgba(54, 46, 38, 0.72);
+  color: var(--gg-certs-ink);
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(12, 13, 10, 0.12);
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    border-color 320ms ease,
+    background-color 320ms ease,
+    box-shadow 420ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A soft diagonal sheen travels across a card on hover. */
+.gg-home-page .gg-cert-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: -35% -65%;
+  content: "";
+  background: linear-gradient(
+    112deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.105) 50%,
+    transparent 58%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-28%, 0, 0) rotate(8deg);
+  transition:
+    opacity 300ms ease,
+    transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* Small warm accent line at the top edge. */
+.gg-home-page .gg-cert-card::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 1.35rem;
+  width: 42px;
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, var(--gg-certs-accent), rgba(215, 180, 157, 0));
+  transform: scaleX(0.72);
+  transform-origin: left center;
+  transition: transform 350ms ease, width 350ms ease;
+}
+
+.gg-home-page .gg-cert-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.gg-home-page .gg-cert-card-top {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  color: var(--gg-certs-accent);
+}
+
+.gg-home-page .gg-cert-card-top svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border: 1px solid rgba(215, 180, 157, 0.34);
+  border-radius: 50%;
+  background: rgba(215, 180, 157, 0.08);
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    background-color 320ms ease,
+    border-color 320ms ease;
+}
+
+.gg-home-page .gg-cert-code {
+  color: var(--gg-certs-ink);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.25rem, 1.65vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.gg-home-page .gg-cert-scope {
+  display: block;
+  margin-top: 1.05rem;
+  color: var(--gg-certs-accent);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+.gg-home-page .gg-cert-description {
+  display: block;
+  margin-top: 0.65rem;
+  color: rgba(244, 240, 231, 0.76);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.gg-home-page .gg-cert-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: #e5c6b2;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color 250ms ease, gap 250ms ease;
+}
+
+.gg-home-page .gg-cert-read svg {
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gg-home-page .gg-cert-card:hover {
+    border-color: rgba(215, 180, 157, 0.54);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(168, 173, 145, 0.19), transparent 48%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
+      #51473a;
+    box-shadow: 0 22px 42px rgba(12, 13, 10, 0.24);
+    transform: translate3d(0, -7px, 0);
+  }
+
+  .gg-home-page .gg-cert-card:hover::before {
+    opacity: 1;
+    transform: translate3d(28%, 0, 0) rotate(8deg);
+  }
+
+  .gg-home-page .gg-cert-card:hover::after {
+    width: 64px;
+    transform: scaleX(1);
+  }
+
+  .gg-home-page .gg-cert-card:hover .gg-cert-card-top svg {
+    border-color: rgba(215, 180, 157, 0.68);
+    background: rgba(215, 180, 157, 0.16);
+    transform: rotate(12deg) scale(1.06);
+  }
+
+  .gg-home-page .gg-cert-card:hover .gg-cert-read {
+    color: #fff4e9;
+    gap: 0.7rem;
+  }
+
+  .gg-home-page .gg-cert-card:hover .gg-cert-read svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Certification cards reveal gently as they enter the viewport where supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gg-home-page .gg-cert-card {
+      animation: gg-cert-card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 78%;
+    }
+  }
+}
+
+@keyframes gg-cert-card-reveal {
+  from {
+    opacity: 0.35;
+    translate: 0 26px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes gg-certs-light-drift {
+  from {
+    background-position: 0 0, -120% 0;
+  }
+  to {
+    background-position: 18px 12px, 120% 0;
+  }
+}
+
+@keyframes gg-certs-orbit {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   04. TABLET / MOBILE — KEEP THE DESIGN COMFORTABLE AND COMPACT
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .gg-home-page .gg-certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .gg-home-page .gg-cert-card {
+    min-height: 235px;
+  }
+}
+
+@media (max-width: 820px) {
+  .gg-home-page .gg-certs-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .gg-home-page .gg-certs-band .gg-editorial-link--light {
+    margin-top: 0.1rem;
+  }
+
+  .gg-home-page .gg-certs-grid {
+    margin-top: 2.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .gg-home-page .gg-section-title,
+  .gg-home-page .gg-community-heading .gg-section-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.8rem);
+    line-height: 1.055;
+    letter-spacing: -0.043em;
+  }
+
+  .gg-home-page .gg-mission-copy .gg-section-title {
+    max-width: 14ch;
+    font-size: clamp(2.05rem, 8.2vw, 2.95rem);
+    line-height: 1.07;
+  }
+
+  .gg-home-page .gg-certs-band .gg-section-title,
+  .gg-home-page .gg-values-header .gg-section-title {
+    font-size: clamp(1.9rem, 7.7vw, 2.8rem);
+    line-height: 1.055;
+  }
+
+  .gg-home-page .gg-newsletter-copy h3 {
+    font-size: clamp(1.7rem, 6.8vw, 2.35rem);
+    line-height: 1.1;
+  }
+
+  .gg-home-page .gg-certs-band {
+    padding-block: 3.8rem;
+  }
+
+  .gg-home-page .gg-certs-band::after {
+    right: -18rem;
+    width: 31rem;
+  }
+
+  .gg-home-page .gg-certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 1.9rem;
+  }
+
+  .gg-home-page .gg-cert-card {
+    min-height: 220px;
+    padding: 1rem;
+  }
+
+  .gg-home-page .gg-cert-card::after {
+    left: 1rem;
+  }
+
+  .gg-home-page .gg-cert-card-top svg {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+
+  .gg-home-page .gg-cert-code {
+    font-size: clamp(1.08rem, 4vw, 1.32rem);
+  }
+
+  .gg-home-page .gg-cert-scope {
+    margin-top: 0.85rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+  }
+
+  .gg-home-page .gg-cert-description {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .gg-home-page .gg-cert-read {
+    padding-top: 1rem;
+    font-size: 0.56rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .gg-home-page .gg-certs-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .gg-home-page .gg-cert-card {
+    min-height: 185px;
+    padding: 1.15rem;
+  }
+
+  .gg-home-page .gg-cert-code {
+    font-size: 1.28rem;
+  }
+
+  .gg-home-page .gg-cert-description {
+    max-width: 52ch;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .gg-home-page .gg-section-title,
+  .gg-home-page .gg-community-heading .gg-section-title {
+    font-size: clamp(1.8rem, 7.5vw, 2.35rem);
+  }
+
+  .gg-home-page .gg-mission-copy .gg-section-title,
+  .gg-home-page .gg-certs-band .gg-section-title,
+  .gg-home-page .gg-values-header .gg-section-title {
+    font-size: clamp(1.9rem, 8vw, 2.45rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   05. REDUCED MOTION — REMOVE DECORATIVE MOVEMENT WHEN REQUESTED
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .gg-home-page .gg-certs-band::before,
+  .gg-home-page .gg-certs-band::after,
+  .gg-home-page .gg-cert-card {
+    animation: none !important;
+  }
+
+  .gg-home-page .gg-cert-card,
+  .gg-home-page .gg-cert-card::before,
+  .gg-home-page .gg-cert-card::after,
+  .gg-home-page .gg-cert-card-top svg,
+  .gg-home-page .gg-cert-read,
+  .gg-home-page .gg-cert-read svg {
+    transition: none !important;
+  }
+
+  .gg-home-page .gg-cert-card:hover {
+    transform: none !important;
   }
 }

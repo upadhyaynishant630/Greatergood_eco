@@ -75,26 +75,14 @@ const buildCategoryMarqueeItems = (items) => {
   );
 };
 
-const categoryMarqueeSplitIndex = Math.ceil(homeCategoryProducts.length / 2);
-const topCategoryMarqueeSource = homeCategoryProducts.slice(
-  0,
-  categoryMarqueeSplitIndex,
-);
-const bottomCategoryMarqueeSource = homeCategoryProducts.slice(
-  categoryMarqueeSplitIndex,
-);
-const bottomCategoryMarqueeBase =
-  bottomCategoryMarqueeSource.length > 0
-    ? bottomCategoryMarqueeSource
-    : topCategoryMarqueeSource;
+/* =========================================================
+   SHOP CATEGORY MARQUEE — SINGLE ROW
+   Keep all categories in one continuous collection.
+========================================================= */
 
-const topCategoryMarqueeProducts = buildCategoryMarqueeItems(
-  topCategoryMarqueeSource,
+const categoryMarqueeProducts = buildCategoryMarqueeItems(
+  homeCategoryProducts,
 );
-const bottomCategoryMarqueeProducts = buildCategoryMarqueeItems(
-  bottomCategoryMarqueeBase,
-);
-
 function renderCategoryMarqueeItems(
   items,
   rowName,
@@ -242,92 +230,77 @@ export function HomePage() {
           ) : null}
         </div>
       </section>
+{/* 2. SHOP CATEGORIES — single-row continuous marquee. */}
+<section
+  className="gg-section gg-home-collection"
+  aria-labelledby="gg-home-categories-title"
+>
+  <div className="gg-container">
 
-      {/* 2. SHOP CATEGORIES — two-row continuous marquee. */}
-      <section
-        className="gg-section gg-home-collection"
-        aria-labelledby="gg-home-categories-title"
+    {/* Section heading */}
+    <div className="gg-section-heading gg-section-heading--split">
+      <div>
+        <span className="gg-eyebrow">The Collection</span>
+
+        <h2
+          className="gg-section-title"
+          id="gg-home-categories-title"
+        >
+          Shop by Category
+        </h2>
+      </div>
+
+      <Link to="/shop" className="gg-editorial-link">
+        {homeProductShowcase?.title || "Explore the collection"}{" "}
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
+
+    {/* Single-row category marquee */}
+    {categoryMarqueeProducts.length > 0 ? (
+      <div
+        className="gg-home-category-marquee gg-home-category-marquee--single"
+        role="group"
+        aria-label="Browse product categories"
       >
-        <div className="gg-container">
-          <div className="gg-section-heading gg-section-heading--split">
-            <div>
-              <span className="gg-eyebrow">The Collection</span>
-              <h2 className="gg-section-title" id="gg-home-categories-title">
-                Shop by Category
-              </h2>
-            </div>
-            <Link to="/shop" className="gg-editorial-link">
-              {homeProductShowcase?.title || "Explore the collection"}{" "}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+        <div className="gg-home-marquee-row gg-home-marquee-row--single">
 
-          {homeCategoryProducts.length > 0 ? (
+          <div className="gg-home-marquee-track gg-home-marquee-track--single">
+
+            {/* Original category items */}
+            <div className="gg-home-marquee-group">
+              {renderCategoryMarqueeItems(
+                categoryMarqueeProducts,
+                "single",
+                false,
+                categoryMarqueeProducts.length,
+              )}
+            </div>
+
+            {/* Duplicate group for seamless scrolling */}
             <div
-              className="gg-home-category-marquee"
-              role="group"
-              aria-label="Browse product categories"
+              className="gg-home-marquee-group gg-home-marquee-group--duplicate"
+              aria-hidden="true"
             >
-              {/* Upper row: moves from left to right. */}
-              <div className="gg-home-marquee-row gg-home-marquee-row--right">
-                <div className="gg-home-marquee-track gg-home-marquee-track--right">
-                  <div className="gg-home-marquee-group">
-                    {renderCategoryMarqueeItems(
-                      topCategoryMarqueeProducts,
-                      "top",
-                      false,
-                      topCategoryMarqueeSource.length,
-                    )}
-                  </div>
-
-                  <div
-                    className="gg-home-marquee-group gg-home-marquee-group--duplicate"
-                    aria-hidden="true"
-                  >
-                    {renderCategoryMarqueeItems(
-                      topCategoryMarqueeProducts,
-                      "top-copy",
-                      true,
-                      topCategoryMarqueeSource.length,
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Lower row: moves from right to left. */}
-              <div className="gg-home-marquee-row gg-home-marquee-row--left">
-                <div className="gg-home-marquee-track gg-home-marquee-track--left">
-                  <div className="gg-home-marquee-group">
-                    {renderCategoryMarqueeItems(
-                      bottomCategoryMarqueeProducts,
-                      "bottom",
-                      false,
-                      bottomCategoryMarqueeBase.length,
-                    )}
-                  </div>
-
-                  <div
-                    className="gg-home-marquee-group gg-home-marquee-group--duplicate"
-                    aria-hidden="true"
-                  >
-                    {renderCategoryMarqueeItems(
-                      bottomCategoryMarqueeProducts,
-                      "bottom-copy",
-                      true,
-                      bottomCategoryMarqueeBase.length,
-                    )}
-                  </div>
-                </div>
-              </div>
+              {renderCategoryMarqueeItems(
+                categoryMarqueeProducts,
+                "single-copy",
+                true,
+                categoryMarqueeProducts.length,
+              )}
             </div>
-          ) : (
-            <p className="gg-home-empty-state">
-              New collection categories are coming soon.
-            </p>
-          )}
-        </div>
-      </section>
 
+          </div>
+        </div>
+      </div>
+    ) : (
+      <p className="gg-home-empty-state">
+        New collection categories are coming soon.
+      </p>
+    )}
+
+  </div>
+</section>
       {/* Supporting collection discovery: fabrics remain close to Shop. */}
       <section
         className="gg-home-fabric-section"

@@ -3,15 +3,8 @@ import { ShopPage } from "@/pages/ShopPage";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search) => ({
-    category:
-      typeof search.category === "string"
-        ? search.category
-        : "all",
-
-    fabric:
-      typeof search.fabric === "string"
-        ? search.fabric
-        : "all",
+    category: typeof search.category === "string" ? search.category : "all",
+    fabric: typeof search.fabric === "string" ? search.fabric : "all",
   }),
 
   head: () => ({
@@ -34,9 +27,6 @@ function ShopRoute() {
   const { category, fabric } = Route.useSearch();
 
   return (
-    <ShopPage
-      initialCategory={category}
-      initialFabric={fabric}
-    />
+    <ShopPage initialCategory={category} initialFabric={fabric} />
   );
 }
