@@ -15,6 +15,7 @@ export const siteConfig = {
   contactEmail: import.meta.env["VITE_CONTACT_EMAIL"] || "hello@greatergoodeco.com",
   grievanceEmail: "hello@greatergoodeco.com",
   contactPhone: import.meta.env["VITE_CONTACT_PHONE"] || "+91 98200 00000",
+  whatsappNumber: "918104668003",
   country: "India",
   contactEndpoint: import.meta.env["VITE_CONTACT_ENDPOINT"] ?? "",
   ctaLabel: "Wholesale Enquiry",

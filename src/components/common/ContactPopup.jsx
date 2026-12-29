@@ -109,14 +109,16 @@ export function ContactPopup() {
       service: values.subject,
       details: values.message,
     });
-    if (found.details) found.message = found.details;
+    // A short popup enquiry is fine, so the contact page's 20-character rule is not used here.
     delete found.details;
+    if (values.message.trim().length < 3) found.message = "Please write your enquiry.";
     setErrors(found);
     if (Object.keys(found).length > 0 || values.website) return;
 
-    // No endpoint means nothing can be sent, so offer WhatsApp / email instead.
+    // No form server is set up: hand the enquiry to WhatsApp, already typed.
     if (!siteConfig.contactEndpoint) {
-      setStatus("unconfigured");
+      window.open(whatsappHref, "_blank", "noopener,noreferrer");
+      setStatus("handoff");
       return;
     }
 
@@ -171,6 +173,11 @@ export function ContactPopup() {
         />
         <Dialog.Content
           className="gg-pop-card"
+          onInteractOutside={(event) => {
+            // A stray click must not throw away what the visitor has typed.
+            const typed = values.name || values.email || values.phone || values.message;
+            if (typed && status !== "success") event.preventDefault();
+          }}
           onOpenAutoFocus={(event) => {
             // Focus the card, so phones do not open the keyboard immediately.
             event.preventDefault();
@@ -214,18 +221,26 @@ export function ContactPopup() {
               <input type="text" name="website" className="gg-pop-trap" tabIndex={-1} autoComplete="off"
                 aria-hidden="true" value={values.website} onChange={update("website")} />
 
-              {status === "unconfigured" || status === "error" ? (
+              {status === "handoff" || status === "error" ? (
                 <div className="gg-pop-fallback" role="alert">
-                  <p>Your message has not been sent yet. Send it directly:</p>
+                  <p>
+                    {status === "handoff"
+                      ? "Press send in WhatsApp to deliver your message. WhatsApp did not open?"
+                      : "Your message has not been sent. Send it directly:"}
+                  </p>
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                    Send on WhatsApp
+                    Open WhatsApp
                   </a>
                   <a href={mailHref}>Send by email</a>
                 </div>
               ) : null}
 
               <button type="submit" className="gg-pop-submit" disabled={status === "sending"}>
-                {status === "sending" ? "Sending..." : copy.button}
+                {status === "sending"
+                  ? "Sending..."
+                  : siteConfig.contactEndpoint
+                    ? copy.button
+                    : "Send on WhatsApp"}
               </button>
             </form>
           )}
