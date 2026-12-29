@@ -56,7 +56,7 @@ export function Footer() {
         {/* Decorative background only. All text and links are accessible HTML. */}
         <img
           className="gg-footer-background"
-          src="/images/footer/greatergood-footer-background.png"
+          src="/images/footer/image.png"
           alt=""
           aria-hidden="true"
           loading="lazy"

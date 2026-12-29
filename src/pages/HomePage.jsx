@@ -27,6 +27,7 @@ import { journalArticles } from "@/data/journal";
 import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import { getInstagramFeed } from "@/lib/instagramFeed";
+import { ContactPopup } from "@/components/common/ContactPopup";
 
 // Keep the homepage resilient if a data module is temporarily empty.
 const safeProducts = Array.isArray(products) ? products : [];
@@ -345,7 +346,7 @@ function CertificationCarousel({ items }) {
 
 export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState("idle");
   const [instagramMarqueePaused, setInstagramMarqueePaused] = useState(false);
   const [instagramPosts, setInstagramPosts] = useState(homeInstagramPosts);
   const fetchInstagramFeed = useServerFn(getInstagramFeed);
@@ -412,24 +413,65 @@ export function HomePage() {
     safeProducts.find((product) => typeof product?.images?.[0] === "string")
       ?.images?.[0] || safeValueCards[0]?.image;
 
-  const handleNewsletter = (event) => {
+  // Banner height = screen height minus everything above it.
+  const heroRef = useRef(null);
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return undefined;
+
+    const measure = () => {
+      // The navbar shrinks on scroll, so only measure at the top of the page.
+      if (window.scrollY > 8) return;
+      const offset = hero.getBoundingClientRect().top + window.scrollY;
+      hero.style.setProperty("--gg-hero-offset", `${Math.round(offset)}px`);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    document
+      .querySelectorAll(".gg-announcement, .gg-navbar")
+      .forEach((element) => observer.observe(element));
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const handleNewsletter = async (event) => {
     event.preventDefault();
+    if (newsletterStatus === "sending") return;
 
     const email = newsletterEmail.trim();
-    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
 
-    if (!isValidEmail) return;
+    // Show success only when the server has really accepted the email.
+    if (!siteConfig.contactEndpoint) {
+      setNewsletterStatus("error");
+      return;
+    }
 
-    // Front-end confirmation only. Connect this handler to your newsletter
-    // provider/API before launch so submissions are actually stored.
-    setNewsletterSubmitted(true);
-    setNewsletterEmail("");
+    setNewsletterStatus("sending");
+    try {
+      const response = await fetch(siteConfig.contactEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email, source: "greatergoodeco-newsletter" }),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      setNewsletterStatus("success");
+      setNewsletterEmail("");
+    } catch {
+      setNewsletterStatus("error");
+    }
   };
 
   return (
-    <main className="gg-paper-texture gg-home-page">
+    <div className="gg-paper-texture gg-home-page">
+      <ContactPopup />
       {/* 1. HERO — image with optional editorial text. */}
       <section
+        ref={heroRef}
         className="gg-home-hero gg-home-hero--image-only"
         aria-label="Greatergood campaign"
       >
@@ -810,7 +852,7 @@ export function HomePage() {
             </div>
 
             <div className="gg-newsletter-form-wrap">
-              {newsletterSubmitted ? (
+              {newsletterStatus === "success" ? (
                 <div
                   className="gg-newsletter-success"
                   role="status"
@@ -819,10 +861,7 @@ export function HomePage() {
                   <CheckCircle2 size={22} aria-hidden="true" />
                   <div>
                     <strong>Thank you.</strong>
-                    <span>
-                      The form interaction is working. Connect your newsletter
-                      service to receive and store subscriptions.
-                    </span>
+                    <span>You are on our list.</span>
                   </div>
                 </div>
               ) : (
@@ -846,13 +885,23 @@ export function HomePage() {
                   </button>
                 </form>
               )}
-              <p className="gg-newsletter-note">
-                No noise. Just considered updates.
-              </p>
+              {newsletterStatus === "error" ? (
+                <p className="gg-newsletter-note" role="alert">
+                  We could not sign you up just now. Please email{" "}
+                  <a href={`mailto:${siteConfig.contactEmail}?subject=Newsletter signup`}>
+                    {siteConfig.contactEmail}
+                  </a>
+                  .
+                </p>
+              ) : (
+                <p className="gg-newsletter-note">
+                  No noise. Just considered updates.
+                </p>
+              )}
             </div>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

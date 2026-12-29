@@ -1,15 +1,4 @@
-/**
- * Homepage section content & editorial copy matching homepage.docx flow:
- * 1. Banner (ethical sustainable plantbased)
- * 2. Shop Categories
- * 3. Shop by Fabric
- * 4. Sustainability (Certifications)
- * 5. Why Greatergood / Mission & Values
- * 6. Journal (Blog)
- * 7. Product Details
- * 8. Instagram Posts
- * 9. Newsletter
- */
+
 
 export const homeBanner = {
   keywords: ["Ethical", "Sustainable", "Plant-Based"],
@@ -19,6 +8,15 @@ export const homeBanner = {
   desktopImage: "https://greatergoodeco.com/wp-content/uploads/2026/12/GG-home-banner.jpg",
   mobileImage:
     "https://greatergoodeco.com/wp-content/uploads/2026/12/greatergood-mobile-version-new.jpg",
+};
+
+export const homeContactPopup = {
+  title: "Let's Talk.",
+  lead: "Bring sustainable fashion to your shelves. Tell us what you need.",
+  button: "Enquire Now",
+  success: "Thank you. Your enquiry has reached our team.",
+  delayMs: 8000,
+  scrollRatio: 0.4,
 };
 
 export const homeCategoryCards = [

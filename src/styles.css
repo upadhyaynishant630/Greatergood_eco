@@ -15,6 +15,7 @@
 @import "./styles/contact-faq.css";
 @import "./styles/stockists-legal.css";
 @import "./styles/expert.css";
+@import "./styles/contact-popup.css";
 
 @custom-variant dark (&:is(.dark *));
 
