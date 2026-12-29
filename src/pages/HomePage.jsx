@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Pause,
   Play,
   ShieldCheck,
@@ -121,6 +123,226 @@ function renderCategoryMarqueeItems(
   });
 }
 
+/* =========================================================
+   HERO TEXT — editorial layout over the banner image.
+   Set to false for an image-only banner.
+========================================================= */
+const SHOW_HERO_TEXT = true;
+
+/* Positions measured from the reference: x = left %, y = line centre % */
+const heroFabricSpots = [
+  { x: 23.3, y: 27 },
+  { x: 15.1, y: 32 },
+  { x: 34.2, y: 35.6 },
+  { x: 30.4, y: 41.2 },
+  { x: 40.8, y: 46.7 },
+  { x: 19.4, y: 66.3 },
+];
+
+const heroWords = [
+  { text: "Natural dyeing", x: 74.8, y: 18.6 },
+  { text: "Hand block print", x: 70.7, y: 27.8 },
+  { text: "Small batch", x: 78.5, y: 32.8 },
+  { text: "Zero waste", x: 57.5, y: 66.3 },
+  { text: "Private label", x: 72.8, y: 73.6 },
+  { text: "Wholesale", x: 80.4, y: 79.1 },
+];
+
+const spotStyle = (spot) => ({ left: `${spot.x}%`, top: `${spot.y}%` });
+
+function HeroEditorial({ fabrics }) {
+  return (
+    <div className="gg-hero-ed">
+      <p className="gg-hero-ed-intro">
+        <span>Plant-based fabrics made with</span>
+        <span>care, intention and purpose.</span>
+        <span>Fashion as nature, not excess</span>
+      </p>
+      <span className="gg-hero-ed-handle">@greatergoodeco</span>
+
+      <ul className="gg-hero-ed-labels">
+        {fabrics.slice(0, heroFabricSpots.length).map((fabric, index) => (
+          <li key={fabric.slug} style={spotStyle(heroFabricSpots[index])}>
+            <Link to="/shop" search={{ fabric: fabric.slug }}>
+              {fabric.name}
+            </Link>
+          </li>
+        ))}
+        {heroWords.map((word) => (
+          <li key={word.text} style={spotStyle(word)}>
+            {word.text}
+          </li>
+        ))}
+      </ul>
+
+      <span className="gg-hero-ed-mid gg-hero-ed-mid--left">
+        Sustainable Fashion
+      </span>
+      <span className="gg-hero-ed-mid gg-hero-ed-mid--right">
+        Wear more. Waste less.
+      </span>
+
+      <span className="gg-hero-ed-brand">GREATERGOOD ECO</span>
+      <Link to="/shop" className="gg-hero-ed-cta">
+        <span>Explore Collection</span>
+        <span>&amp; Private Label</span>
+        <span>Made in India — 2026</span>
+      </Link>
+      <span className="gg-hero-ed-number">01</span>
+    </div>
+  );
+}
+
+/* =========================================================
+   CERTIFICATIONS — three-card fanned carousel
+========================================================= */
+function getCardOffset(index, active, total) {
+  let offset = (index - active + total) % total;
+  if (offset > total / 2) offset -= total;
+  return offset;
+}
+
+function CertificationCarousel({ items }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(null);
+  const total = items.length;
+  const active = activeIndex % total;
+
+  const move = (step) =>
+    setActiveIndex((current) => (current + step + total) % total);
+
+  const handleKeyDown = (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(-1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      move(1);
+    }
+  };
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+    const distance = event.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(distance) > 40) move(distance > 0 ? -1 : 1);
+  };
+
+  const pad = (value) => String(value).padStart(2, "0");
+
+  return (
+    <div
+      className="gg-cdeck"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Certifications"
+      onKeyDown={handleKeyDown}
+    >
+      <div
+        className="gg-cdeck-stage"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {items.map((certification, index) => {
+          const offset = getCardOffset(index, active, total);
+          const isActive = offset === 0;
+          const position = isActive
+            ? "center"
+            : offset === -1
+              ? "left"
+              : offset === 1
+                ? "right"
+                : offset < 0
+                  ? "hidden-left"
+                  : "hidden-right";
+          const isSide = position === "left" || position === "right";
+
+          return (
+            <article
+              key={certification.slug}
+              className={`gg-cdeck-card gg-cdeck-card--${position}`}
+              aria-hidden={isActive ? undefined : true}
+            >
+              <div className="gg-cdeck-top">
+                <h3>{certification.code}</h3>
+                <span className="gg-cdeck-shield" aria-hidden="true">
+                  <ShieldCheck size={20} />
+                </span>
+              </div>
+              <span className="gg-cdeck-scope">{certification.pillar}</span>
+              <p className="gg-cdeck-desc">{certification.shortDesc}</p>
+              <Link
+                to="/certifications/$slug"
+                params={{ slug: certification.slug }}
+                className="gg-cdeck-read"
+                tabIndex={isActive ? undefined : -1}
+                aria-label={`Read standard: ${certification.code}`}
+              >
+                Read standard <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+
+              {isSide ? (
+                <button
+                  type="button"
+                  className="gg-cdeck-select"
+                  tabIndex={-1}
+                  onClick={() => setActiveIndex(index)}
+                />
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
+
+      {total > 1 ? (
+        <>
+          <button
+            type="button"
+            className="gg-cdeck-arrow gg-cdeck-arrow--prev"
+            aria-label="Previous certification"
+            onClick={() => move(-1)}
+          >
+            <ChevronLeft size={22} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="gg-cdeck-arrow gg-cdeck-arrow--next"
+            aria-label="Next certification"
+            onClick={() => move(1)}
+          >
+            <ChevronRight size={22} aria-hidden="true" />
+          </button>
+        </>
+      ) : null}
+
+      {total > 1 ? (
+        <ul className="gg-cdeck-chips">
+          {items.map((certification, index) => (
+            <li key={certification.slug}>
+              <button
+                type="button"
+                aria-current={index === active ? "true" : undefined}
+                onClick={() => setActiveIndex(index)}
+              >
+                {certification.code}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <p className="sr-only" aria-live="polite">
+        {items[active]?.code}, {active + 1} of {total}
+      </p>
+    </div>
+  );
+}
+
 export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
@@ -206,10 +428,10 @@ export function HomePage() {
 
   return (
     <main className="gg-paper-texture gg-home-page">
-      {/* 1. IMAGE-ONLY HERO — the client explicitly requested no banner text. */}
+      {/* 1. HERO — image with optional editorial text. */}
       <section
         className="gg-home-hero gg-home-hero--image-only"
-        aria-label="Greatergood campaign image"
+        aria-label="Greatergood campaign"
       >
         <div className="gg-home-hero-media" aria-hidden="true">
           {heroDesktopImage ? (
@@ -229,6 +451,10 @@ export function HomePage() {
             </picture>
           ) : null}
         </div>
+        <h1 className="sr-only">
+          Sustainable Fashion &amp; Ethical Private Label Manufacturing from India
+        </h1>
+        {SHOW_HERO_TEXT ? <HeroEditorial fabrics={homeShopFabrics} /> : null}
       </section>
 {/* 2. SHOP CATEGORIES — single-row continuous marquee. */}
 <section
@@ -349,60 +575,38 @@ export function HomePage() {
 
       {/* 3. SUSTAINABILITY AND CERTIFICATIONS */}
       <section
-        className="gg-section gg-certs-band"
+        className="gg-section gg-cdeck-section"
         aria-labelledby="gg-home-certs-title"
       >
         <div className="gg-container">
-          <div className="gg-certs-intro">
-            <div className="gg-certs-copy">
-              <span className="gg-eyebrow gg-eyebrow--light">
-                A considered standard
-              </span>
-              <h2 className="gg-section-title" id="gg-home-certs-title">
-                Sustainability, with the details in view.
-              </h2>
-              <p className="gg-serif-body">
-                Explore the certifications and standards connected to our
-                materials and manufacturing. Each one has a purpose, a scope
-                and details worth understanding.
-              </p>
-            </div>
-            <Link
-              to="/certifications"
-              className="gg-editorial-link gg-editorial-link--light"
-            >
-              Explore certifications <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
+          <div className="gg-cdeck-heading">
+            <h2 className="gg-section-title" id="gg-home-certs-title">
+              Sustainability, with the details in view.
+            </h2>
+            <p className="gg-serif-body">
+              Explore the certifications and standards connected to our
+              materials and manufacturing. Each one has a purpose, a scope and
+              details worth understanding.
+            </p>
           </div>
 
           {safeCertifications.length > 0 ? (
-            <div className="gg-certs-grid">
-              {safeCertifications.map((certification) => (
-                <Link
-                  key={certification.slug}
-                  to="/certifications/$slug"
-                  params={{ slug: certification.slug }}
-                  className="gg-cert-card"
-                >
-                  <span className="gg-cert-card-top">
-                    <span className="gg-cert-code">{certification.code}</span>
-                    <ShieldCheck size={19} aria-hidden="true" />
-                  </span>
-                  <span className="gg-cert-scope">{certification.pillar}</span>
-                  <span className="gg-cert-description">
-                    {certification.shortDesc}
-                  </span>
-                  <span className="gg-cert-read">
-                    Read standard <ArrowUpRight size={14} aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
+            <CertificationCarousel items={safeCertifications} />
           ) : (
             <p className="gg-home-empty-state gg-home-empty-state--light">
               Certification details will be available soon.
             </p>
           )}
+
+          <div className="gg-cdeck-footer">
+            <Link
+              to="/certifications"
+              className="gg-editorial-link gg-editorial-link--light"
+            >
+              Explore certifications{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,13 @@
+/* ========================================================================== 
+   GREATERGOOD ECO — COMPLETE HOMEPAGE STYLESHEET
+   Existing homepage design preserved | Responsive layout | Banner fit
+   Sections: Hero, Collection, Fabrics, Mission, Journal, Community,
+   Newsletter, Products, Category Marquee, Certifications, Motion
+   ========================================================================== */
 
-
+/* ==========================================================================
+   01 — HOMEPAGE FOUNDATION + DESIGN TOKENS
+   ========================================================================== */
 .gg-home-page {
   --gg-home-ink: #2b2924;
   --gg-home-ink-soft: #514b42;
@@ -16,6 +24,7 @@
   --gg-home-container: 1320px;
 
   width: 100%;
+  min-width: 0;
   overflow: clip;
   background: var(--gg-home-paper, #f4f0e7);
   color: var(--gg-home-ink, #2b2924);
@@ -41,6 +50,7 @@
 .gg-home-page .gg-container {
   width: min(calc(100% - 88px), var(--gg-home-container));
   max-width: var(--gg-home-container);
+  min-width: 0;
   margin-inline: auto;
 }
 
@@ -49,6 +59,7 @@
 }
 
 .gg-home-page .gg-section-title {
+  max-width: 100%;
   margin: 0.45rem 0 0;
   color: var(--gg-home-ink);
   font-family: var(--font-display, Georgia, serif);
@@ -57,6 +68,7 @@
   line-height: 0.99;
   letter-spacing: -0.055em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .gg-home-page .gg-eyebrow {
@@ -83,6 +95,7 @@
   font-weight: 400;
   line-height: 1.85;
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
 .gg-home-page .gg-section-heading {
@@ -90,6 +103,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 .gg-home-page .gg-section-heading--split > div {
@@ -136,7 +150,10 @@
   outline-offset: 4px;
 }
 
-/* 01 — TEXT-FREE HERO IMAGE */
+/* ==========================================================================
+   02 — HERO BANNER
+   Responsive image sizing is finalized in Section 18 at the end of this file.
+   ========================================================================== */
 .gg-home-page .gg-home-hero--image-only {
   position: relative;
   isolation: isolate;
@@ -171,10 +188,9 @@
   to { transform: scale(1.005); }
 }
 
-
-/* --------------------------------------------------------------------------
-   02. DESIGN TOKENS + SECTION FOUNDATION
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   03 — COLLECTION + FABRIC DESIGN TOKENS
+   ========================================================================== */
 .gg-home-page {
   --gg-collection-paper: var(--gg-home-paper, #f7f5ee);
   --gg-collection-paper-soft: #fbfaf5;
@@ -192,6 +208,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -207,15 +224,10 @@
   width: min(38vw, 500px);
   height: 100%;
   content: "";
-  background: radial-gradient(
-    ellipse at top right,
-    rgba(150, 99, 78, 0.095),
-    transparent 68%
-  );
+  background: radial-gradient(ellipse at top right, rgba(150, 99, 78, 0.095), transparent 68%);
   pointer-events: none;
 }
 
-/* Quiet decorative ring, kept outside the content flow. */
 .gg-home-page .gg-home-collection::after {
   position: absolute;
   z-index: -1;
@@ -226,9 +238,7 @@
   content: "";
   border: 1px solid rgba(41, 56, 46, 0.055);
   border-radius: 50%;
-  box-shadow:
-    0 0 0 2.2rem rgba(41, 56, 46, 0.018),
-    0 0 0 4.4rem rgba(41, 56, 46, 0.012);
+  box-shadow: 0 0 0 2.2rem rgba(41, 56, 46, 0.018), 0 0 0 4.4rem rgba(41, 56, 46, 0.012);
   pointer-events: none;
   animation: gg-collection-orbit 28s linear infinite;
 }
@@ -249,9 +259,9 @@
   outline-offset: 5px;
 }
 
-/* --------------------------------------------------------------------------
-   02. CATEGORY GRID
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   04 — SHOP BY CATEGORY GRID + CARDS
+   ========================================================================== */
 .gg-home-page .gg-categories-grid {
   position: relative;
   display: grid;
@@ -262,9 +272,6 @@
   margin-top: clamp(2rem, 3.5vw, 3.2rem);
 }
 
-/* --------------------------------------------------------------------------
-   03. CATEGORY CARD
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-cat-card {
   position: relative;
   display: flex;
@@ -276,9 +283,7 @@
   border-radius: 4px;
   -webkit-tap-highlight-color: transparent;
   animation: gg-collection-rise 720ms var(--gg-collection-ease) both;
-  transition:
-    transform 420ms var(--gg-collection-ease),
-    color 240ms ease;
+  transition: transform 420ms var(--gg-collection-ease), color 240ms ease;
 }
 
 .gg-home-page .gg-cat-card:nth-child(1) { animation-delay: 50ms; }
@@ -289,14 +294,9 @@
 .gg-home-page .gg-cat-card:nth-child(n + 6) { animation-delay: 330ms; }
 
 @media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-cat-card:hover {
-    transform: translateY(-6px);
-  }
+  .gg-home-page .gg-cat-card:hover { transform: translateY(-6px); }
 }
 
-/* --------------------------------------------------------------------------
-   04. CATEGORY IMAGE WRAPPER + IMAGE
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-cat-img-wrap {
   position: relative;
   display: block;
@@ -308,10 +308,7 @@
   border: 1px solid rgba(55, 60, 48, 0.075);
   border-radius: 4px;
   box-shadow: 0 5px 16px rgba(38, 34, 29, 0.055);
-  transition:
-    box-shadow 420ms ease,
-    border-color 420ms ease,
-    transform 420ms var(--gg-collection-ease);
+  transition: box-shadow 420ms ease, border-color 420ms ease, transform 420ms var(--gg-collection-ease);
 }
 
 .gg-home-page .gg-cat-img-wrap img {
@@ -324,29 +321,20 @@
   object-position: center 35%;
   transform: scale(1.001);
   backface-visibility: hidden;
-  transition:
-    transform 800ms var(--gg-collection-ease),
-    filter 500ms ease;
+  transition: transform 800ms var(--gg-collection-ease), filter 500ms ease;
 }
 
-/* Soft darkening at the bottom keeps the image treatment editorial. */
 .gg-home-page .gg-cat-img-wrap::after {
   position: absolute;
   z-index: 1;
   inset: 0;
   content: "";
-  background: linear-gradient(
-    180deg,
-    rgba(26, 33, 24, 0.015) 0%,
-    rgba(26, 33, 24, 0) 46%,
-    rgba(26, 33, 24, 0.32) 100%
-  );
+  background: linear-gradient(180deg, rgba(26, 33, 24, 0.015) 0%, rgba(26, 33, 24, 0) 46%, rgba(26, 33, 24, 0.32) 100%);
   opacity: 0.76;
   pointer-events: none;
   transition: opacity 420ms ease;
 }
 
-/* A restrained light sweep appears only on pointer hover. */
 .gg-home-page .gg-cat-img-wrap::before {
   position: absolute;
   z-index: 2;
@@ -355,12 +343,7 @@
   width: 48%;
   height: 170%;
   content: "";
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.17),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.17), transparent);
   opacity: 0;
   pointer-events: none;
   transform: rotate(15deg);
@@ -371,25 +354,17 @@
     border-color: rgba(41, 56, 46, 0.16);
     box-shadow: var(--gg-collection-shadow-hover);
   }
-
   .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img {
     transform: scale(1.065);
     filter: saturate(1.045) contrast(1.015);
   }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap::after {
-    opacity: 1;
-  }
-
+  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap::after { opacity: 1; }
   .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap::before {
     opacity: 1;
     animation: gg-collection-image-sweep 850ms ease-out both;
   }
 }
 
-/* --------------------------------------------------------------------------
-   05. CATEGORY IMAGE ARROW
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-cat-image-arrow {
   position: absolute;
   z-index: 3;
@@ -408,12 +383,7 @@
   transform: translate3d(0, 9px, 0) rotate(-25deg);
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
-  transition:
-    opacity 260ms ease,
-    visibility 260ms ease,
-    transform 360ms var(--gg-collection-ease),
-    background-color 260ms ease,
-    color 260ms ease;
+  transition: opacity 260ms ease, visibility 260ms ease, transform 360ms var(--gg-collection-ease), background-color 260ms ease, color 260ms ease;
 }
 
 .gg-home-page .gg-cat-image-arrow svg {
@@ -428,20 +398,13 @@
     visibility: visible;
     transform: translate3d(0, 0, 0) rotate(0);
   }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow svg {
-    transform: translateX(1px);
-  }
-
+  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow svg { transform: translateX(1px); }
   .gg-home-page .gg-cat-image-arrow:hover {
     color: var(--gg-collection-ink);
     background: var(--gg-collection-paper);
   }
 }
 
-/* --------------------------------------------------------------------------
-   06. CATEGORY META + TYPOGRAPHY
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-cat-meta {
   display: flex;
   align-items: baseline;
@@ -479,13 +442,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-cat-card:hover .gg-cat-meta {
-    border-bottom-color: var(--gg-collection-rust);
-  }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-name {
-    color: var(--gg-collection-rust);
-  }
+  .gg-home-page .gg-cat-card:hover .gg-cat-meta { border-bottom-color: var(--gg-collection-rust); }
+  .gg-home-page .gg-cat-card:hover .gg-cat-name { color: var(--gg-collection-rust); }
 }
 
 .gg-home-page .gg-cat-card:focus-visible {
@@ -493,18 +451,15 @@
   outline-offset: 5px;
 }
 
-/* --------------------------------------------------------------------------
-   07. SHOP BY FABRIC SECTION
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   05 — SHOP BY FABRIC
+   ========================================================================== */
 .gg-home-page .gg-home-fabric-section {
   padding-block: clamp(3.8rem, 6.3vw, 6.3rem);
   border-block: 1px solid var(--gg-collection-line);
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(255, 255, 255, 0.38), transparent 38%),
-    linear-gradient(135deg, #eee8de 0%, #e5ddcf 48%, #eee8de 100%);
+  background: radial-gradient(ellipse at 10% 0%, rgba(255, 255, 255, 0.38), transparent 38%), linear-gradient(135deg, #eee8de 0%, #e5ddcf 48%, #eee8de 100%);
 }
 
-/* Soft ambient shapes are decorative and do not affect interaction. */
 .gg-home-page .gg-home-fabric-section::before,
 .gg-home-page .gg-home-fabric-section::after {
   position: absolute;
@@ -521,9 +476,7 @@
   right: -8rem;
   width: clamp(18rem, 36vw, 34rem);
   aspect-ratio: 1;
-  box-shadow:
-    0 0 0 2rem rgba(73, 53, 45, 0.018),
-    0 0 0 4rem rgba(73, 53, 45, 0.012);
+  box-shadow: 0 0 0 2rem rgba(73, 53, 45, 0.018), 0 0 0 4rem rgba(73, 53, 45, 0.012);
   animation: gg-collection-orbit 34s linear infinite reverse;
 }
 
@@ -557,9 +510,6 @@
   width: 100%;
 }
 
-/* --------------------------------------------------------------------------
-   08. FABRIC CARD
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-home-fabric-card {
   position: relative;
   display: flex;
@@ -577,11 +527,7 @@
   box-shadow: 0 4px 14px rgba(55, 45, 33, 0.025);
   -webkit-tap-highlight-color: transparent;
   animation: gg-collection-rise 760ms var(--gg-collection-ease) both;
-  transition:
-    transform 380ms var(--gg-collection-ease),
-    background-color 320ms ease,
-    border-color 320ms ease,
-    box-shadow 320ms ease;
+  transition: transform 380ms var(--gg-collection-ease), background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
 }
 
 .gg-home-page .gg-home-fabric-card:nth-child(1) { animation-delay: 60ms; }
@@ -601,9 +547,6 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   09. FABRIC IMAGE
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-home-fabric-image {
   position: relative;
   display: block;
@@ -626,9 +569,7 @@
   object-position: center;
   transform: scale(1.001);
   backface-visibility: hidden;
-  transition:
-    transform 760ms var(--gg-collection-ease),
-    filter 480ms ease;
+  transition: transform 760ms var(--gg-collection-ease), filter 480ms ease;
 }
 
 .gg-home-page .gg-home-fabric-image::after {
@@ -636,12 +577,7 @@
   z-index: 1;
   inset: 0;
   content: "";
-  background: linear-gradient(
-    180deg,
-    rgba(35, 38, 29, 0.015),
-    transparent 64%,
-    rgba(35, 38, 29, 0.16)
-  );
+  background: linear-gradient(180deg, rgba(35, 38, 29, 0.015), transparent 64%, rgba(35, 38, 29, 0.16));
   opacity: 0.76;
   pointer-events: none;
   transition: opacity 320ms ease;
@@ -652,15 +588,9 @@
     transform: scale(1.075);
     filter: saturate(1.055) contrast(1.015);
   }
-
-  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image::after {
-    opacity: 1;
-  }
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image::after { opacity: 1; }
 }
 
-/* --------------------------------------------------------------------------
-   10. FABRIC NAME + ARROW
-   -------------------------------------------------------------------------- */
 .gg-home-page .gg-home-fabric-name {
   display: block;
   width: 100%;
@@ -687,17 +617,10 @@
   border: 1px solid rgba(73, 53, 45, 0.24);
   border-radius: 50%;
   transform: translateY(0);
-  transition:
-    transform 260ms ease,
-    color 260ms ease,
-    background-color 260ms ease,
-    border-color 260ms ease;
+  transition: transform 260ms ease, color 260ms ease, background-color 260ms ease, border-color 260ms ease;
 }
 
-.gg-home-page .gg-home-fabric-arrow svg {
-  width: 15px;
-  height: 15px;
-}
+.gg-home-page .gg-home-fabric-arrow svg { width: 15px; height: 15px; }
 
 @media (hover: hover) and (pointer: fine) {
   .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-arrow {
@@ -706,10 +629,7 @@
     border-color: var(--gg-collection-ink);
     transform: translateY(-2px) rotate(-8deg);
   }
-
-  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-name {
-    color: var(--gg-collection-rust);
-  }
+  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-name { color: var(--gg-collection-rust); }
 }
 
 .gg-home-page .gg-home-fabric-card:focus-visible {
@@ -717,420 +637,9 @@
   outline-offset: 5px;
 }
 
-/* --------------------------------------------------------------------------
-   11. LARGE TABLET / SMALL DESKTOP
-   -------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-  .gg-home-page .gg-categories-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.8rem 1.25rem;
-  }
-
-  .gg-home-page .gg-cat-img-wrap {
-    aspect-ratio: 4 / 4.6;
-  }
-
-  .gg-home-page .gg-cat-name {
-    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-  }
-
-  .gg-home-page .gg-home-fabric-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .gg-home-page .gg-home-fabric-card {
-    padding: 0.8rem;
-  }
-
-  .gg-home-page .gg-home-fabric-name {
-    font-size: 1.15rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   12. TABLET
-   -------------------------------------------------------------------------- */
-@media (max-width: 767px) {
-  .gg-home-page .gg-categories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.65rem 1rem;
-    margin-top: 1.9rem;
-  }
-
-  .gg-home-page .gg-cat-img-wrap {
-    aspect-ratio: 3 / 4;
-  }
-
-  .gg-home-page .gg-cat-image-arrow {
-    width: 38px;
-    height: 38px;
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .gg-home-page .gg-cat-meta {
-    gap: 0.4rem;
-    padding-top: 0.85rem;
-    padding-bottom: 0.7rem;
-  }
-
-  .gg-home-page .gg-cat-name {
-    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-  }
-
-  .gg-home-page .gg-cat-count {
-    font-size: 0.56rem;
-  }
-
-  .gg-home-page .gg-home-fabric-section {
-    padding-block: 3.5rem;
-  }
-
-  .gg-home-page .gg-fabric-heading {
-    margin-bottom: 2rem;
-  }
-
-  .gg-home-page .gg-home-fabric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .gg-home-page .gg-home-fabric-card {
-    padding: 0.65rem;
-  }
-
-  .gg-home-page .gg-home-fabric-image {
-    aspect-ratio: 1 / 1.02;
-  }
-
-  .gg-home-page .gg-home-fabric-name {
-    margin-top: 0.8rem;
-    font-size: 1.1rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   13. SMALL MOBILE
-   -------------------------------------------------------------------------- */
-@media (max-width: 480px) {
-  .gg-home-page .gg-categories-grid {
-    gap: 1.4rem 0.8rem;
-    margin-top: 1.6rem;
-  }
-
-  .gg-home-page .gg-cat-img-wrap {
-    aspect-ratio: 3 / 4.1;
-  }
-
-  .gg-home-page .gg-cat-image-arrow {
-    right: 0.55rem;
-    bottom: 0.55rem;
-    width: 34px;
-    height: 34px;
-  }
-
-  .gg-home-page .gg-cat-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.65rem;
-  }
-
-  .gg-home-page .gg-cat-name {
-    font-size: clamp(1rem, 4.7vw, 1.2rem);
-  }
-
-  .gg-home-page .gg-cat-count {
-    font-size: 0.54rem;
-  }
-
-  .gg-home-page .gg-home-fabric-section {
-    padding-block: 2.8rem;
-  }
-
-  .gg-home-page .gg-home-fabric-grid {
-    gap: 0.8rem;
-  }
-
-  .gg-home-page .gg-home-fabric-card {
-    padding: 0.5rem;
-  }
-
-  .gg-home-page .gg-home-fabric-image {
-    aspect-ratio: 1 / 1.04;
-  }
-
-  .gg-home-page .gg-home-fabric-name {
-    margin-top: 0.7rem;
-    font-size: 1rem;
-  }
-
-  .gg-home-page .gg-home-fabric-arrow {
-    width: 30px;
-    height: 30px;
-    margin-top: 0.55rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   14. VERY SMALL PHONES
-   -------------------------------------------------------------------------- */
-@media (max-width: 360px) {
-  .gg-home-page .gg-categories-grid {
-    gap: 1.15rem 0.65rem;
-  }
-
-  .gg-home-page .gg-cat-name {
-    font-size: 0.96rem;
-  }
-
-  .gg-home-page .gg-cat-count {
-    font-size: 0.51rem;
-  }
-
-  .gg-home-page .gg-home-fabric-grid {
-    gap: 0.65rem;
-  }
-
-  .gg-home-page .gg-home-fabric-card {
-    padding: 0.42rem;
-  }
-
-  .gg-home-page .gg-home-fabric-name {
-    font-size: 0.94rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   15. TOUCH + REDUCED-MOTION ACCESSIBILITY
-   -------------------------------------------------------------------------- */
-@media (hover: none) {
-  .gg-home-page .gg-cat-image-arrow {
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gg-home-page .gg-home-collection::after,
-  .gg-home-page .gg-home-fabric-section::before,
-  .gg-home-page .gg-cat-card,
-  .gg-home-page .gg-fabric-heading,
-  .gg-home-page .gg-home-fabric-card {
-    animation: none !important;
-  }
-
-  .gg-home-page .gg-cat-card,
-  .gg-home-page .gg-cat-img-wrap,
-  .gg-home-page .gg-cat-img-wrap img,
-  .gg-home-page .gg-cat-img-wrap::before,
-  .gg-home-page .gg-cat-img-wrap::after,
-  .gg-home-page .gg-cat-image-arrow,
-  .gg-home-page .gg-cat-image-arrow svg,
-  .gg-home-page .gg-cat-meta,
-  .gg-home-page .gg-cat-name,
-  .gg-home-page .gg-home-fabric-card,
-  .gg-home-page .gg-home-fabric-image img,
-  .gg-home-page .gg-home-fabric-image::after,
-  .gg-home-page .gg-home-fabric-name,
-  .gg-home-page .gg-home-fabric-arrow {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
-
-  .gg-home-page .gg-cat-card:hover,
-  .gg-home-page .gg-home-fabric-card:hover {
-    transform: none;
-  }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img,
-  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img {
-    transform: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   16. LIGHTWEIGHT KEYFRAMES
-   -------------------------------------------------------------------------- */
-@keyframes gg-collection-rise {
-  from {
-    opacity: 0;
-    translate: 0 18px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes gg-collection-orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes gg-collection-image-sweep {
-  0% {
-    left: -75%;
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  100% {
-    left: 135%;
-    opacity: 0;
-  }
-}
-
-/* Category marquee styles are consolidated at the end of this file. */
-
-/* 03 — SUSTAINABILITY / CERTIFICATIONS */
-.gg-home-page .gg-certs-band {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--gg-home-brown-deep);
-  color: var(--gg-home-paper);
-}
-
-.gg-home-page .gg-certs-band::before,
-.gg-home-page .gg-certs-band::after {
-  position: absolute;
-  z-index: -1;
-  content: "";
-  pointer-events: none;
-}
-
-.gg-home-page .gg-certs-band::before {
-  inset: 0;
-  opacity: 0.24;
-  background-image: radial-gradient(rgba(236, 229, 217, 0.2) 0.65px, transparent 0.8px);
-  background-size: 8px 8px;
-  mask-image: linear-gradient(90deg, #000, transparent 78%);
-}
-
-.gg-home-page .gg-certs-band::after {
-  top: -35%;
-  right: -8%;
-  width: 52%;
-  height: 150%;
-  border: 1px solid rgba(236, 229, 217, 0.12);
-  border-radius: 50%;
-  box-shadow: 0 0 0 35px rgba(236, 229, 217, 0.025), 0 0 0 70px rgba(236, 229, 217, 0.02);
-}
-
-.gg-home-page .gg-certs-intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.gg-home-page .gg-certs-copy {
-  max-width: 760px;
-}
-
-.gg-home-page .gg-certs-band .gg-section-title {
-  max-width: 16ch;
-  color: var(--gg-home-paper);
-}
-
-.gg-home-page .gg-certs-band .gg-serif-body {
-  max-width: 65ch;
-  color: rgba(244, 240, 231, 0.78);
-}
-
-.gg-home-page .gg-certs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: clamp(2.6rem, 4.5vw, 4rem);
-  border: 1px solid rgba(244, 240, 231, 0.22);
-  background: rgba(244, 240, 231, 0.22);
-}
-
-.gg-home-page .gg-cert-card {
-  display: flex;
-  min-width: 0;
-  min-height: 225px;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(1.2rem, 2vw, 1.75rem);
-  background: rgba(73, 53, 45, 0.72);
-  color: var(--gg-home-paper);
-  text-decoration: none;
-  transition: background 260ms ease;
-}
-
-.gg-home-page .gg-cert-card-top {
-  display: flex;
-  width: 100%;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.8rem;
-  color: #d8b7a1;
-}
-
-.gg-home-page .gg-cert-card-top svg {
-  flex: 0 0 auto;
-}
-
-.gg-home-page .gg-cert-code {
-  color: var(--gg-home-paper);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.3rem, 1.75vw, 1.75rem);
-  font-weight: 400;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.gg-home-page .gg-cert-scope {
-  display: block;
-  margin-top: 1rem;
-  color: #d4a88e;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.gg-home-page .gg-cert-description {
-  display: block;
-  margin-top: 0.65rem;
-  color: rgba(244, 240, 231, 0.74);
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 0.94rem;
-  line-height: 1.62;
-}
-
-.gg-home-page .gg-cert-read {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 1.2rem;
-  color: #e4c2ae;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* ==========================================================================
-   04 — WHY GREATERGOOD / MISSION
-
+   06 — MISSION / WHY GREATERGOOD
    ========================================================================== */
-
-
-/* --------------------------------------------------------------------------
-   SECTION
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-mission-section {
   position: relative;
   width: 100%;
@@ -1138,443 +647,121 @@
   overflow: hidden;
 }
 
-
-/* --------------------------------------------------------------------------
-   MAIN LAYOUT
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-mission-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-
   align-items: center;
-
   column-gap: clamp(2.5rem, 6vw, 6.5rem);
   row-gap: 3rem;
-
   width: 100%;
   min-width: 0;
 }
-
-
-/* --------------------------------------------------------------------------
-   LEFT CONTENT
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-mission-copy {
   position: relative;
-
   width: 100%;
   max-width: 610px;
   min-width: 0;
-
   padding-block: clamp(0.5rem, 2vw, 1.5rem);
 }
 
-
-/* --------------------------------------------------------------------------
-   SECTION TITLE
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-mission-copy .gg-section-title {
   max-width: 13ch;
-
   margin-top: 0;
-
   color: var(--gg-home-ink, #28382e);
-
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(2.8rem, 4.7vw, 5rem);
   font-weight: 500;
-
   line-height: 1.04;
   letter-spacing: -0.045em;
-
   text-wrap: balance;
 }
 
-
-/* --------------------------------------------------------------------------
-   BODY CONTENT
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-mission-copy .gg-serif-body {
   max-width: 54ch;
-
   margin-top: 1.4rem;
   margin-bottom: 1.7rem;
-
   color: var(--gg-home-muted, #74736a);
-
   font-family: var(--font-serif, Georgia, serif);
   font-size: clamp(0.98rem, 1.08vw, 1.1rem);
   font-weight: 400;
-
   line-height: 1.85;
   text-wrap: pretty;
 }
 
-
-/* --------------------------------------------------------------------------
-   MISSION IMAGE FRAME
-   Important: Aspect ratio is applied to the image,
-   NOT the entire figure, so caption will not get cropped.
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-mission-image {
   position: relative;
-
   display: flex;
   flex-direction: column;
-
   width: 100%;
   min-width: 0;
   max-width: 100%;
-
   margin: 0;
-
   padding: clamp(0.55rem, 1.15vw, 0.9rem);
-
   box-sizing: border-box;
-
   border: 1px solid rgba(73, 53, 45, 0.24);
-
   background: rgba(250, 248, 241, 0.78);
-
   border-radius: 3px;
-
-  box-shadow:
-    0 2px 5px rgba(49, 42, 32, 0.025),
-    0 16px 42px rgba(49, 42, 32, 0.075),
-    0 35px 65px rgba(49, 42, 32, 0.035);
-
+  box-shadow: 0 2px 5px rgba(49, 42, 32, 0.025), 0 16px 42px rgba(49, 42, 32, 0.075), 0 35px 65px rgba(49, 42, 32, 0.035);
   overflow: hidden;
-
-  transition:
-    box-shadow 400ms ease,
-    border-color 400ms ease;
+  transition: box-shadow 400ms ease, border-color 400ms ease;
 }
-
-
-/* --------------------------------------------------------------------------
-   MAIN IMAGE
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-mission-image img {
   position: relative;
   z-index: 0;
-
   display: block;
-
   width: 100%;
   max-width: 100%;
-
   height: auto;
   aspect-ratio: 4 / 4.45;
-
   object-fit: cover;
   object-position: center 42%;
-
   border-radius: 2px;
-
   transform: scale(1);
-
-  transition:
-    transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 600ms ease;
+  transition: transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 600ms ease;
 }
-
-
-/* --------------------------------------------------------------------------
-   IMAGE HOVER EFFECT
-   -------------------------------------------------------------------------- */
 
 @media (hover: hover) and (pointer: fine) {
-
   .gg-home-page .gg-mission-image:hover {
     border-color: rgba(73, 53, 45, 0.38);
-
-    box-shadow:
-      0 3px 8px rgba(49, 42, 32, 0.04),
-      0 22px 55px rgba(49, 42, 32, 0.11);
+    box-shadow: 0 3px 8px rgba(49, 42, 32, 0.04), 0 22px 55px rgba(49, 42, 32, 0.11);
   }
-
-  .gg-home-page .gg-mission-image:hover img {
-    transform: scale(1.025);
-    filter: brightness(1.025);
-  }
-
+  .gg-home-page .gg-mission-image:hover img { transform: scale(1.025); filter: brightness(1.025); }
 }
-
-
-/* --------------------------------------------------------------------------
-   IMAGE CAPTION
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-mission-image figcaption {
   position: relative;
   z-index: 1;
-
   display: block;
-
   width: 100%;
   box-sizing: border-box;
-
   margin: 0;
   padding: 1rem 0.2rem 0.15rem;
-
   background: rgba(250, 248, 241, 0.78);
-
   color: var(--gg-home-muted, #74736a);
-
   font-family: var(--font-serif, Georgia, serif);
   font-size: clamp(0.8rem, 0.9vw, 0.88rem);
-
   font-style: italic;
   font-weight: 400;
-
   line-height: 1.65;
 }
-
-
-/* --------------------------------------------------------------------------
-   IMAGE PLACEHOLDER
-   For cases where the actual image is not available.
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-mission-image--placeholder {
   display: grid;
   place-items: center;
-
   width: 100%;
   min-height: clamp(340px, 42vw, 560px);
-
   aspect-ratio: 4 / 4.45;
-
   border: 1px solid rgba(73, 53, 45, 0.18);
   border-radius: 3px;
-
-  background:
-    radial-gradient(
-      circle at 75% 20%,
-      rgba(255, 255, 255, 0.32),
-      transparent 32%
-    ),
-    linear-gradient(
-      135deg,
-      #ded5c7 0%,
-      #bbb6a6 48%,
-      #788274 100%
-    );
-
+  background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.32), transparent 32%), linear-gradient(135deg, #ded5c7 0%, #bbb6a6 48%, #788274 100%);
   overflow: hidden;
 }
 
-
 /* ==========================================================================
-   LARGE TABLET — 1024px
+   07 — JOURNAL SECTION
    ========================================================================== */
-
-@media (max-width: 1024px) {
-
-  .gg-home-page .gg-mission-layout {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-
-    column-gap: clamp(1.8rem, 3.5vw, 3rem);
-    row-gap: 2.5rem;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title {
-    font-size: clamp(2.5rem, 4.5vw, 3.6rem);
-  }
-
-  .gg-home-page .gg-mission-copy .gg-serif-body {
-    font-size: 0.98rem;
-    line-height: 1.8;
-  }
-
-  .gg-home-page .gg-mission-image img {
-    aspect-ratio: 4 / 4.35;
-    object-position: center 40%;
-  }
-
-}
-
-
-/* ==========================================================================
-   TABLET PORTRAIT — 900px
-   Switch to a spacious stacked layout.
-   ========================================================================== */
-
-@media (max-width: 900px) {
-
-  .gg-home-page .gg-mission-layout {
-    grid-template-columns: minmax(0, 1fr);
-
-    align-items: start;
-
-    gap: 2.4rem;
-  }
-
-  .gg-home-page .gg-mission-copy {
-    max-width: 720px;
-    padding-block: 0;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title {
-    max-width: 15ch;
-    font-size: clamp(2.8rem, 6vw, 4.2rem);
-  }
-
-  .gg-home-page .gg-mission-copy .gg-serif-body {
-    max-width: 65ch;
-    margin-top: 1.1rem;
-  }
-
-  .gg-home-page .gg-mission-image {
-    width: min(100%, 680px);
-    margin-inline: auto;
-  }
-
-  .gg-home-page .gg-mission-image img {
-    aspect-ratio: 4 / 4.3;
-    object-position: center 40%;
-  }
-
-}
-
-
-/* ==========================================================================
-   MOBILE — 767px
-   ========================================================================== */
-
-@media (max-width: 767px) {
-
-  .gg-home-page .gg-mission-layout {
-    gap: 2rem;
-  }
-
-  .gg-home-page .gg-mission-copy {
-    max-width: 100%;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title {
-    max-width: 13ch;
-
-    font-size: clamp(2.45rem, 8vw, 3.5rem);
-
-    line-height: 1.06;
-    letter-spacing: -0.04em;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-serif-body {
-    max-width: 100%;
-
-    margin-top: 1rem;
-    margin-bottom: 1.3rem;
-
-    font-size: 0.97rem;
-    line-height: 1.8;
-  }
-
-  .gg-home-page .gg-mission-image {
-    width: 100%;
-    max-width: 100%;
-
-    padding: 0.55rem;
-  }
-
-  .gg-home-page .gg-mission-image img {
-    aspect-ratio: 4 / 4.25;
-    object-position: center 37%;
-  }
-
-  .gg-home-page .gg-mission-image figcaption {
-    padding: 0.8rem 0.15rem 0.1rem;
-
-    font-size: 0.82rem;
-    line-height: 1.6;
-  }
-
-  .gg-home-page .gg-mission-image--placeholder {
-    min-height: 380px;
-    aspect-ratio: 4 / 4.25;
-  }
-
-}
-
-
-/* ==========================================================================
-   SMALL MOBILE — 480px
-   ========================================================================== */
-
-@media (max-width: 480px) {
-
-  .gg-home-page .gg-mission-layout {
-    gap: 1.6rem;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title {
-    font-size: clamp(2.25rem, 9vw, 2.9rem);
-    line-height: 1.08;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-serif-body {
-    font-size: 0.93rem;
-    line-height: 1.75;
-  }
-
-  .gg-home-page .gg-mission-image {
-    padding: 0.45rem;
-  }
-
-  .gg-home-page .gg-mission-image img {
-    aspect-ratio: 4 / 4.2;
-    object-position: center 35%;
-  }
-
-  .gg-home-page .gg-mission-image figcaption {
-    padding-top: 0.7rem;
-    font-size: 0.78rem;
-  }
-
-  .gg-home-page .gg-mission-image--placeholder {
-    min-height: 320px;
-  }
-
-}
-
-
-/* ==========================================================================
-   REDUCED MOTION ACCESSIBILITY
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .gg-home-page .gg-mission-image,
-  .gg-home-page .gg-mission-image img {
-    transition: none !important;
-  }
-
-  .gg-home-page .gg-mission-image:hover img {
-    transform: none;
-  }
-
-}
-
-
-
-/* ==========================================================================
-   06 — JOURNAL SECTION
-   GREATERGOOD ECO | PREMIUM EDITORIAL DESIGN
-   Desktop: 3 Columns | Tablet: 2 Columns | Mobile: 1 Column
-   ========================================================================== */
-
-
-/* --------------------------------------------------------------------------
-   SECTION
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-journal-section {
   position: relative;
   isolation: isolate;
@@ -1585,181 +772,92 @@
   overflow: hidden;
 }
 
-
-/* --------------------------------------------------------------------------
-   JOURNAL GRID
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-journal-home-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-
+  align-items: stretch;
   gap: clamp(1.4rem, 2.4vw, 2.4rem);
-
   width: 100%;
   margin-top: clamp(2.2rem, 3.5vw, 3.5rem);
 }
-
-
-/* --------------------------------------------------------------------------
-   JOURNAL CARD
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-journal-card {
   position: relative;
   display: flex;
   flex-direction: column;
-
   width: 100%;
   min-width: 0;
   height: 100%;
-
+  padding-bottom: 1.25rem;
   color: var(--gg-home-ink, #26382e);
   text-decoration: none;
-
-  transition: transform 400ms ease;
-
+  border-bottom: 1px solid rgba(50, 60, 45, 0.15);
+  transition: transform 400ms ease, border-color 300ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle card movement */
-
 @media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-journal-card:hover {
-    transform: translateY(-5px);
-  }
+  .gg-home-page .gg-journal-card:hover { transform: translateY(-5px); border-bottom-color: var(--gg-home-rust, #a65d43); }
 }
 
-
-/* --------------------------------------------------------------------------
-   JOURNAL IMAGE WRAPPER
-   -------------------------------------------------------------------------- */
-
-.gg-home-page .gg-journal-thumb {
+.gg-home-page .gg-journal-thumb,
+.gg-home-page .gg-journal-card--1 .gg-journal-thumb {
   position: relative;
   display: block;
-
+  flex: none;
   width: 100%;
-  aspect-ratio: 4 / 3.1;
-
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   isolation: isolate;
-
   background: var(--gg-home-cream-deep, #e9e5d9);
-
   border-radius: 3px;
 }
 
-/* Featured first card */
-
-.gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-  aspect-ratio: 4 / 3.45;
-}
-
-
-/* --------------------------------------------------------------------------
-   IMAGE STYLING
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-journal-thumb img {
   display: block;
-
   width: 100%;
   height: 100%;
   max-width: 100%;
-
   object-fit: cover;
-  object-position: center center;
-
+  object-position: center 42%;
   transform: scale(1);
-
-  transition:
-    transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 700ms ease;
+  transition: transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 700ms ease;
 }
 
-
-/* --------------------------------------------------------------------------
-   IMAGE OVERLAY
-   -------------------------------------------------------------------------- */
-
 .gg-home-page .gg-journal-thumb::after {
-  content: "";
-
   position: absolute;
   inset: 0;
   z-index: 1;
-
-  pointer-events: none;
-
-  background: linear-gradient(
-    180deg,
-    rgba(20, 30, 20, 0.06) 0%,
-    transparent 38%,
-    rgba(20, 30, 20, 0.24) 100%
-  );
-
+  content: "";
+  background: linear-gradient(180deg, rgba(20, 30, 20, 0.06) 0%, transparent 38%, rgba(20, 30, 20, 0.24) 100%);
   opacity: 0.75;
-
+  pointer-events: none;
   transition: opacity 500ms ease;
 }
 
-
-/* --------------------------------------------------------------------------
-   IMAGE HOVER
-   -------------------------------------------------------------------------- */
-
 @media (hover: hover) and (pointer: fine) {
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img {
-    transform: scale(1.07);
-  }
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-thumb::after {
-    opacity: 1;
-  }
-
+  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img { transform: scale(1.07); }
+  .gg-home-page .gg-journal-card:hover .gg-journal-thumb::after { opacity: 1; }
 }
-
-
-/* --------------------------------------------------------------------------
-   IMAGE ARROW
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-journal-image-arrow {
   position: absolute;
   z-index: 3;
-
   right: 1rem;
   bottom: 1rem;
-
   display: grid;
   place-items: center;
-
   width: 46px;
   height: 46px;
-
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
-
   background: var(--gg-home-paper, #f7f5ee);
   color: var(--gg-home-ink, #26382e);
-
   opacity: 0;
   visibility: hidden;
-
   transform: translateY(10px) rotate(-35deg);
-
-  transition:
-    opacity 350ms ease,
-    visibility 350ms ease,
-    transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    background 300ms ease,
-    color 300ms ease;
+  transition: opacity 350ms ease, visibility 350ms ease, transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1), background 300ms ease, color 300ms ease;
 }
-
-/* Arrow SVG */
 
 .gg-home-page .gg-journal-image-arrow svg {
   width: 18px;
@@ -1767,176 +865,85 @@
   transition: transform 300ms ease;
 }
 
-/* Hover arrow */
-
 @media (hover: hover) and (pointer: fine) {
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) rotate(0);
-  }
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow svg {
-    transform: translateX(2px);
-  }
-
-  .gg-home-page .gg-journal-image-arrow:hover {
-    background: var(--gg-home-ink, #26382e);
-    color: var(--gg-home-paper, #f7f5ee);
-  }
-
+  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow { opacity: 1; visibility: visible; transform: translateY(0) rotate(0); }
+  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow svg { transform: translateX(2px); }
+  .gg-home-page .gg-journal-image-arrow:hover { background: var(--gg-home-ink, #26382e); color: var(--gg-home-paper, #f7f5ee); }
 }
-
-
-/* --------------------------------------------------------------------------
-   JOURNAL CONTENT
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-journal-kicker {
   position: relative;
-
   display: flex;
   align-items: center;
   gap: 0.65rem;
-
   width: fit-content;
-
+  max-width: 100%;
   margin-top: 1.35rem;
-
   color: var(--gg-home-rust, #a65d43);
-
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 0.67rem;
   font-weight: 700;
-
   letter-spacing: 0.15em;
   line-height: 1.5;
-
   text-transform: uppercase;
 }
 
-/* Small decorative category dot */
-
 .gg-home-page .gg-journal-kicker::before {
   content: "";
-
   display: inline-block;
   flex: 0 0 6px;
-
   width: 6px;
   height: 6px;
-
   border-radius: 50%;
-
   background: var(--gg-home-rust, #a65d43);
 }
-
-
-/* --------------------------------------------------------------------------
-   JOURNAL TITLE
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-journal-title {
   position: relative;
-
   display: block;
-
   max-width: 25ch;
-
+  min-height: 2.32em;
   margin-top: 0.65rem;
-
   color: var(--gg-home-ink, #26382e);
-
   font-family: var(--font-display, Georgia, serif);
   font-size: clamp(1.55rem, 2.15vw, 2.1rem);
   font-weight: 500;
-
   line-height: 1.16;
   letter-spacing: -0.035em;
-
   text-wrap: balance;
-
+  overflow-wrap: break-word;
   transition: color 300ms ease;
 }
 
-/* Elegant title separator */
-
 .gg-home-page .gg-journal-title::after {
   content: "";
-
   display: block;
-
   width: 34px;
   height: 1px;
-
   margin-top: 0.95rem;
-
   background: var(--gg-home-rust, #a65d43);
-
   transition: width 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
-/* Title hover */
-
 @media (hover: hover) and (pointer: fine) {
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-title {
-    color: var(--gg-home-rust, #a65d43);
-  }
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-title::after {
-    width: 68px;
-  }
-
+  .gg-home-page .gg-journal-card:hover .gg-journal-title { color: var(--gg-home-rust, #a65d43); }
+  .gg-home-page .gg-journal-card:hover .gg-journal-title::after { width: 68px; }
 }
-
-
-/* --------------------------------------------------------------------------
-   JOURNAL DESCRIPTION
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-journal-excerpt {
   display: block;
-
   max-width: 52ch;
-
+  min-height: 3.6em;
   margin-top: 0.8rem;
   margin-bottom: 0;
-
   color: var(--gg-home-muted, #77766c);
-
   font-family: var(--font-serif, Georgia, serif);
   font-size: clamp(0.92rem, 1vw, 1.02rem);
   font-weight: 400;
-
   line-height: 1.8;
-
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
-
-
-/* --------------------------------------------------------------------------
-   CARD BOTTOM DETAIL
-   -------------------------------------------------------------------------- */
-
-.gg-home-page .gg-journal-card {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(50, 60, 45, 0.15);
-}
-
-@media (hover: hover) and (pointer: fine) {
-
-  .gg-home-page .gg-journal-card:hover {
-    border-bottom-color: var(--gg-home-rust, #a65d43);
-  }
-
-}
-
-
-/* --------------------------------------------------------------------------
-   KEYBOARD ACCESSIBILITY
-   -------------------------------------------------------------------------- */
 
 .gg-home-page .gg-journal-card:focus-visible {
   outline: 2px solid var(--gg-home-rust, #a65d43);
@@ -1949,208 +956,20 @@
   transform: translateY(0) rotate(0);
 }
 
-
 /* ==========================================================================
-   TABLET RESPONSIVE — 1024px
+   08 — SOCIAL / INSTAGRAM + NEWSLETTER
    ========================================================================== */
-
-@media (max-width: 1024px) {
-
-  .gg-home-page .gg-journal-home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.4rem 1.5rem;
-    margin-top: 2.5rem;
-  }
-
-  .gg-home-page .gg-journal-thumb,
-  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-    aspect-ratio: 4 / 3;
-  }
-
-  .gg-home-page .gg-journal-title {
-    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
-  }
-
-  .gg-home-page .gg-journal-excerpt {
-    font-size: 0.96rem;
-  }
-
-  .gg-home-page .gg-journal-image-arrow {
-    width: 42px;
-    height: 42px;
-  }
-
-}
-
-
-/* ==========================================================================
-   MOBILE RESPONSIVE — 767px
-   ========================================================================== */
-
-@media (max-width: 767px) {
-
-  .gg-home-page .gg-journal-section {
-    padding-top: 3.2rem;
-    padding-bottom: 3.2rem;
-  }
-
-  .gg-home-page .gg-journal-home-grid {
-    grid-template-columns: 1fr;
-
-    gap: 2.5rem;
-
-    margin-top: 2rem;
-  }
-
-  .gg-home-page .gg-journal-card {
-    width: 100%;
-    padding-bottom: 1.3rem;
-  }
-
-  .gg-home-page .gg-journal-thumb,
-  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-    aspect-ratio: 4 / 3;
-  }
-
-  .gg-home-page .gg-journal-thumb img {
-    object-position: center center;
-  }
-
-  .gg-home-page .gg-journal-thumb::before {
-    top: 0.8rem;
-    left: 0.8rem;
-
-    width: 38px;
-    height: 38px;
-  }
-
-  .gg-home-page .gg-journal-image-arrow {
-    right: 0.8rem;
-    bottom: 0.8rem;
-
-    width: 40px;
-    height: 40px;
-  }
-
-  .gg-home-page .gg-journal-kicker {
-    margin-top: 1rem;
-    font-size: 0.64rem;
-  }
-
-  .gg-home-page .gg-journal-title {
-    max-width: 30ch;
-
-    margin-top: 0.55rem;
-
-    font-size: clamp(1.5rem, 5.5vw, 1.85rem);
-    line-height: 1.2;
-  }
-
-  .gg-home-page .gg-journal-title::after {
-    margin-top: 0.75rem;
-  }
-
-  .gg-home-page .gg-journal-excerpt {
-    max-width: 60ch;
-
-    margin-top: 0.7rem;
-
-    font-size: 0.95rem;
-    line-height: 1.75;
-  }
-
-}
-
-
-/* ==========================================================================
-   SMALL MOBILE — 480px
-   ========================================================================== */
-
-@media (max-width: 480px) {
-
-  .gg-home-page .gg-journal-section {
-    padding-top: 2.7rem;
-    padding-bottom: 2.7rem;
-  }
-
-  .gg-home-page .gg-journal-home-grid {
-    gap: 2rem;
-    margin-top: 1.7rem;
-  }
-
-  .gg-home-page .gg-journal-thumb,
-  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-    aspect-ratio: 4 / 3;
-  }
-
-  .gg-home-page .gg-journal-title {
-    font-size: clamp(1.4rem, 6vw, 1.65rem);
-  }
-
-  .gg-home-page .gg-journal-excerpt {
-    font-size: 0.91rem;
-    line-height: 1.7;
-  }
-
-}
-
-
-/* ==========================================================================
-   TOUCH DEVICES — ALWAYS SHOW ARROW
-   ========================================================================== */
-
-@media (hover: none) {
-
-  .gg-home-page .gg-journal-image-arrow {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) rotate(0);
-  }
-
-}
-
-
-/* ==========================================================================
-   REDUCED MOTION
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .gg-home-page .gg-journal-card,
-  .gg-home-page .gg-journal-thumb img,
-  .gg-home-page .gg-journal-thumb::after,
-  .gg-home-page .gg-journal-image-arrow,
-  .gg-home-page .gg-journal-image-arrow svg,
-  .gg-home-page .gg-journal-title,
-  .gg-home-page .gg-journal-title::after {
-    transition: none !important;
-  }
-
-  .gg-home-page .gg-journal-card:hover {
-    transform: none;
-  }
-
-  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img {
-    transform: none;
-  }
-
-}
-
-/* 07 — SOCIAL + NEWSLETTER */
-.gg-home-page .gg-community-section {
-  background: #e7e0d4;
-}
+.gg-home-page .gg-community-section { background: #e7e0d4; }
 
 .gg-home-page .gg-community-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
+  min-width: 0;
 }
 
-.gg-home-page .gg-community-heading .gg-section-title {
-  max-width: 16ch;
-}
+.gg-home-page .gg-community-heading .gg-section-title { max-width: 16ch; }
 
 .gg-home-page .gg-community-actions {
   display: flex;
@@ -2173,9 +992,7 @@
   cursor: pointer;
 }
 
-.gg-home-page .gg-instagram-motion-toggle:hover {
-  color: var(--gg-home-ink);
-}
+.gg-home-page .gg-instagram-motion-toggle:hover { color: var(--gg-home-ink); }
 
 .gg-home-page .gg-instagram-motion-toggle:focus-visible,
 .gg-home-page .gg-instagram-grid:focus-visible {
@@ -2191,9 +1008,7 @@
   margin-top: clamp(1.8rem, 3.3vw, 2.8rem);
 }
 
-.gg-home-page .gg-instagram-grid::-webkit-scrollbar {
-  display: none;
-}
+.gg-home-page .gg-instagram-grid::-webkit-scrollbar { display: none; }
 
 .gg-home-page .gg-instagram-track {
   display: flex;
@@ -2242,9 +1057,7 @@
 }
 
 @keyframes ggInstagramMarquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 .gg-home-page .gg-newsletter-box {
@@ -2269,19 +1082,15 @@
   text-wrap: balance;
 }
 
-.gg-home-page .gg-newsletter-copy .gg-serif-body {
-  margin-top: 0.8rem;
-}
-
-.gg-home-page .gg-newsletter-form-wrap {
-  min-width: 0;
-}
+.gg-home-page .gg-newsletter-copy .gg-serif-body { margin-top: 0.8rem; }
+.gg-home-page .gg-newsletter-form-wrap { min-width: 0; }
 
 .gg-home-page .gg-newsletter-form {
   display: flex;
   align-items: stretch;
   gap: 0.55rem;
   width: 100%;
+  min-width: 0;
 }
 
 .gg-home-page .gg-newsletter-input {
@@ -2301,10 +1110,7 @@
   transition: border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
 
-.gg-home-page .gg-newsletter-input::placeholder {
-  color: #81796d;
-  opacity: 1;
-}
+.gg-home-page .gg-newsletter-input::placeholder { color: #81796d; opacity: 1; }
 
 .gg-home-page .gg-newsletter-input:focus {
   border-color: var(--gg-home-rust);
@@ -2351,33 +1157,16 @@
   color: var(--gg-home-ink);
 }
 
-.gg-home-page .gg-newsletter-success svg {
-  flex: 0 0 auto;
-  color: var(--gg-home-rust);
-}
-
+.gg-home-page .gg-newsletter-success svg { flex: 0 0 auto; color: var(--gg-home-rust); }
 .gg-home-page .gg-newsletter-success strong,
-.gg-home-page .gg-newsletter-success span {
-  display: block;
-}
+.gg-home-page .gg-newsletter-success span { display: block; }
+.gg-home-page .gg-newsletter-success strong { font-family: var(--font-display, Georgia, serif); font-size: 1.3rem; font-weight: 500; }
+.gg-home-page .gg-newsletter-success span { margin-top: 0.25rem; color: var(--gg-home-muted); font-size: 0.84rem; line-height: 1.55; }
 
-.gg-home-page .gg-newsletter-success strong {
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.3rem;
-  font-weight: 500;
-}
-
-.gg-home-page .gg-newsletter-success span {
-  margin-top: 0.25rem;
-  color: var(--gg-home-muted);
-  font-size: 0.84rem;
-  line-height: 1.55;
-}
-
-/* 08 — PRODUCTS */
-.gg-home-page .gg-products-section {
-  background: var(--gg-home-paper);
-}
+/* ==========================================================================
+   09 — HOME PRODUCTS
+   ========================================================================== */
+.gg-home-page .gg-products-section { background: var(--gg-home-paper); }
 
 .gg-home-page .gg-products-grid-4 {
   display: grid;
@@ -2392,11 +1181,8 @@
   border-top: 1px solid var(--gg-home-line);
 }
 
-.gg-home-page .gg-products-grid-4 > * {
-  min-width: 0;
-}
+.gg-home-page .gg-products-grid-4 > * { min-width: 0; }
 
-/* Empty states */
 .gg-home-page .gg-home-empty-state {
   margin: 2rem 0 0;
   padding: 1.1rem 1.25rem;
@@ -2412,48 +1198,10 @@
   color: rgba(244, 240, 231, 0.8);
 }
 
-/* Hover states — only on devices that actually support hover. */
 @media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-editorial-link:hover {
-    color: var(--gg-home-rust);
-    gap: 0.9rem;
-  }
-
-  .gg-home-page .gg-editorial-link--light:hover {
-    color: #e2bda8;
-  }
-
-  .gg-home-page .gg-editorial-link:hover svg {
-    transform: translate(2px, -2px);
-  }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-img-wrap img,
-  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-image img,
-  .gg-home-page .gg-value-card:hover .gg-value-card-img img,
-  .gg-home-page .gg-journal-card:hover .gg-journal-thumb img {
-    transform: scale(1.045);
-  }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow,
-  .gg-home-page .gg-journal-card:hover .gg-journal-image-arrow {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .gg-home-page .gg-cat-card:hover .gg-cat-image-arrow {
-    background: rgba(38, 34, 29, 0.52);
-  }
-
-  .gg-home-page .gg-home-fabric-card:hover .gg-home-fabric-arrow {
-    border-color: var(--gg-home-brown);
-    background: var(--gg-home-brown);
-    color: #fff;
-  }
-
-  .gg-home-page .gg-cert-card:hover {
-    background: #5b4035;
-  }
-
+  .gg-home-page .gg-editorial-link:hover { color: var(--gg-home-rust); gap: 0.9rem; }
+  .gg-home-page .gg-editorial-link--light:hover { color: #e2bda8; }
+  .gg-home-page .gg-editorial-link:hover svg { transform: translate(2px, -2px); }
   .gg-home-page .gg-newsletter-submit:hover {
     transform: translateY(-2px);
     border-color: var(--gg-home-brown-deep);
@@ -2461,439 +1209,763 @@
   }
 }
 
-/* Tablet and compact desktop */
+/* ==========================================================================
+   10 — RESPONSIVE CATEGORY, FABRIC, MISSION, JOURNAL + PRODUCT GRID
+   ========================================================================== */
 @media (max-width: 1100px) {
-  .gg-home-page .gg-container {
-    width: min(calc(100% - 56px), var(--gg-home-container));
-  }
-
-  .gg-home-page .gg-categories-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .gg-home-page .gg-home-fabric-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .gg-home-page .gg-cert-card {
-    min-height: 205px;
-  }
-
-  .gg-home-page .gg-products-grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .gg-home-page .gg-section {
-    padding-block: 4.25rem;
-  }
-
-  .gg-home-page .gg-home-hero--image-only {
-    height: clamp(430px, 66svh, 650px);
-    min-height: 400px;
-  }
-
-  .gg-home-page .gg-certs-intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.3rem;
-  }
-
-  .gg-home-page .gg-certs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gg-home-page .gg-mission-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-    gap: 2rem;
-  }
-
-  .gg-home-page .gg-values-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2rem;
-  }
-
-  .gg-home-page .gg-newsletter-box {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-  .gg-home-page .gg-container {
-    width: calc(100% - 36px);
-  }
-
-  .gg-home-page .gg-section {
-    padding-block: 3.5rem;
-  }
-
-  .gg-home-page .gg-section-title {
-    font-size: clamp(2.15rem, 9.2vw, 3.25rem);
-    line-height: 1.02;
-  }
-
-  .gg-home-page .gg-eyebrow {
-    font-size: 0.61rem;
-    letter-spacing: 0.14em;
-  }
-
-  .gg-home-page .gg-section-heading,
-  .gg-home-page .gg-community-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-
-  .gg-home-page .gg-editorial-link {
-    min-height: 36px;
-    font-size: 0.65rem;
-  }
-
-  .gg-home-page .gg-home-hero--image-only {
-    height: clamp(390px, 59svh, 560px);
-    min-height: 370px;
-  }
-
-  .gg-home-page .gg-home-hero-media img {
-    object-position: 55% center;
-    filter: saturate(0.86) contrast(1.02);
-  }
-
-  .gg-home-page .gg-categories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem 0.7rem;
-    margin-top: 1.75rem;
-  }
-
-  .gg-home-page .gg-cat-img-wrap {
-    aspect-ratio: 3 / 4.2;
-  }
-
-  .gg-home-page .gg-cat-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-top: 0.7rem;
-  }
-
-  .gg-home-page .gg-cat-name {
-    font-size: 1.08rem;
-  }
-
-  .gg-home-page .gg-cat-count {
-    font-size: 0.55rem;
-  }
-
-  .gg-home-page .gg-cat-image-arrow {
-    right: 0.55rem;
-    bottom: 0.55rem;
-    width: 32px;
-    height: 32px;
-    opacity: 1;
-    transform: none;
-  }
-
-  .gg-home-page .gg-home-fabric-section {
-    padding-block: 3.3rem;
-  }
-
-  .gg-home-page .gg-home-fabric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.35rem 0.8rem;
-  }
-
-  .gg-home-page .gg-home-fabric-image {
-    aspect-ratio: 1 / 1.05;
-  }
-
-  .gg-home-page .gg-home-fabric-name {
-    margin-top: 0.65rem;
-    font-size: 1.02rem;
-  }
-
-  .gg-home-page .gg-certs-band .gg-section-title {
-    font-size: clamp(2.25rem, 9vw, 3.2rem);
-  }
-
-  .gg-home-page .gg-certs-band .gg-serif-body {
-    font-size: 0.98rem;
-  }
-
-  .gg-home-page .gg-certs-grid {
-    margin-top: 2rem;
-  }
-
-  .gg-home-page .gg-cert-card {
-    min-height: 210px;
-    padding: 1rem;
-  }
-
-  .gg-home-page .gg-cert-code {
-    font-size: 1.22rem;
-  }
-
-  .gg-home-page .gg-cert-scope {
-    font-size: 0.57rem;
-    letter-spacing: 0.08em;
-  }
-
-  .gg-home-page .gg-cert-description {
-    font-size: 0.86rem;
-  }
-
-  .gg-home-page .gg-mission-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title {
-    max-width: 13ch;
-    font-size: clamp(2.5rem, 10vw, 3.65rem);
-  }
-
-  .gg-home-page .gg-mission-image img {
-    aspect-ratio: 4 / 3.7;
-  }
-
-  .gg-home-page .gg-values-header .gg-section-title {
-    font-size: clamp(2.25rem, 9vw, 3.2rem);
-  }
-
-  .gg-home-page .gg-values-grid {
-    gap: 1.7rem 0.8rem;
-    margin-top: 2rem;
-  }
-
-  .gg-home-page .gg-value-card-img {
-    aspect-ratio: 4 / 4.8;
-  }
-
-  .gg-home-page .gg-value-card-copy {
-    padding-top: 0.75rem;
-  }
-
-  .gg-home-page .gg-value-title {
-    font-size: 1.05rem;
-    letter-spacing: 0.025em;
-  }
-
-  .gg-home-page .gg-value-desc {
-    margin-top: 0.35rem;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-
-  .gg-home-page .gg-journal-home-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-    margin-top: 1.8rem;
-  }
-
-  .gg-home-page .gg-journal-thumb,
-  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-    aspect-ratio: 4 / 3.2;
-  }
-
-  .gg-home-page .gg-journal-image-arrow {
-    opacity: 1;
-    transform: none;
-  }
-
-  .gg-home-page .gg-journal-title {
-    font-size: 1.65rem;
-  }
-
-  .gg-home-page .gg-instagram-group {
-    gap: 1rem;
-    padding-right: 1rem;
-  }
-
-  .gg-home-page .gg-instagram-card {
-    flex-basis: clamp(220px, 74vw, 300px);
-  }
-
-  .gg-home-page .gg-newsletter-box {
-    gap: 1.25rem;
-    margin-top: 2.6rem;
-    padding-top: 2rem;
-  }
-
-  .gg-home-page .gg-newsletter-copy h3 {
-    font-size: clamp(2rem, 8vw, 2.7rem);
-  }
-
-  .gg-home-page .gg-newsletter-form {
-    flex-direction: column;
-  }
-
-  .gg-home-page .gg-newsletter-input,
-  .gg-home-page .gg-newsletter-submit {
-    width: 100%;
-    min-height: 51px;
-  }
-
-  .gg-home-page .gg-products-grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem 0.7rem;
-    margin-top: 1.8rem;
-  }
-}
-
-/* Very small screens */
-@media (max-width: 380px) {
-  .gg-home-page .gg-container {
-    width: calc(100% - 28px);
-  }
-
-  .gg-home-page .gg-home-hero--image-only {
-    height: 390px;
-    min-height: 350px;
-  }
-
-  .gg-home-page .gg-categories-grid,
-  .gg-home-page .gg-certs-grid,
-  .gg-home-page .gg-values-grid,
-  .gg-home-page .gg-products-grid-4 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gg-home-page .gg-cat-img-wrap {
-    aspect-ratio: 5 / 4;
-  }
-
-  .gg-home-page .gg-cert-card {
-    min-height: 175px;
-  }
-
-  .gg-home-page .gg-value-card-img {
-    aspect-ratio: 5 / 4;
-  }
-}
-
-/* Reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .gg-home-page *,
-  .gg-home-page *::before,
-  .gg-home-page *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .gg-home-page .gg-home-hero-media img,
-  .gg-home-page .gg-cat-card:hover img,
-  .gg-home-page .gg-home-fabric-card:hover img,
-  .gg-home-page .gg-value-card:hover img,
-  .gg-home-page .gg-journal-card:hover img {
-    transform: none !important;
-  }
-
-}
-
-/* Consistent journal card and image proportions */
-.gg-home-page .gg-journal-home-grid {
-  align-items: stretch;
-}
-
-.gg-home-page .gg-journal-card,
-.gg-home-page .gg-journal-card--1 {
-  height: 100%;
-  padding-bottom: 1.25rem;
-}
-
-.gg-home-page .gg-journal-thumb,
-.gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-  flex: none;
-  aspect-ratio: 4 / 3;
-}
-
-.gg-home-page .gg-journal-thumb img {
-  object-fit: cover;
-  object-position: center 42%;
-}
-
-.gg-home-page .gg-journal-title {
-  min-height: 2.32em;
-}
-
-.gg-home-page .gg-journal-excerpt {
-  min-height: 3.6em;
+  .gg-home-page .gg-container { width: min(calc(100% - 56px), var(--gg-home-container)); }
+  .gg-home-page .gg-categories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gg-home-page .gg-cat-img-wrap { aspect-ratio: 4 / 4.6; }
+  .gg-home-page .gg-cat-name { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+  .gg-home-page .gg-home-fabric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .gg-home-page .gg-home-fabric-card { padding: 0.8rem; }
+  .gg-home-page .gg-home-fabric-name { font-size: 1.15rem; }
+  .gg-home-page .gg-products-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1024px) {
-  .gg-home-page .gg-journal-thumb,
-  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-    aspect-ratio: 4 / 3;
+  .gg-home-page .gg-mission-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    column-gap: clamp(1.8rem, 3.5vw, 3rem);
+    row-gap: 2.5rem;
   }
+  .gg-home-page .gg-mission-copy .gg-section-title { font-size: clamp(2.5rem, 4.5vw, 3.6rem); }
+  .gg-home-page .gg-mission-copy .gg-serif-body { font-size: 0.98rem; line-height: 1.8; }
+  .gg-home-page .gg-mission-image img { aspect-ratio: 4 / 4.35; object-position: center 40%; }
+  .gg-home-page .gg-journal-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.5rem; margin-top: 2.5rem; }
+  .gg-home-page .gg-journal-thumb,
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb { aspect-ratio: 4 / 3; }
+  .gg-home-page .gg-journal-title { font-size: clamp(1.5rem, 2.5vw, 1.9rem); }
+  .gg-home-page .gg-journal-excerpt { font-size: 0.96rem; }
+  .gg-home-page .gg-journal-image-arrow { width: 42px; height: 42px; }
+}
+
+@media (max-width: 900px) {
+  .gg-home-page .gg-mission-layout { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2.4rem; }
+  .gg-home-page .gg-mission-copy { max-width: 720px; padding-block: 0; }
+  .gg-home-page .gg-mission-copy .gg-section-title { max-width: 15ch; font-size: clamp(2.8rem, 6vw, 4.2rem); }
+  .gg-home-page .gg-mission-copy .gg-serif-body { max-width: 65ch; margin-top: 1.1rem; }
+  .gg-home-page .gg-mission-image { width: min(100%, 680px); margin-inline: auto; }
+  .gg-home-page .gg-mission-image img { aspect-ratio: 4 / 4.3; object-position: center 40%; }
+  .gg-home-page .gg-home-hero--image-only { min-height: 0; }
+}
+
+@media (max-width: 820px) {
+  .gg-home-page .gg-section { padding-block: 4.25rem; }
+  .gg-home-page .gg-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .gg-home-page .gg-newsletter-box { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 
 @media (max-width: 767px) {
+  .gg-home-page .gg-categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.65rem 1rem; margin-top: 1.9rem; }
+  .gg-home-page .gg-cat-img-wrap { aspect-ratio: 3 / 4; }
+  .gg-home-page .gg-cat-image-arrow { width: 38px; height: 38px; opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); }
+  .gg-home-page .gg-cat-meta { gap: 0.4rem; padding-top: 0.85rem; padding-bottom: 0.7rem; }
+  .gg-home-page .gg-cat-name { font-size: clamp(1.05rem, 2.5vw, 1.3rem); }
+  .gg-home-page .gg-cat-count { font-size: 0.56rem; }
+  .gg-home-page .gg-home-fabric-section { padding-block: 3.5rem; }
+  .gg-home-page .gg-fabric-heading { margin-bottom: 2rem; }
+  .gg-home-page .gg-home-fabric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .gg-home-page .gg-home-fabric-card { padding: 0.65rem; }
+  .gg-home-page .gg-home-fabric-image { aspect-ratio: 1 / 1.02; }
+  .gg-home-page .gg-home-fabric-name { margin-top: 0.8rem; font-size: 1.1rem; }
+  .gg-home-page .gg-mission-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .gg-home-page .gg-mission-copy { max-width: 100%; }
+  .gg-home-page .gg-mission-copy .gg-section-title { max-width: 13ch; font-size: clamp(2.45rem, 8vw, 3.5rem); line-height: 1.06; letter-spacing: -0.04em; }
+  .gg-home-page .gg-mission-copy .gg-serif-body { max-width: 100%; margin-top: 1rem; margin-bottom: 1.3rem; font-size: 0.97rem; line-height: 1.8; }
+  .gg-home-page .gg-mission-image { width: 100%; max-width: 100%; padding: 0.55rem; }
+  .gg-home-page .gg-mission-image img { aspect-ratio: 4 / 4.25; object-position: center 37%; }
+  .gg-home-page .gg-mission-image figcaption { padding: 0.8rem 0.15rem 0.1rem; font-size: 0.82rem; line-height: 1.6; }
+  .gg-home-page .gg-mission-image--placeholder { min-height: 380px; aspect-ratio: 4 / 4.25; }
+  .gg-home-page .gg-journal-section { padding-top: 3.2rem; padding-bottom: 3.2rem; }
+  .gg-home-page .gg-journal-home-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 2rem; }
   .gg-home-page .gg-journal-card,
-  .gg-home-page .gg-journal-card--1 {
-    height: auto;
-  }
-
+  .gg-home-page .gg-journal-card--1 { height: auto; }
   .gg-home-page .gg-journal-thumb,
-  .gg-home-page .gg-journal-card--1 .gg-journal-thumb {
-    aspect-ratio: 4 / 3;
-  }
-
-  .gg-home-page .gg-journal-title,
-  .gg-home-page .gg-journal-excerpt {
-    min-height: 0;
-  }
+  .gg-home-page .gg-journal-card--1 .gg-journal-thumb { aspect-ratio: 4 / 3; }
+  .gg-home-page .gg-journal-title { min-height: 0; max-width: 30ch; margin-top: 0.55rem; font-size: clamp(1.5rem, 5.5vw, 1.85rem); line-height: 1.2; }
+  .gg-home-page .gg-journal-title::after { margin-top: 0.75rem; }
+  .gg-home-page .gg-journal-excerpt { min-height: 0; max-width: 60ch; margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.75; }
+  .gg-home-page .gg-journal-image-arrow { right: 0.8rem; bottom: 0.8rem; width: 40px; height: 40px; opacity: 1; visibility: visible; transform: none; }
+  .gg-home-page .gg-journal-kicker { margin-top: 1rem; font-size: 0.64rem; }
+  .gg-home-page .gg-community-heading { align-items: flex-start; flex-direction: column; gap: 1.1rem; }
+  .gg-home-page .gg-community-actions { justify-content: flex-start; }
+  .gg-home-page .gg-instagram-group { gap: 1rem; padding-right: 1rem; }
+  .gg-home-page .gg-instagram-card { flex-basis: clamp(220px, 74vw, 300px); }
+  .gg-home-page .gg-newsletter-box { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2.6rem; padding-top: 2rem; }
+  .gg-home-page .gg-newsletter-copy h3 { font-size: clamp(1.7rem, 6.8vw, 2.35rem); line-height: 1.1; }
+  .gg-home-page .gg-newsletter-form { flex-direction: column; }
+  .gg-home-page .gg-newsletter-input,
+  .gg-home-page .gg-newsletter-submit { width: 100%; min-height: 51px; }
+  .gg-home-page .gg-products-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 0.7rem; margin-top: 1.8rem; }
 }
 
-@media (max-width: 767px) {
-  .gg-home-page .gg-community-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .gg-home-page .gg-community-actions {
-    justify-content: flex-start;
-  }
+@media (max-width: 640px) {
+  .gg-home-page .gg-container { width: calc(100% - 36px); }
+  .gg-home-page .gg-section { padding-block: 3.5rem; }
+  .gg-home-page .gg-section-title,
+  .gg-home-page .gg-community-heading .gg-section-title { font-size: clamp(1.85rem, 7.6vw, 2.8rem); line-height: 1.055; letter-spacing: -0.043em; }
+  .gg-home-page .gg-eyebrow { font-size: 0.61rem; letter-spacing: 0.14em; }
+  .gg-home-page .gg-section-heading { align-items: flex-start; flex-direction: column; gap: 1.1rem; }
+  .gg-home-page .gg-editorial-link { min-height: 36px; font-size: 0.65rem; }
+  .gg-home-page .gg-categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 0.7rem; margin-top: 1.75rem; }
+  .gg-home-page .gg-cat-img-wrap { aspect-ratio: 3 / 4.2; }
+  .gg-home-page .gg-cat-meta { align-items: flex-start; flex-direction: column; gap: 0.25rem; padding-top: 0.7rem; }
+  .gg-home-page .gg-cat-name { font-size: 1.08rem; }
+  .gg-home-page .gg-cat-count { font-size: 0.55rem; }
+  .gg-home-page .gg-cat-image-arrow { right: 0.55rem; bottom: 0.55rem; width: 32px; height: 32px; opacity: 1; transform: none; }
+  .gg-home-page .gg-home-fabric-section { padding-block: 3.3rem; }
+  .gg-home-page .gg-home-fabric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 0.8rem; }
+  .gg-home-page .gg-home-fabric-image { aspect-ratio: 1 / 1.05; }
+  .gg-home-page .gg-home-fabric-name { margin-top: 0.65rem; font-size: 1.02rem; }
+  .gg-home-page .gg-values-header .gg-section-title { font-size: clamp(1.9rem, 7.7vw, 2.8rem); line-height: 1.055; }
+  .gg-home-page .gg-values-grid { gap: 1.7rem 0.8rem; margin-top: 2rem; }
+  .gg-home-page .gg-value-card-img { aspect-ratio: 4 / 4.8; }
+  .gg-home-page .gg-value-card-copy { padding-top: 0.75rem; }
+  .gg-home-page .gg-value-title { font-size: 1.05rem; letter-spacing: 0.025em; }
+  .gg-home-page .gg-value-desc { margin-top: 0.35rem; font-size: 0.88rem; line-height: 1.5; }
+  .gg-home-page .gg-newsletter-copy h3 { font-size: clamp(1.7rem, 6.8vw, 2.35rem); line-height: 1.1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gg-home-page .gg-instagram-track {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .gg-home-page .gg-instagram-group[aria-hidden="true"],
-  .gg-home-page .gg-instagram-motion-toggle {
-    display: none;
-  }
+@media (max-width: 480px) {
+  .gg-home-page .gg-categories-grid { gap: 1.4rem 0.8rem; margin-top: 1.6rem; }
+  .gg-home-page .gg-cat-img-wrap { aspect-ratio: 3 / 4.1; }
+  .gg-home-page .gg-cat-image-arrow { right: 0.55rem; bottom: 0.55rem; width: 34px; height: 34px; }
+  .gg-home-page .gg-cat-meta { align-items: flex-start; flex-direction: column; gap: 0.35rem; padding-top: 0.75rem; padding-bottom: 0.65rem; }
+  .gg-home-page .gg-cat-name { font-size: clamp(1rem, 4.7vw, 1.2rem); }
+  .gg-home-page .gg-cat-count { font-size: 0.54rem; }
+  .gg-home-page .gg-home-fabric-section { padding-block: 2.8rem; }
+  .gg-home-page .gg-home-fabric-grid { gap: 0.8rem; }
+  .gg-home-page .gg-home-fabric-card { padding: 0.5rem; }
+  .gg-home-page .gg-home-fabric-image { aspect-ratio: 1 / 1.04; }
+  .gg-home-page .gg-home-fabric-name { margin-top: 0.7rem; font-size: 1rem; }
+  .gg-home-page .gg-home-fabric-arrow { width: 30px; height: 30px; margin-top: 0.55rem; }
+  .gg-home-page .gg-mission-layout { gap: 1.6rem; }
+  .gg-home-page .gg-mission-copy .gg-section-title { font-size: clamp(2.25rem, 9vw, 2.9rem); line-height: 1.08; }
+  .gg-home-page .gg-mission-copy .gg-serif-body { font-size: 0.93rem; line-height: 1.75; }
+  .gg-home-page .gg-mission-image { padding: 0.45rem; }
+  .gg-home-page .gg-mission-image img { aspect-ratio: 4 / 4.2; object-position: center 35%; }
+  .gg-home-page .gg-mission-image figcaption { padding-top: 0.7rem; font-size: 0.78rem; }
+  .gg-home-page .gg-mission-image--placeholder { min-height: 320px; }
+  .gg-home-page .gg-journal-section { padding-top: 2.7rem; padding-bottom: 2.7rem; }
+  .gg-home-page .gg-journal-home-grid { gap: 2rem; margin-top: 1.7rem; }
+  .gg-home-page .gg-journal-title { font-size: clamp(1.4rem, 6vw, 1.65rem); }
+  .gg-home-page .gg-journal-excerpt { font-size: 0.91rem; line-height: 1.7; }
+  .gg-home-page .gg-newsletter-copy h3 { font-size: clamp(1.7rem, 6.8vw, 2.35rem); }
 }
 
-/* Category tile/gallery styling is consolidated below for the single-row marquee. */
+@media (max-width: 380px) {
+  .gg-home-page .gg-container { width: calc(100% - 28px); }
+  .gg-home-page .gg-categories-grid,
+  .gg-home-page .gg-values-grid,
+  .gg-home-page .gg-products-grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .gg-home-page .gg-cat-img-wrap,
+  .gg-home-page .gg-value-card-img { aspect-ratio: 5 / 4; }
+  .gg-home-page .gg-cat-name { font-size: 0.96rem; }
+  .gg-home-page .gg-cat-count { font-size: 0.51rem; }
+  .gg-home-page .gg-home-fabric-grid { gap: 0.65rem; }
+  .gg-home-page .gg-home-fabric-card { padding: 0.42rem; }
+  .gg-home-page .gg-home-fabric-name { font-size: 0.94rem; }
+  .gg-home-page .gg-section-title,
+  .gg-home-page .gg-community-heading .gg-section-title { font-size: clamp(1.8rem, 7.5vw, 2.35rem); }
+  .gg-home-page .gg-mission-copy .gg-section-title,
+  .gg-home-page .gg-values-header .gg-section-title { font-size: clamp(1.9rem, 8vw, 2.45rem); }
+}
 
 /* ==========================================================================
-   09 — SCROLL MOTION LAYER (additive)
-   Nothing above this line was edited. Delete this whole block to undo.
-   Runs only where scroll-driven animation is supported and the visitor
-   has not asked for reduced motion. Elsewhere the page behaves as before.
-   Uses translate / scale / opacity, so existing hover transforms still work.
+   11 — SINGLE-ROW SHOP CATEGORY MARQUEE
+   ========================================================================== */
+.gg-home-page .gg-home-category-marquee--single {
+  --gg-marquee-card-width: clamp(230px, 23vw, 320px);
+  --gg-marquee-gap: clamp(14px, 1.4vw, 20px);
+  --gg-category-card-width: var(--gg-marquee-card-width);
+  --gg-category-card-gap: var(--gg-marquee-gap);
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: clamp(1.8rem, 3vw, 2.8rem);
+  padding: 10px 0 18px;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.gg-home-page .gg-home-marquee-row--single {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+}
+
+.gg-home-page .gg-home-marquee-track--single {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: gg-category-single-row-scroll 42s linear infinite;
+}
+
+.gg-home-page .gg-home-marquee-track--single .gg-home-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--gg-category-card-gap);
+  width: max-content;
+  padding-right: var(--gg-category-card-gap);
+  box-sizing: border-box;
+}
+
+.gg-home-page .gg-home-category-tile {
+  position: relative;
+  display: block;
+  flex: 0 0 var(--gg-category-card-width);
+  width: var(--gg-category-card-width);
+  min-width: 0;
+  max-width: var(--gg-category-card-width);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(57, 48, 39, 0.12);
+  border-radius: 3px;
+  background: var(--gg-home-cream, #ebe5d9);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(38, 34, 29, 0.07);
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+
+.gg-home-page .gg-home-category-tile img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.001);
+  backface-visibility: hidden;
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 450ms ease;
+}
+
+.gg-home-page .gg-home-category-tile::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgba(25, 35, 27, 0.015) 0%, transparent 55%, rgba(25, 35, 27, 0.24) 100%);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.gg-home-page .gg-home-category-tile-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(248, 247, 240, 0.94);
+  color: var(--gg-home-ink, #2b2924);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 7px, 0) rotate(-25deg);
+  transition: opacity 250ms ease, visibility 250ms ease, transform 300ms ease, color 250ms ease, background-color 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gg-home-page .gg-home-category-tile:hover {
+    border-color: rgba(73, 53, 45, 0.28);
+    box-shadow: 0 14px 30px rgba(38, 34, 29, 0.14);
+  }
+  .gg-home-page .gg-home-category-tile:hover img { transform: scale(1.055); filter: saturate(1.045) contrast(1.01); }
+  .gg-home-page .gg-home-category-tile:hover::after { opacity: 1; }
+  .gg-home-page .gg-home-category-tile:hover .gg-home-category-tile-arrow,
+  .gg-home-page .gg-home-category-tile:focus-visible .gg-home-category-tile-arrow {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+}
+
+.gg-home-page .gg-home-category-tile:focus-visible {
+  outline: 2px solid var(--gg-home-rust, #96634e);
+  outline-offset: 4px;
+}
+
+@keyframes gg-category-single-row-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.gg-home-page .gg-home-category-marquee--single:hover .gg-home-marquee-track--single,
+.gg-home-page .gg-home-category-marquee--single:focus-within .gg-home-marquee-track--single {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   12 — TYPOGRAPHY SCALE REFINEMENT
+   Preserve the editorial type style while preventing oversized headings.
+   ========================================================================== */
+.gg-home-page .gg-section-title {
+  font-size: clamp(2.05rem, 3.55vw, 3.85rem);
+  line-height: 1.035;
+  letter-spacing: -0.048em;
+}
+
+.gg-home-page .gg-mission-copy .gg-section-title {
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 3.85vw, 4.15rem);
+  line-height: 1.055;
+  letter-spacing: -0.043em;
+}
+
+.gg-home-page .gg-values-header .gg-section-title {
+  font-size: clamp(2.05rem, 3.5vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.gg-home-page .gg-community-heading .gg-section-title {
+  font-size: clamp(2.05rem, 3.5vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.gg-home-page .gg-newsletter-copy h3 {
+  font-size: clamp(1.8rem, 2.75vw, 2.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+/* ==========================================================================
+   13 — CERTIFICATION CARD DECK
+   ========================================================================== */
+.gg-home-page .gg-cdeck-section {
+  overflow: hidden;
+  background: #061d18;
+}
+
+.gg-home-page .gg-cdeck-heading {
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.gg-home-page .gg-cdeck-heading .gg-section-title {
+  margin: 0;
+  color: #fff;
+}
+
+.gg-home-page .gg-cdeck-heading .gg-serif-body {
+  max-width: 66ch;
+  margin: 0.9rem auto 0;
+  color: #c9b896;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.gg-home-page .gg-cdeck {
+  --card-w: min(360px, 84vw);
+  --card-h: 350px;
+  --card-shift: calc(var(--card-w) * 0.66);
+  position: relative;
+  max-width: 1060px;
+  margin: clamp(2.25rem, 4vw, 3.5rem) auto 0;
+}
+
+.gg-home-page .gg-cdeck-stage {
+  position: relative;
+  height: calc(var(--card-h) + 56px);
+  touch-action: pan-y;
+}
+
+.gg-home-page .gg-cdeck-card {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: 2rem;
+  overflow: hidden;
+  border: 1px solid rgba(244, 240, 231, 0.16);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #48413a 0%, #3a342d 50%, #302b25 100%);
+  color: #f4f0e7;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42);
+  transition: transform 600ms cubic-bezier(0.22, 0.7, 0.2, 1), opacity 400ms ease, filter 400ms ease, visibility 400ms ease;
+}
+
+.gg-home-page .gg-cdeck-card--center {
+  z-index: 3;
+  border-color: rgba(215, 180, 157, 0.45);
+  transform: translateX(-50%);
+}
+
+.gg-home-page .gg-cdeck-card--left {
+  z-index: 2;
+  filter: brightness(0.78);
+  transform: translateX(calc(-50% - var(--card-shift))) translateY(22px) rotate(-5deg) scale(0.92);
+}
+
+.gg-home-page .gg-cdeck-card--right {
+  z-index: 2;
+  filter: brightness(0.78);
+  transform: translateX(calc(-50% + var(--card-shift))) translateY(22px) rotate(5deg) scale(0.92);
+}
+
+.gg-home-page .gg-cdeck-card--hidden-left,
+.gg-home-page .gg-cdeck-card--hidden-right {
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gg-home-page .gg-cdeck-card--hidden-left {
+  transform: translateX(calc(-50% - var(--card-shift))) translateY(36px) rotate(-9deg) scale(0.84);
+}
+
+.gg-home-page .gg-cdeck-card--hidden-right {
+  transform: translateX(calc(-50% + var(--card-shift))) translateY(36px) rotate(9deg) scale(0.84);
+}
+
+.gg-home-page .gg-cdeck-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.gg-home-page .gg-cdeck-top h3 {
+  min-width: 0;
+  margin: 0;
+  color: #f4f0e7;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.gg-home-page .gg-cdeck-shield {
+  display: grid;
+  flex: 0 0 46px;
+  place-items: center;
+  height: 46px;
+  border: 1px solid rgba(215, 180, 157, 0.36);
+  border-radius: 50%;
+  background: rgba(215, 180, 157, 0.08);
+  color: #e4c2ae;
+}
+
+.gg-home-page .gg-cdeck-scope {
+  margin-top: 1.25rem;
+  color: #d7b49d;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+.gg-home-page .gg-cdeck-desc {
+  display: -webkit-box;
+  margin: 0.85rem 0 0;
+  overflow: hidden;
+  color: rgba(244, 240, 231, 0.8);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.gg-home-page a.gg-cdeck-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 32px;
+  margin-top: auto;
+  color: #e5c6b2;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.gg-home-page a.gg-cdeck-read:hover { color: #fff4e9; }
+
+.gg-home-page .gg-cdeck-select {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gg-home-page .gg-cdeck-arrow {
+  position: absolute;
+  top: calc(var(--card-h) / 2 + 10px);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid #d8c6b4;
+  border-radius: 50%;
+  background: #f8f5ee;
+  color: #13211c;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.gg-home-page .gg-cdeck-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.07); }
+.gg-home-page .gg-cdeck-arrow--prev { left: 0; }
+.gg-home-page .gg-cdeck-arrow--next { right: 0; }
+
+.gg-home-page .gg-cdeck-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-home-page .gg-cdeck-chips button {
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid rgba(216, 198, 180, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #d8c6b4;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.gg-home-page .gg-cdeck-chips button:hover { border-color: #d8c6b4; }
+
+.gg-home-page .gg-cdeck-chips button[aria-current="true"] {
+  border-color: #d8c6b4;
+  background: #d8c6b4;
+  color: #13211c;
+}
+
+.gg-home-page .gg-cdeck-section .gg-cdeck a:focus-visible,
+.gg-home-page .gg-cdeck-section .gg-cdeck button:focus-visible {
+  outline: 2px solid #f0d9c4;
+  outline-offset: 2px;
+}
+
+.gg-home-page .gg-cdeck-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 1100px) {
+  .gg-home-page .gg-cdeck-arrow {
+    top: calc(var(--card-h) + 62px);
+    width: 48px;
+    height: 48px;
+    transform: none;
+  }
+  .gg-home-page .gg-cdeck-arrow:hover { transform: none; }
+  .gg-home-page .gg-cdeck-arrow--prev { left: calc(50% - 60px); }
+  .gg-home-page .gg-cdeck-arrow--next { right: calc(50% - 60px); }
+  .gg-home-page .gg-cdeck-chips { margin-top: 4.5rem; }
+}
+
+@media (max-width: 767px) {
+  .gg-home-page .gg-cdeck { --card-w: min(320px, 82vw); --card-h: 360px; --card-shift: calc(var(--card-w) * 0.24); }
+  .gg-home-page .gg-cdeck-card { padding: 1.5rem; }
+  .gg-home-page .gg-cdeck-top h3 { font-size: 1.55rem; }
+  .gg-home-page .gg-cdeck-desc { font-size: 0.94rem; }
+}
+
+/* ==========================================================================
+   14 — EDITORIAL HERO TEXT LAYER
+   Text stays inside the banner and scales with its actual container width.
+   ========================================================================== */
+.gg-home-page .gg-home-hero.gg-home-hero--image-only {
+  container-type: inline-size;
+}
+
+.gg-home-page .gg-home-hero .gg-home-hero-media {
+  animation: none;
+  translate: none;
+}
+
+.gg-home-page .gg-home-hero .gg-home-hero-media img {
+  object-position: center;
+  transform: none;
+  animation: none;
+}
+
+.gg-home-page .gg-hero-ed {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: #fff;
+  font-family: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: clamp(9px, 1.1cqw, 16px);
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+}
+
+.gg-home-page .gg-hero-ed > p,
+.gg-home-page .gg-hero-ed > span,
+.gg-home-page .gg-hero-ed > a {
+  position: absolute;
+  max-width: 92%;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.gg-home-page .gg-hero-ed-intro span,
+.gg-home-page .gg-hero-ed-cta span { display: block; }
+.gg-home-page .gg-hero-ed-intro { top: 5.4%; left: 3.6%; }
+.gg-home-page .gg-hero-ed-handle { top: 5.4%; left: 45.5%; }
+.gg-home-page .gg-hero-ed-mid { top: 50%; transform: translateY(-50%); }
+.gg-home-page .gg-hero-ed-mid--left { left: 3.6%; }
+.gg-home-page .gg-hero-ed-mid--right { left: 57.5%; }
+
+.gg-home-page .gg-hero-ed-labels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(8px, 0.84cqw, 12px);
+  line-height: 1.35;
+}
+
+.gg-home-page .gg-hero-ed-labels li {
+  position: absolute;
+  max-width: 38cqw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transform: translateY(-50%);
+}
+
+.gg-home-page .gg-hero-ed-labels a,
+.gg-home-page .gg-hero-ed a.gg-hero-ed-cta {
+  color: #fff;
+  text-decoration: none;
+}
+
+.gg-home-page .gg-hero-ed-labels a { position: relative; }
+.gg-home-page .gg-hero-ed-labels a::after { content: ""; position: absolute; inset: -12px -8px; }
+.gg-home-page .gg-hero-ed a:hover { text-decoration: underline; }
+.gg-home-page .gg-hero-ed a:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+.gg-home-page .gg-hero-ed-brand { bottom: 2.3%; left: 3.4%; font-size: clamp(8px, 0.84cqw, 12px); }
+.gg-home-page .gg-hero-ed-cta { bottom: 1.2%; left: 57.5%; }
+.gg-home-page .gg-hero-ed-number { right: 3.6%; bottom: 2.3%; font-size: clamp(8px, 0.84cqw, 12px); }
+
+/* ==========================================================================
+   15 — CATEGORY MARQUEE FINAL CARD PROPORTIONS
+   ========================================================================== */
+.gg-home-page .gg-home-category-marquee--single {
+  --gg-category-card-width: clamp(235px, 21vw, 280px);
+  --gg-category-card-gap: clamp(12px, 1.25vw, 18px);
+  margin-top: clamp(1.75rem, 2.8vw, 2.55rem);
+  padding-block: 12px 20px;
+}
+
+.gg-home-page .gg-home-category-tile {
+  aspect-ratio: 4 / 5.05;
+  border-radius: 4px;
+  box-shadow: 0 9px 24px rgba(38, 34, 29, 0.085);
+}
+
+.gg-home-page .gg-home-category-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+@media (max-width: 1024px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: clamp(175px, 23vw, 225px);
+    --gg-category-card-gap: 13px;
+  }
+}
+
+@media (max-width: 767px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: clamp(165px, 46vw, 195px);
+    --gg-category-card-gap: 12px;
+    margin-top: 1.45rem;
+    padding-block: 8px 16px;
+  }
+  .gg-home-page .gg-home-category-tile-arrow {
+    right: 8px;
+    bottom: 8px;
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .gg-home-page .gg-home-category-marquee--single {
+    --gg-category-card-width: 155px;
+    --gg-category-card-gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   16 — SCROLL-DRIVEN MOTION (PROGRESSIVE ENHANCEMENT)
    ========================================================================== */
 @supports (animation-timeline: view()) and (overflow: clip) {
   @media screen and (prefers-reduced-motion: no-preference) {
-
-    /* "clip" looks the same as "hidden" but does not trap the scroll timeline. */
     .gg-home-page .gg-home-hero--image-only,
     .gg-home-page .gg-home-collection,
     .gg-home-page .gg-home-fabric-section,
-    .gg-home-page .gg-certs-band,
     .gg-home-page .gg-mission-section,
-    .gg-home-page .gg-journal-section {
-      overflow: clip;
-    }
+    .gg-home-page .gg-journal-section { overflow: clip; }
 
-    /* A. Hero parallax: the image drifts slower than the page. */
     .gg-home-page .gg-home-hero-media {
       animation-name: ggm-parallax;
       animation-duration: auto;
@@ -2903,18 +1975,7 @@
       animation-range: exit-crossing 0% exit-crossing 100%;
     }
 
-    /* B. Headings, text and links rise into place. */
-    .gg-home-page :is(
-      .gg-eyebrow,
-      .gg-section-title,
-      .gg-serif-body,
-      .gg-editorial-link,
-      .gg-certs-grid,
-      .gg-newsletter-copy h3,
-      .gg-newsletter-form-wrap,
-      .gg-home-empty-state,
-      .gg-instagram-grid
-    ) {
+    .gg-home-page :is(.gg-eyebrow, .gg-section-title, .gg-serif-body, .gg-editorial-link, .gg-newsletter-copy h3, .gg-newsletter-form-wrap, .gg-home-empty-state, .gg-instagram-grid) {
       animation-name: ggm-rise;
       animation-duration: auto;
       animation-delay: 0s;
@@ -2924,7 +1985,6 @@
       animation-range: entry 0% entry 90%;
     }
 
-    /* C. Cards rise one after another across each row. */
     .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card, .gg-journal-card):nth-child(n),
     .gg-home-page .gg-home-category-gallery > :nth-child(n),
     .gg-home-page .gg-products-grid-4 > :nth-child(n) {
@@ -2957,22 +2017,9 @@
     .gg-home-page :is(.gg-cat-card, .gg-home-fabric-card):nth-child(6n + 6),
     .gg-home-page .gg-home-category-gallery > :nth-child(6n + 6) { --ggm-step: 5; }
 
-    /* D. Photos settle from a slight zoom while their frame scrolls in. */
-    .gg-home-page :is(
-      .gg-cat-img-wrap,
-      .gg-home-fabric-image,
-      .gg-journal-thumb,
-      .gg-mission-image
-    ) {
-      view-timeline-name: --ggm-media;
-    }
+    .gg-home-page :is(.gg-cat-img-wrap, .gg-home-fabric-image, .gg-journal-thumb, .gg-mission-image) { view-timeline-name: --ggm-media; }
 
-    .gg-home-page :is(
-      .gg-cat-img-wrap,
-      .gg-home-fabric-image,
-      .gg-journal-thumb,
-      .gg-mission-image
-    ) img {
+    .gg-home-page :is(.gg-cat-img-wrap, .gg-home-fabric-image, .gg-journal-thumb, .gg-mission-image) img {
       animation-name: ggm-settle;
       animation-duration: auto;
       animation-timing-function: linear;
@@ -2981,7 +2028,6 @@
       animation-range: entry 0% cover 45%;
     }
 
-    /* E. Mission photo frame lifts into view. */
     .gg-home-page .gg-mission-image {
       animation-name: ggm-card;
       animation-duration: auto;
@@ -2991,280 +2037,268 @@
       animation-range: entry 0% entry 70%;
     }
 
-    @keyframes ggm-parallax {
-      from { translate: 0 0; }
-      to   { translate: 0 12%; }
-    }
-
-    @keyframes ggm-rise {
-      from { opacity: 0; translate: 0 28px; }
-      to   { opacity: 1; translate: 0 0; }
-    }
-
-    @keyframes ggm-card {
-      from { opacity: 0; translate: 0 48px; scale: 0.96; }
-      to   { opacity: 1; translate: 0 0; scale: 1; }
-    }
-
-    @keyframes ggm-settle {
-      from { scale: 1.14; }
-      to   { scale: 1; }
-    }
+    @keyframes ggm-parallax { from { translate: 0 0; } to { translate: 0 12%; } }
+    @keyframes ggm-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes ggm-card { from { opacity: 0; translate: 0 48px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    @keyframes ggm-settle { from { scale: 1.14; } to { scale: 1; } }
   }
 }
-
 
 /* ==========================================================================
-   GREATERGOOD — SINGLE-ROW SHOP CATEGORY MARQUEE
-   One continuous row | Responsive card sizing | Seamless duplicate loop
-   Works with: .gg-home-category-marquee--single / --single row and track
+   17 — DEVICE-SPECIFIC ADJUSTMENTS
    ========================================================================== */
-
-.gg-home-page .gg-home-collection {
-  min-width: 0;
-  overflow: hidden;
+@media (max-width: 1100px) {
+  .gg-home-page .gg-home-fabric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gg-home-page .gg-products-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gg-home-page .gg-cdeck-arrow { top: calc(var(--card-h) + 62px); width: 48px; height: 48px; transform: none; }
+  .gg-home-page .gg-cdeck-arrow:hover { transform: none; }
+  .gg-home-page .gg-cdeck-arrow--prev { left: calc(50% - 60px); }
+  .gg-home-page .gg-cdeck-arrow--next { right: calc(50% - 60px); }
+  .gg-home-page .gg-cdeck-chips { margin-top: 4.5rem; }
 }
 
-.gg-home-page .gg-home-category-marquee--single {
-   --gg-marquee-card-width: clamp(230px, 23vw, 320px);
-  --gg-marquee-gap: clamp(14px, 1.4vw, 20px);
-
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin-top: clamp(1.8rem, 3vw, 2.8rem);
-  padding: 10px 0 18px;
-  overflow: hidden;
-  isolation: isolate;
-  box-sizing: border-box;
-}
-
-/* The viewport clips the moving track, preventing page-level overflow. */
-.gg-home-page .gg-home-marquee-row--single {
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  isolation: isolate;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 2.5%,
-    #000 97.5%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 2.5%,
-    #000 97.5%,
-    transparent 100%
-  );
-}
-
-/* Two equal groups make the -50% loop seamless. */
-.gg-home-page .gg-home-marquee-track--single {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  gap: 0;
-  width: max-content;
-  max-width: none;
-  min-width: max-content;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: gg-category-single-row-scroll 42s linear infinite;
-}
-
-.gg-home-page .gg-home-marquee-track--single .gg-home-marquee-group {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  gap: var(--gg-category-card-gap);
-  width: max-content;
-  padding-right: var(--gg-category-card-gap);
-  box-sizing: border-box;
-}
-
-/* The tile is an image-only link; width + aspect-ratio control its footprint. */
-.gg-home-page .gg-home-category-tile {
-  position: relative;
-  display: block;
-  flex: 0 0 var(--gg-category-card-width);
-  width: var(--gg-category-card-width);
-  min-width: 0;
-  max-width: var(--gg-category-card-width);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid rgba(57, 48, 39, 0.12);
-  border-radius: 3px;
-  background: var(--gg-home-cream, #ebe5d9);
-  color: inherit;
-  text-decoration: none;
-  box-shadow: 0 8px 22px rgba(38, 34, 29, 0.07);
-  -webkit-tap-highlight-color: transparent;
-  box-sizing: border-box;
-  transition:
-    border-color 300ms ease,
-    box-shadow 300ms ease,
-    transform 300ms ease;
-}
-
-.gg-home-page .gg-home-category-tile img {
-  position: relative;
-  z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  object-fit: cover;
-  object-position: center 35%;
-  transform: scale(1.001);
-  backface-visibility: hidden;
-  transition:
-    transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 450ms ease;
-}
-
-/* Subtle image overlay, kept separate from the actual image. */
-.gg-home-page .gg-home-category-tile::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  content: "";
-  background: linear-gradient(
-    180deg,
-    rgba(25, 35, 27, 0.015) 0%,
-    transparent 55%,
-    rgba(25, 35, 27, 0.24) 100%
-  );
-  opacity: 0.78;
-  pointer-events: none;
-  transition: opacity 300ms ease;
-}
-
-.gg-home-page .gg-home-category-tile-arrow {
-  position: absolute;
-  z-index: 2;
-  right: 10px;
-  bottom: 10px;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
-  background: rgba(248, 247, 240, 0.94);
-  color: var(--gg-home-ink, #2b2924);
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 7px, 0) rotate(-25deg);
-  transition:
-    opacity 250ms ease,
-    visibility 250ms ease,
-    transform 300ms ease,
-    color 250ms ease,
-    background-color 250ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-home-category-tile:hover {
-    border-color: rgba(73, 53, 45, 0.28);
-    box-shadow: 0 14px 30px rgba(38, 34, 29, 0.14);
-  }
-
-  .gg-home-page .gg-home-category-tile:hover img {
-    transform: scale(1.055);
-    filter: saturate(1.045) contrast(1.01);
-  }
-
-  .gg-home-page .gg-home-category-tile:hover::after {
-    opacity: 1;
-  }
-
-  .gg-home-page .gg-home-category-tile:hover .gg-home-category-tile-arrow,
-  .gg-home-page .gg-home-category-tile:focus-visible .gg-home-category-tile-arrow {
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0, 0) rotate(0);
-  }
-}
-
-.gg-home-page .gg-home-category-tile:focus-visible {
-  outline: 2px solid var(--gg-home-rust, #96634e);
-  outline-offset: 4px;
-}
-
-@keyframes gg-category-single-row-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-/* Pause for keyboard and pointer interaction. */
-.gg-home-page .gg-home-category-marquee--single:hover .gg-home-marquee-track--single,
-.gg-home-page .gg-home-category-marquee--single:focus-within .gg-home-marquee-track--single {
-  animation-play-state: paused;
-}
-
-/* Tablet and compact laptop. */
-@media (max-width: 1024px) {
-  .gg-home-page .gg-home-category-marquee--single {
-    --gg-category-card-width: clamp(142px, 17vw, 180px);
-    --gg-category-card-gap: 12px;
-  }
-
-  .gg-home-page .gg-home-marquee-track--single {
-    animation-duration: 38s;
-  }
-}
-
-/* Phone: keep the row compact and the page itself non-scrollable sideways. */
 @media (max-width: 767px) {
-  .gg-home-page .gg-home-category-marquee--single {
-    --gg-category-card-width: clamp(132px, 40vw, 166px);
-    --gg-category-card-gap: 11px;
-    margin-top: 1.6rem;
-    padding-block: 8px 14px;
-  }
+  .gg-home-page .gg-home-fabric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gg-home-page .gg-cdeck { --card-w: min(320px, 82vw); --card-h: 360px; --card-shift: calc(var(--card-w) * 0.24); }
+  .gg-home-page .gg-cdeck-card { padding: 1.5rem; }
+  .gg-home-page .gg-cdeck-top h3 { font-size: 1.55rem; }
+  .gg-home-page .gg-cdeck-desc { font-size: 0.94rem; }
+  .gg-home-page .gg-home-category-tile-arrow { opacity: 1; visibility: visible; transform: none; }
+}
 
-  .gg-home-page .gg-home-marquee-track--single {
-    animation-duration: 34s;
-  }
+@media (max-width: 640px) {
+  .gg-home-page .gg-home-fabric-section { padding-block: 3.3rem; }
+  .gg-home-page .gg-home-fabric-grid { gap: 1.35rem 0.8rem; }
+  .gg-home-page .gg-home-fabric-name { margin-top: 0.65rem; font-size: 1.02rem; }
+  .gg-home-page .gg-home-hero-media img { object-position: 55% center; filter: saturate(0.86) contrast(1.02); }
+  .gg-home-page .gg-values-header .gg-section-title { font-size: clamp(1.9rem, 7.7vw, 2.8rem); line-height: 1.055; }
+  .gg-home-page .gg-values-grid { gap: 1.7rem 0.8rem; margin-top: 2rem; }
+  .gg-home-page .gg-value-card-img { aspect-ratio: 4 / 4.8; }
+  .gg-home-page .gg-value-card-copy { padding-top: 0.75rem; }
+  .gg-home-page .gg-value-title { font-size: 1.05rem; letter-spacing: 0.025em; }
+  .gg-home-page .gg-value-desc { margin-top: 0.35rem; font-size: 0.88rem; line-height: 1.5; }
+}
 
-  .gg-home-page .gg-home-category-tile-arrow {
-    right: 8px;
-    bottom: 8px;
-    width: 32px;
-    height: 32px;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
+@media (max-width: 480px) {
+  .gg-home-page .gg-home-fabric-section { padding-block: 2.8rem; }
+  .gg-home-page .gg-home-fabric-grid { gap: 0.8rem; }
+  .gg-home-page .gg-home-fabric-card { padding: 0.5rem; }
+  .gg-home-page .gg-home-fabric-image { aspect-ratio: 1 / 1.04; }
+  .gg-home-page .gg-home-fabric-name { margin-top: 0.7rem; font-size: 1rem; }
+  .gg-home-page .gg-home-fabric-arrow { width: 30px; height: 30px; margin-top: 0.55rem; }
 }
 
 @media (max-width: 380px) {
-  .gg-home-page .gg-home-category-marquee--single {
-    --gg-category-card-width: 128px;
-    --gg-category-card-gap: 9px;
+  .gg-home-page .gg-container { width: calc(100% - 28px); }
+  .gg-home-page .gg-home-hero--image-only { min-height: 350px; }
+  .gg-home-page .gg-categories-grid,
+  .gg-home-page .gg-values-grid,
+  .gg-home-page .gg-products-grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .gg-home-page .gg-cat-img-wrap,
+  .gg-home-page .gg-value-card-img { aspect-ratio: 5 / 4; }
+  .gg-home-page .gg-cat-name { font-size: 0.96rem; }
+  .gg-home-page .gg-cat-count { font-size: 0.51rem; }
+  .gg-home-page .gg-home-fabric-grid { gap: 0.65rem; }
+  .gg-home-page .gg-home-fabric-card { padding: 0.42rem; }
+  .gg-home-page .gg-home-fabric-name { font-size: 0.94rem; }
+}
+
+/* ==========================================================================
+   18 — FINAL HERO FIT + TEXT SAFETY OVERRIDES
+   These final rules intentionally resolve earlier duplicate banner settings.
+   Desktop banner fits the available viewport below the site header; mobile
+   uses a taller crop so the artwork and overlay remain readable.
+   ========================================================================== */
+.gg-home-page .gg-home-hero.gg-home-hero--image-only {
+  width: 100%;
+  height: clamp(390px, calc(100svh - 145px), 760px);
+  min-height: 390px;
+  max-height: 760px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.gg-home-page .gg-home-hero .gg-home-hero-media,
+.gg-home-page .gg-home-hero .gg-home-hero-media picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gg-home-page .gg-home-hero .gg-home-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: none;
+  animation: none;
+}
+
+.gg-home-page .gg-hero-ed {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(9px, 1.05cqw, 15px);
+  line-height: 1.18;
+}
+
+.gg-home-page .gg-hero-ed > p,
+.gg-home-page .gg-hero-ed > span,
+.gg-home-page .gg-hero-ed > a {
+  max-width: calc(100% - 7.2%);
+  overflow-wrap: anywhere;
+}
+
+.gg-home-page .gg-hero-ed-labels {
+  max-width: 100%;
+  font-size: clamp(8px, 0.78cqw, 11px);
+  line-height: 1.3;
+}
+
+.gg-home-page .gg-hero-ed-labels li {
+  max-width: 37cqw;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.gg-home-page .gg-hero-ed-intro { top: 4.8%; left: 3.6%; }
+.gg-home-page .gg-hero-ed-handle { top: 4.8%; left: 45.5%; }
+.gg-home-page .gg-hero-ed-brand { bottom: 2%; left: 3.4%; }
+.gg-home-page .gg-hero-ed-number { right: 3.6%; bottom: 2%; }
+.gg-home-page .gg-hero-ed-cta { bottom: 1.5%; left: 57.5%; }
+
+/* Laptop screens: keep a slightly shorter banner without changing its artwork. */
+@media (min-width: 768px) and (max-height: 800px) {
+  .gg-home-page .gg-home-hero.gg-home-hero--image-only {
+    height: clamp(380px, calc(100svh - 132px), 650px);
+    min-height: 380px;
+    max-height: 650px;
   }
 }
 
+/* Mid-sized desktop screens */
+@media (min-width: 768px) and (min-height: 801px) and (max-height: 950px) {
+  .gg-home-page .gg-home-hero.gg-home-hero--image-only {
+    height: clamp(430px, calc(100svh - 145px), 720px);
+    min-height: 430px;
+    max-height: 720px;
+  }
+}
+
+/* Mobile banner: preserve the existing 4:5 editorial composition. */
+@media (max-width: 767px) {
+  .gg-home-page .gg-home-hero.gg-home-hero--image-only {
+    height: clamp(390px, 68svh, 590px);
+    min-height: 390px;
+    max-height: 590px;
+    aspect-ratio: auto;
+  }
+
+  .gg-home-page .gg-home-hero .gg-home-hero-media img {
+    object-position: center 46%;
+  }
+
+  .gg-home-page .gg-hero-ed {
+    font-size: clamp(10px, 2.7vw, 12px);
+    line-height: 1.2;
+  }
+
+  .gg-home-page .gg-hero-ed-handle,
+  .gg-home-page .gg-hero-ed-brand,
+  .gg-home-page .gg-hero-ed-number {
+    display: none;
+  }
+
+  .gg-home-page .gg-hero-ed-intro { top: 4%; left: 5%; }
+  .gg-home-page .gg-hero-ed-mid--left { top: 47%; left: 5%; }
+  .gg-home-page .gg-hero-ed-mid--right { top: 54%; right: 5%; left: auto; }
+  .gg-home-page .gg-hero-ed-cta { bottom: 3%; left: 5%; }
+
+  .gg-home-page .gg-hero-ed-labels {
+    font-size: clamp(8px, 2.45vw, 10px);
+    line-height: 1.3;
+  }
+
+  .gg-home-page .gg-hero-ed-labels li { max-width: 39%; }
+
+  .gg-home-page .gg-hero-ed-labels li:nth-child(1) { left: 6% !important; top: 22% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(2) { left: 14% !important; top: 29% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(3) { left: 8% !important; top: 36% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(4) { left: 56% !important; top: 22% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(5) { left: 64% !important; top: 29% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(6) { left: 58% !important; top: 36% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(7) { left: 8% !important; top: 66% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(8) { left: 16% !important; top: 73% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(9) { left: 10% !important; top: 80% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(10) { left: 58% !important; top: 66% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(11) { left: 66% !important; top: 73% !important; }
+  .gg-home-page .gg-hero-ed-labels li:nth-child(12) { left: 60% !important; top: 80% !important; }
+}
+
+@media (max-width: 420px) {
+  .gg-home-page .gg-home-hero.gg-home-hero--image-only {
+    height: clamp(380px, 66svh, 540px);
+    min-height: 380px;
+  }
+
+  .gg-home-page .gg-hero-ed-labels li {
+    max-width: 37%;
+    font-size: 8px;
+  }
+
+  .gg-home-page .gg-hero-ed-intro { max-width: 86%; }
+  .gg-home-page .gg-hero-ed-mid--right { right: 4%; }
+}
+
+/* ==========================================================================
+   19 — GLOBAL TEXT FIT / NO HORIZONTAL OVERFLOW
+   Keeps long copy and headings inside the viewport without changing wording.
+   ========================================================================== */
+.gg-home-page :is(h1, h2, h3, h4, h5, h6, p, span, a, li, figcaption, label) {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.gg-home-page :is(h1, h2, h3, h4, h5, h6) {
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.gg-home-page .gg-container,
+.gg-home-page .gg-section-heading,
+.gg-home-page .gg-community-heading,
+.gg-home-page .gg-newsletter-box,
+.gg-home-page .gg-mission-layout,
+.gg-home-page .gg-journal-home-grid,
+.gg-home-page .gg-products-grid-4,
+.gg-home-page .gg-categories-grid,
+.gg-home-page .gg-home-fabric-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gg-home-page :is(.gg-cat-name, .gg-home-fabric-name, .gg-journal-title, .gg-journal-excerpt, .gg-mission-copy, .gg-newsletter-copy, .gg-serif-body) {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.gg-home-page .gg-newsletter-form,
+.gg-home-page .gg-newsletter-form-wrap,
+.gg-home-page .gg-newsletter-input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   20 — TOUCH + REDUCED-MOTION ACCESSIBILITY
+   ========================================================================== */
 @media (hover: none) {
+  .gg-home-page .gg-cat-image-arrow,
+  .gg-home-page .gg-journal-image-arrow,
   .gg-home-page .gg-home-category-tile-arrow {
     opacity: 1;
     visibility: visible;
@@ -3272,8 +2306,26 @@
   }
 }
 
-/* Reduced-motion users get a manually scrollable static row. */
 @media (prefers-reduced-motion: reduce) {
+  .gg-home-page *,
+  .gg-home-page *::before,
+  .gg-home-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gg-home-page .gg-instagram-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .gg-home-page .gg-instagram-group[aria-hidden="true"],
+  .gg-home-page .gg-instagram-motion-toggle {
+    display: none;
+  }
+
   .gg-home-page .gg-home-category-marquee--single {
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -3294,625 +2346,14 @@
     will-change: auto;
   }
 
-  .gg-home-page .gg-home-marquee-group--duplicate {
-    display: none !important;
-  }
-
-  .gg-home-page .gg-home-category-tile,
-  .gg-home-page .gg-home-category-tile img,
-  .gg-home-page .gg-home-category-tile::after,
-  .gg-home-page .gg-home-category-tile-arrow {
-    transition: none !important;
-  }
-}
-
-
-
-
-
-/* --------------------------------------------------------------------------
-   01. HOMEPAGE SECTION HEADINGS — REDUCED, MORE BALANCED SCALE
-   -------------------------------------------------------------------------- */
-.gg-home-page .gg-section-title {
-  font-size: clamp(2.05rem, 3.55vw, 3.85rem);
-  line-height: 1.035;
-  letter-spacing: -0.048em;
-}
-
-/* Keep the mission heading aligned with the smaller shared heading scale. */
-.gg-home-page .gg-mission-copy .gg-section-title {
-  max-width: 14ch;
-  font-size: clamp(2.35rem, 3.85vw, 4.15rem);
-  line-height: 1.055;
-  letter-spacing: -0.043em;
-}
-
-/* The certification heading needs a little more width for its long title. */
-.gg-home-page .gg-certs-band .gg-section-title {
-  max-width: 17ch;
-  font-size: clamp(2.15rem, 3.55vw, 3.8rem);
-  line-height: 1.045;
-  letter-spacing: -0.047em;
-}
-
-.gg-home-page .gg-values-header .gg-section-title {
-  font-size: clamp(2.05rem, 3.5vw, 3.75rem);
-  line-height: 1.04;
-}
-
-.gg-home-page .gg-community-heading .gg-section-title {
-  font-size: clamp(2.05rem, 3.5vw, 3.75rem);
-  line-height: 1.04;
-}
-
-.gg-home-page .gg-newsletter-copy h3 {
-  font-size: clamp(1.8rem, 2.75vw, 2.55rem);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-}
-
-/* --------------------------------------------------------------------------
-   02. SHOP BY CATEGORY — INCREASED IMAGE CARD SIZE
-   Maintain 4:5 editorial image shape and seamless single-row marquee.
-   -------------------------------------------------------------------------- */
-
-.gg-home-page .gg-home-category-marquee--single {
-  --gg-category-card-width: clamp(235px, 21vw, 280px);
-  --gg-category-card-gap: clamp(12px, 1.25vw, 18px);
-
-  margin-top: clamp(1.75rem, 2.8vw, 2.55rem);
-  padding-block: 12px 20px;
-}
-
-.gg-home-page .gg-home-category-tile {
-  aspect-ratio: 4 / 5.05;
-  border-radius: 4px;
-  box-shadow: 0 9px 24px rgba(38, 34, 29, 0.085);
-}
-
-.gg-home-page .gg-home-category-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 36%;
-}
-
-/* Laptop and tablet */
-@media (max-width: 1024px) {
-  .gg-home-page .gg-home-category-marquee--single {
-    --gg-category-card-width: clamp(175px, 23vw, 225px);
-    --gg-category-card-gap: 13px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 767px) {
-  .gg-home-page .gg-home-category-marquee--single {
-    --gg-category-card-width: clamp(165px, 46vw, 195px);
-    --gg-category-card-gap: 12px;
-
-    margin-top: 1.45rem;
-    padding-block: 8px 16px;
-  }
-}
-
-/* Small mobile */
-@media (max-width: 380px) {
-  .gg-home-page .gg-home-category-marquee--single {
-    --gg-category-card-width: 155px;
-    --gg-category-card-gap: 10px;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   03. SUSTAINABILITY / CERTIFICATIONS — EDITORIAL FEATURE SECTION
-   Warm charcoal, olive undertones, soft light, refined borders and motion.
-   -------------------------------------------------------------------------- */
-.gg-home-page .gg-certs-band {
-  --gg-certs-ink: #f4f0e7;
-  --gg-certs-muted: rgba(244, 240, 231, 0.76);
-  --gg-certs-accent: #d7b49d;
-  --gg-certs-olive: #a8ad91;
-
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: clamp(4.5rem, 7.4vw, 7.4rem);
-  border-block: 1px solid rgba(244, 240, 231, 0.12);
-  background:
-    radial-gradient(ellipse at 88% 16%, rgba(151, 161, 128, 0.19), transparent 34%),
-    radial-gradient(ellipse at 8% 92%, rgba(150, 99, 78, 0.2), transparent 38%),
-    linear-gradient(125deg, #29251f 0%, #3a3d32 52%, #30251f 100%);
-  color: var(--gg-certs-ink);
-}
-
-.gg-home-page .gg-certs-band .gg-container {
-  position: relative;
-  z-index: 2;
-}
-
-/* Fine grain-like dot field and a soft moving light. */
-.gg-home-page .gg-certs-band::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  content: "";
-  opacity: 0.25;
-  background-image:
-    radial-gradient(rgba(244, 240, 231, 0.24) 0.65px, transparent 0.9px),
-    linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.035) 48%, transparent 70%);
-  background-size: 9px 9px, 220% 100%;
-  background-position: 0 0, -120% 0;
-  pointer-events: none;
-  animation: gg-certs-light-drift 18s ease-in-out infinite alternate;
-}
-
-/* Oversized ornamental rings stay behind the content. */
-.gg-home-page .gg-certs-band::after {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  right: -15rem;
-  width: clamp(25rem, 48vw, 47rem);
-  aspect-ratio: 1;
-  content: "";
-  border: 1px solid rgba(232, 222, 204, 0.17);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 2.2rem rgba(232, 222, 204, 0.025),
-    0 0 0 4.4rem rgba(232, 222, 204, 0.02),
-    0 0 0 7rem rgba(232, 222, 204, 0.014);
-  transform: translateY(-50%);
-  transform-origin: center;
-  pointer-events: none;
-  animation: gg-certs-orbit 46s linear infinite;
-}
-
-.gg-home-page .gg-certs-intro {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(1.5rem, 3vw, 3rem);
-}
-
-.gg-home-page .gg-certs-copy {
-  position: relative;
-  max-width: 780px;
-}
-
-.gg-home-page .gg-certs-band .gg-eyebrow--light {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--gg-certs-accent);
-  letter-spacing: 0.2em;
-}
-
-.gg-home-page .gg-certs-band .gg-eyebrow--light::before {
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  content: "";
-  background: linear-gradient(90deg, var(--gg-certs-accent), transparent);
-}
-
-.gg-home-page .gg-certs-band .gg-section-title {
-  max-width: 17ch;
-  margin-top: 0.75rem;
-  color: var(--gg-certs-ink);
-  text-wrap: balance;
-}
-
-.gg-home-page .gg-certs-band .gg-serif-body {
-  max-width: 62ch;
-  margin-top: 1.15rem;
-  color: var(--gg-certs-muted);
-  font-size: clamp(0.96rem, 1.05vw, 1.08rem);
-  line-height: 1.8;
-}
-
-.gg-home-page .gg-certs-band .gg-editorial-link--light {
-  position: relative;
-  margin-bottom: 0.2rem;
-  color: var(--gg-certs-ink);
-  border-bottom-color: rgba(215, 180, 157, 0.72);
-}
-
-.gg-home-page .gg-certs-band .gg-editorial-link--light svg {
-  color: var(--gg-certs-accent);
-}
-
-/* Four separate cards create a more premium editorial grid. */
-.gg-home-page .gg-certs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(11px, 1.25vw, 17px);
-  margin-top: clamp(2.3rem, 4vw, 3.7rem);
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.gg-home-page .gg-cert-card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-width: 0;
-  min-height: 252px;
-  flex-direction: column;
-  align-items: flex-start;
-  overflow: hidden;
-  padding: clamp(1.25rem, 1.8vw, 1.75rem);
-  border: 1px solid rgba(244, 240, 231, 0.18);
-  border-radius: 4px;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)),
-    rgba(54, 46, 38, 0.72);
-  color: var(--gg-certs-ink);
-  text-decoration: none;
-  box-shadow: 0 12px 28px rgba(12, 13, 10, 0.12);
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    border-color 320ms ease,
-    background-color 320ms ease,
-    box-shadow 420ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* A soft diagonal sheen travels across a card on hover. */
-.gg-home-page .gg-cert-card::before {
-  position: absolute;
-  z-index: 0;
-  inset: -35% -65%;
-  content: "";
-  background: linear-gradient(
-    112deg,
-    transparent 42%,
-    rgba(255, 255, 255, 0.105) 50%,
-    transparent 58%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(-28%, 0, 0) rotate(8deg);
-  transition:
-    opacity 300ms ease,
-    transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
-}
-
-/* Small warm accent line at the top edge. */
-.gg-home-page .gg-cert-card::after {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 1.35rem;
-  width: 42px;
-  height: 2px;
-  content: "";
-  background: linear-gradient(90deg, var(--gg-certs-accent), rgba(215, 180, 157, 0));
-  transform: scaleX(0.72);
-  transform-origin: left center;
-  transition: transform 350ms ease, width 350ms ease;
-}
-
-.gg-home-page .gg-cert-card > * {
-  position: relative;
-  z-index: 2;
-}
-
-.gg-home-page .gg-cert-card-top {
-  display: flex;
-  width: 100%;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.8rem;
-  color: var(--gg-certs-accent);
-}
-
-.gg-home-page .gg-cert-card-top svg {
-  display: block;
-  flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  padding: 9px;
-  border: 1px solid rgba(215, 180, 157, 0.34);
-  border-radius: 50%;
-  background: rgba(215, 180, 157, 0.08);
-  transition:
-    transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    background-color 320ms ease,
-    border-color 320ms ease;
-}
-
-.gg-home-page .gg-cert-code {
-  color: var(--gg-certs-ink);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.25rem, 1.65vw, 1.65rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
-}
-
-.gg-home-page .gg-cert-scope {
-  display: block;
-  margin-top: 1.05rem;
-  color: var(--gg-certs-accent);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  line-height: 1.55;
-  text-transform: uppercase;
-}
-
-.gg-home-page .gg-cert-description {
-  display: block;
-  margin-top: 0.65rem;
-  color: rgba(244, 240, 231, 0.76);
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-.gg-home-page .gg-cert-read {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-  color: #e5c6b2;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  transition: color 250ms ease, gap 250ms ease;
-}
-
-.gg-home-page .gg-cert-read svg {
-  transition: transform 250ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .gg-home-page .gg-cert-card:hover {
-    border-color: rgba(215, 180, 157, 0.54);
-    background:
-      radial-gradient(circle at 100% 0%, rgba(168, 173, 145, 0.19), transparent 48%),
-      linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
-      #51473a;
-    box-shadow: 0 22px 42px rgba(12, 13, 10, 0.24);
-    transform: translate3d(0, -7px, 0);
-  }
-
-  .gg-home-page .gg-cert-card:hover::before {
-    opacity: 1;
-    transform: translate3d(28%, 0, 0) rotate(8deg);
-  }
-
-  .gg-home-page .gg-cert-card:hover::after {
-    width: 64px;
-    transform: scaleX(1);
-  }
-
-  .gg-home-page .gg-cert-card:hover .gg-cert-card-top svg {
-    border-color: rgba(215, 180, 157, 0.68);
-    background: rgba(215, 180, 157, 0.16);
-    transform: rotate(12deg) scale(1.06);
-  }
-
-  .gg-home-page .gg-cert-card:hover .gg-cert-read {
-    color: #fff4e9;
-    gap: 0.7rem;
-  }
-
-  .gg-home-page .gg-cert-card:hover .gg-cert-read svg {
-    transform: translate(2px, -2px);
-  }
-}
-
-/* Certification cards reveal gently as they enter the viewport where supported. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .gg-home-page .gg-cert-card {
-      animation: gg-cert-card-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 78%;
-    }
-  }
-}
-
-@keyframes gg-cert-card-reveal {
-  from {
-    opacity: 0.35;
-    translate: 0 26px;
-    scale: 0.985;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-}
-
-@keyframes gg-certs-light-drift {
-  from {
-    background-position: 0 0, -120% 0;
-  }
-  to {
-    background-position: 18px 12px, 120% 0;
-  }
-}
-
-@keyframes gg-certs-orbit {
-  from {
-    rotate: 0deg;
-  }
-  to {
-    rotate: 360deg;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   04. TABLET / MOBILE — KEEP THE DESIGN COMFORTABLE AND COMPACT
-   -------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-  .gg-home-page .gg-certs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-
-  .gg-home-page .gg-cert-card {
-    min-height: 235px;
-  }
-}
-
-@media (max-width: 820px) {
-  .gg-home-page .gg-certs-intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.35rem;
-  }
-
-  .gg-home-page .gg-certs-band .gg-editorial-link--light {
-    margin-top: 0.1rem;
-  }
-
-  .gg-home-page .gg-certs-grid {
-    margin-top: 2.35rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .gg-home-page .gg-section-title,
-  .gg-home-page .gg-community-heading .gg-section-title {
-    font-size: clamp(1.85rem, 7.6vw, 2.8rem);
-    line-height: 1.055;
-    letter-spacing: -0.043em;
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title {
-    max-width: 14ch;
-    font-size: clamp(2.05rem, 8.2vw, 2.95rem);
-    line-height: 1.07;
-  }
-
-  .gg-home-page .gg-certs-band .gg-section-title,
-  .gg-home-page .gg-values-header .gg-section-title {
-    font-size: clamp(1.9rem, 7.7vw, 2.8rem);
-    line-height: 1.055;
-  }
-
-  .gg-home-page .gg-newsletter-copy h3 {
-    font-size: clamp(1.7rem, 6.8vw, 2.35rem);
-    line-height: 1.1;
-  }
-
-  .gg-home-page .gg-certs-band {
-    padding-block: 3.8rem;
-  }
-
-  .gg-home-page .gg-certs-band::after {
-    right: -18rem;
-    width: 31rem;
-  }
-
-  .gg-home-page .gg-certs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 1.9rem;
-  }
-
-  .gg-home-page .gg-cert-card {
-    min-height: 220px;
-    padding: 1rem;
-  }
-
-  .gg-home-page .gg-cert-card::after {
-    left: 1rem;
-  }
-
-  .gg-home-page .gg-cert-card-top svg {
-    width: 34px;
-    height: 34px;
-    padding: 8px;
-  }
-
-  .gg-home-page .gg-cert-code {
-    font-size: clamp(1.08rem, 4vw, 1.32rem);
-  }
-
-  .gg-home-page .gg-cert-scope {
-    margin-top: 0.85rem;
-    font-size: 0.55rem;
-    letter-spacing: 0.08em;
-  }
-
-  .gg-home-page .gg-cert-description {
-    font-size: 0.82rem;
-    line-height: 1.55;
-  }
-
-  .gg-home-page .gg-cert-read {
-    padding-top: 1rem;
-    font-size: 0.56rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .gg-home-page .gg-certs-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 11px;
-  }
-
-  .gg-home-page .gg-cert-card {
-    min-height: 185px;
-    padding: 1.15rem;
-  }
-
-  .gg-home-page .gg-cert-code {
-    font-size: 1.28rem;
-  }
-
-  .gg-home-page .gg-cert-description {
-    max-width: 52ch;
-    font-size: 0.88rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .gg-home-page .gg-section-title,
-  .gg-home-page .gg-community-heading .gg-section-title {
-    font-size: clamp(1.8rem, 7.5vw, 2.35rem);
-  }
-
-  .gg-home-page .gg-mission-copy .gg-section-title,
-  .gg-home-page .gg-certs-band .gg-section-title,
-  .gg-home-page .gg-values-header .gg-section-title {
-    font-size: clamp(1.9rem, 8vw, 2.45rem);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   05. REDUCED MOTION — REMOVE DECORATIVE MOVEMENT WHEN REQUESTED
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  .gg-home-page .gg-certs-band::before,
-  .gg-home-page .gg-certs-band::after,
-  .gg-home-page .gg-cert-card {
-    animation: none !important;
-  }
-
-  .gg-home-page .gg-cert-card,
-  .gg-home-page .gg-cert-card::before,
-  .gg-home-page .gg-cert-card::after,
-  .gg-home-page .gg-cert-card-top svg,
-  .gg-home-page .gg-cert-read,
-  .gg-home-page .gg-cert-read svg {
-    transition: none !important;
-  }
-
-  .gg-home-page .gg-cert-card:hover {
-    transform: none !important;
-  }
+  .gg-home-page .gg-home-marquee-group--duplicate { display: none !important; }
+
+  .gg-home-page .gg-cat-card:hover,
+  .gg-home-page .gg-home-fabric-card:hover,
+  .gg-home-page .gg-journal-card:hover { transform: none !important; }
+
+  .gg-home-page .gg-cat-card:hover img,
+  .gg-home-page .gg-home-fabric-card:hover img,
+  .gg-home-page .gg-journal-card:hover img,
+  .gg-home-page .gg-mission-image:hover img { transform: none !important; }
 }
