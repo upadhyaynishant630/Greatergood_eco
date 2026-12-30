@@ -1,124 +1,235 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { journalArticles } from "@/data/journal";
+import { Search, X } from "lucide-react";
 
-const JOURNAL_CATEGORIES = [
-  "All",
-  "Sourcing & Trade",
-  "Material Craft",
-  "Conscious Living",
-];
+import { journalArticles } from "@/data/journal";
+import { siteConfig } from "@/data/site";
+
+const CATEGORIES = ["Sourcing & Trade", "Material Craft", "Conscious Living", "All"];
+
+const byNewest = [...journalArticles].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+/* "2026-11-27" -> "27.11.26" */
+const shortDate = (iso = "") => {
+  const [year, month, day] = String(iso).slice(0, 10).split("-");
+  return day ? `${day}.${month}.${year.slice(2)}` : iso;
+};
+
+/* Imported excerpts end in "[…]"; show a normal ellipsis instead. */
+const cleanExcerpt = (text = "") => text.replace(/\s*\[(…|\.\.\.)\]\s*$/, "…");
+
+/* Makes the masthead exactly as wide as the page, whatever the font or screen. */
+function useFitText() {
+  const boxRef = useRef(null);
+  const textRef = useRef(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const text = textRef.current;
+    if (!box || !text) return undefined;
+
+    let cancelled = false;
+    const fit = () => {
+      if (cancelled) return;
+      text.style.fontSize = "100px";
+      const width = text.getBoundingClientRect().width;
+      if (width) text.style.fontSize = `${(100 * box.clientWidth * 0.995) / width}px`;
+    };
+
+    fit();
+    document.fonts?.ready.then(fit);
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, []);
+
+  return [boxRef, textRef];
+}
+
+function MagCard({ post, excerpt = true, feature = false, eager = false }) {
+  return (
+    <Link
+      to="/journal/$slug"
+      params={{ slug: post.slug }}
+      className={feature ? "gg-mag-card gg-mag-card--feature" : "gg-mag-card"}
+    >
+      <span className="gg-mag-media">
+        <img src={post.image} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+      </span>
+      <time className="gg-mag-date" dateTime={post.date}>
+        {shortDate(post.date)}
+      </time>
+      <h2 className="gg-mag-title">{post.title}</h2>
+      {excerpt ? <p className="gg-mag-excerpt">{cleanExcerpt(post.excerpt)}</p> : null}
+    </Link>
+  );
+}
 
 export function JournalPage() {
-  const [catFilter, setCatFilter] = useState("All");
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mastBox, mastText] = useFitText();
 
-  const filteredArticles = useMemo(() => {
-    if (catFilter === "All") return journalArticles;
+  const needle = query.trim().toLowerCase();
+  const isFiltering = category !== "All" || needle !== "";
 
-    return journalArticles.filter((article) => article.category === catFilter);
-  }, [catFilter]);
+  const results = useMemo(
+    () =>
+      byNewest.filter(
+        (post) =>
+          (category === "All" || post.category === category) &&
+          (!needle || `${post.title} ${post.excerpt}`.toLowerCase().includes(needle)),
+      ),
+    [category, needle],
+  );
 
-  const articleCount = filteredArticles.length;
+  const [lead, sideA, sideB, sideC, sideD, ...others] = byNewest;
+  const firstRow = others.slice(0, 4);
+  const lastRows = others.slice(4);
+  const follow = siteConfig.social?.find((item) => item.id === "instagram");
+
+  const toggleSearch = () => {
+    if (searchOpen) setQuery("");
+    setSearchOpen(!searchOpen);
+  };
+
+  const reset = () => {
+    setCategory("All");
+    setQuery("");
+    setSearchOpen(false);
+  };
 
   return (
-    <main className="gg-paper-texture gg-journal-page">
-      {/* Compact editorial heading, inspired by the H&M listing structure. */}
-      <section className="gg-journal-hero" aria-labelledby="gg-journal-heading">
-        <div className="gg-container">
-          <div className="gg-journal-heading-row">
-            <div className="gg-journal-heading-copy">
-              <span className="gg-eyebrow">Sustainable Fashion Insights</span>
-              <h1 id="gg-journal-heading" className="gg-journal-page-title">
-                The greatergood Journal
-              </h1>
-              <p className="gg-journal-description">
-                Field notes on plant-based textiles, GOTS &amp; GRS certification
-                verification, handloom heritage, and building slow-fashion brands
-                without greenwashing.
-              </p>
-            </div>
-
-            <p className="gg-journal-count" aria-live="polite">
-              {articleCount} {articleCount === 1 ? "article" : "articles"}
-            </p>
+    <div className="gg-journal-page gg-mag">
+      <div className="gg-mag-sheet">
+        {/* Top bar */}
+        <div className="gg-mag-bar">
+          <div className="gg-mag-bar-left">
+            {follow ? (
+              <a href={follow.href} target="_blank" rel="noopener noreferrer">
+                Follow
+              </a>
+            ) : null}
+            <button type="button" aria-expanded={searchOpen} onClick={toggleSearch}>
+              Search
+            </button>
           </div>
 
-          <nav className="gg-journal-filter-bar" aria-label="Filter journal articles">
-            {JOURNAL_CATEGORIES.map((category) => {
-              const isActive = catFilter === category;
-
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  className="gg-filter-pill"
-                  data-active={isActive ? "true" : "false"}
-                  aria-pressed={isActive}
-                  onClick={() => setCatFilter(category)}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </section>
-
-      {/* Flat, image-led article grid. */}
-      <section className="gg-journal-listing" aria-label="Journal articles">
-        <div className="gg-container">
-          {filteredArticles.length > 0 ? (
-            <div className="gg-journal-grid">
-              {filteredArticles.map((post) => (
-                <Link
-                  key={post.slug}
-                  to="/journal/$slug"
-                  params={{ slug: post.slug }}
-                  className="gg-journal-card"
-                >
-                  <div className="gg-journal-thumb">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-
-                  <div className="gg-journal-card-copy">
-                    <span className="gg-journal-kicker">
-                      <span>{post.category}</span>
-                      <span className="gg-journal-meta-dot" aria-hidden="true">
-                        ·
-                      </span>
-                      <span>{post.date}</span>
-                      <span className="gg-journal-meta-dot" aria-hidden="true">
-                        ·
-                      </span>
-                      <span>{post.readTime}</span>
-                    </span>
-
-                    <h2 className="gg-journal-title">{post.title}</h2>
-                    <p className="gg-journal-excerpt">{post.excerpt}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="gg-journal-empty" role="status">
-              <h2>No articles in this category yet.</h2>
-              <p>Choose another topic to explore the greatergood Journal.</p>
+          <nav className="gg-mag-topics" aria-label="Journal topics">
+            {CATEGORIES.map((item) => (
               <button
+                key={item}
                 type="button"
-                className="gg-journal-reset"
-                onClick={() => setCatFilter("All")}
+                aria-pressed={category === item}
+                onClick={() => setCategory(item)}
               >
-                View all articles
+                {item === "All" ? "All Stories" : item}
               </button>
-            </div>
-          )}
+            ))}
+          </nav>
+
+          
         </div>
-      </section>
-    </main>
+
+        {searchOpen ? (
+          <form role="search" className="gg-mag-search" onSubmit={(e) => e.preventDefault()}>
+            <Search size={16} aria-hidden="true" />
+            <label htmlFor="gg-mag-search" className="sr-only">
+              Search articles
+            </label>
+            <input
+              id="gg-mag-search"
+              type="search"
+              placeholder="Search the journal…"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && toggleSearch()}
+            />
+            <button type="button" aria-label="Close search" onClick={toggleSearch}>
+              <X size={16} aria-hidden="true" />
+            </button>
+          </form>
+        ) : null}
+
+        {/* Masthead */}
+        <header className="gg-mag-mast" ref={mastBox}>
+          <h1 ref={mastText}>Greatergood Journal</h1>
+        </header>
+
+        {isFiltering ? (
+          <section aria-label="Matching articles">
+            <p className="gg-mag-count" aria-live="polite">
+              {results.length} {results.length === 1 ? "story" : "stories"}
+            </p>
+
+            {results.length ? (
+              <div className="gg-mag-row">
+                {results.map((post) => (
+                  <MagCard key={post.slug} post={post} />
+                ))}
+              </div>
+            ) : (
+              <div className="gg-mag-empty" role="status">
+                <h2>No stories found.</h2>
+                <button type="button" onClick={reset}>
+                  View all stories
+                </button>
+              </div>
+            )}
+          </section>
+        ) : (
+          <>
+            {/* Feature block: two small | one large | two small */}
+            {lead ? (
+              <section className="gg-mag-hero" aria-label="Latest stories">
+                <div className="gg-mag-column gg-mag-column--left">
+                  {sideA ? <MagCard post={sideA} excerpt={false} eager /> : null}
+                  {sideB ? <MagCard post={sideB} excerpt={false} /> : null}
+                </div>
+                <div className="gg-mag-column gg-mag-column--centre">
+                  <MagCard post={lead} feature eager />
+                </div>
+                <div className="gg-mag-column gg-mag-column--right">
+                  {sideC ? <MagCard post={sideC} excerpt={false} eager /> : null}
+                  {sideD ? <MagCard post={sideD} excerpt={false} /> : null}
+                </div>
+              </section>
+            ) : null}
+
+            {firstRow.length ? (
+              <section className="gg-mag-row" aria-label="More stories">
+                {firstRow.map((post) => (
+                  <MagCard key={post.slug} post={post} />
+                ))}
+              </section>
+            ) : null}
+
+            <p className="gg-mag-statement">
+              Our journal is a collection of field notes on plant-based textiles, GOTS &amp; GRS
+              certification verification, handloom heritage, and building slow-fashion brands
+              without greenwashing. We write to help brands and readers choose fabrics with proof,
+              not just promises.
+            </p>
+
+            {lastRows.length ? (
+              <section
+                className={lastRows.length === 5 ? "gg-mag-row gg-mag-row--five" : "gg-mag-row"}
+                aria-label="Earlier stories"
+              >
+                {lastRows.map((post) => (
+                  <MagCard key={post.slug} post={post} />
+                ))}
+              </section>
+            ) : null}
+          </>
+        )}
+      </div>
+    </div>
   );
 }

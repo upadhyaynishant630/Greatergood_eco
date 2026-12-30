@@ -1419,7 +1419,9 @@
   gap: 0.3rem;
   color: rgba(255, 255, 255, 0.85);
   white-space: nowrap;
+   
 }
+
 
 .gg-footer-developed img,
 .gg-footer-developer-logo {
@@ -1427,6 +1429,8 @@
   width: 18px;
   height: 18px;
   object-fit: contain;
+   
+
 }
 
 .gg-footer-developed strong { color: #ffffff; font-weight: 700; }

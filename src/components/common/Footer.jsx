@@ -180,7 +180,7 @@ export function Footer() {
                 ))}
               </div>
 
-              <div className="gg-footer-developed">
+              <div className="gg-footer-developed ">
                 <span>Developed by</span>
                 <img
                   src="/virtuemedia.png"

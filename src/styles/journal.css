@@ -1,5 +1,3 @@
-
-
 /* ----------------------------------------------------------------------
    01. JOURNAL PAGE FOUNDATION
    ---------------------------------------------------------------------- */
@@ -53,136 +51,312 @@
 }
 
 /* ----------------------------------------------------------------------
-   02. COMPACT EDITORIAL HEADER
-   Similar hierarchy to the H&M listing page: title first, result count,
-   then filter controls. No oversized promotional hero or extra sections.
+   02. MAGAZINE SHEET
    ---------------------------------------------------------------------- */
 
-.gg-journal-hero {
-  position: relative;
-  padding: clamp(2.35rem, 4.2vw, 4rem) 0 0;
-  background: var(--journal-paper-soft);
-  border-bottom: 1px solid var(--journal-border);
+.gg-mag {
+  --mag-paper: #ddd9ce;
+  --mag-ink: var(--gg-garden-deep, #0d261f);
+  --mag-soft: #3f4c45;
+  --mag-line: rgba(13, 38, 31, 0.7);
+  --mag-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  background: var(--mag-paper);
+  color: var(--mag-ink);
 }
 
-.gg-journal-heading-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  min-width: 0;
+.gg-mag-sheet {
+  width: min(100%, 1480px);
+  margin-inline: auto;
+  padding: 0.35rem clamp(0.9rem, 2.2vw, 2rem) clamp(3rem, 6vw, 5rem);
 }
 
-.gg-journal-heading-copy {
-  min-width: 0;
-  max-width: 900px;
+/* Top bar */
+.gg-mag-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--mag-line);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
 }
-
-.gg-journal-heading-copy > .gg-eyebrow {
-  margin-bottom: 0.65rem;
-}
-
-.gg-journal-page-title {
-  max-width: 100%;
-  margin: 0;
-  color: var(--journal-green);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(2.45rem, 4.7vw, 4.65rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-.gg-journal-description {
-  max-width: 68ch;
-  margin: 0.9rem 0 0;
-  color: var(--journal-muted);
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.gg-journal-count {
-  flex: 0 0 auto;
-  margin: 0 0 0.25rem;
-  color: var(--journal-muted);
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* ----------------------------------------------------------------------
-   03. CATEGORY FILTER BAR
-   ---------------------------------------------------------------------- */
-
-.gg-journal-filter-bar {
+.gg-mag-bar-left,
+.gg-mag-bar-right,
+.gg-mag-topics {
   display: flex;
   align-items: center;
-  gap: clamp(1.15rem, 2.4vw, 2.3rem);
-  width: 100%;
-  margin-top: clamp(1.5rem, 2.5vw, 2.15rem);
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: none;
-  border-top: 1px solid var(--journal-border);
+  gap: clamp(1rem, 2vw, 1.8rem);
 }
-
-.gg-journal-filter-bar::-webkit-scrollbar {
-  display: none;
+.gg-mag-bar-right {
+  justify-content: flex-end;
 }
-
-.gg-journal-page .gg-filter-pill {
-  position: relative;
+.gg-mag-bar a,
+.gg-mag-bar button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
   min-height: 48px;
-  padding: 0.75rem 0.05rem;
+  padding: 0;
   border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
   background: transparent;
-  color: var(--journal-muted);
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.025em;
-  line-height: 1.35;
-  text-align: center;
+  color: inherit;
+  font: inherit;
   white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 5px;
   cursor: pointer;
-  transition: color 180ms ease, border-color 180ms ease;
+}
+.gg-mag-bar a:hover,
+.gg-mag-bar button:hover,
+.gg-mag-topics button[aria-pressed="true"] {
+  color: var(--journal-accent);
+  text-decoration: underline;
 }
 
-.gg-journal-page .gg-filter-pill:hover {
-  color: var(--journal-green);
+.gg-mag-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--mag-line);
+}
+.gg-mag-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+.gg-mag-search button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
 
-.gg-journal-page .gg-filter-pill[data-active="true"] {
-  border-bottom-color: var(--journal-green);
-  color: var(--journal-green);
+/* Masthead */
+.gg-mag-mast {
+  overflow: hidden;
+  border-bottom: 1px solid var(--mag-line);
+  text-align: center;
+}
+.gg-journal-page .gg-mag-mast h1 {
+  display: inline-block;
+  margin: 0;
+  padding: 0.08em 0 0.06em;
+  color: var(--mag-ink);
+  font-family: var(--font-display);
+  font-size: 7.4vw;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* ----------------------------------------------------------------------
-   04. ARTICLE LISTING + FOUR-COLUMN EDITORIAL GRID
-   ---------------------------------------------------------------------- */
-
-.gg-journal-listing {
-  padding: clamp(2rem, 3.8vw, 3.7rem) 0 clamp(3rem, 5vw, 5rem);
-  background: var(--journal-paper);
+/* Feature block */
+.gg-mag-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.06fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--mag-gap);
+  padding-top: var(--mag-gap);
+}
+.gg-mag-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 2.6vw, 2.4rem);
+  min-width: 0;
 }
 
-.gg-journal-grid {
+/* Rows of four */
+.gg-mag-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(1.7rem, 2.4vw, 2.6rem) clamp(0.9rem, 1.45vw, 1.45rem);
+  gap: clamp(1.75rem, 3vw, 2.75rem) var(--mag-gap);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.gg-mag-row--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Cards */
+.gg-mag-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+/* Every photo keeps its own shape, so nothing is ever cut or stretched.
+   The 3 / 2 value only holds the space until the photo has loaded. */
+.gg-mag-media {
+  display: block;
+}
+.gg-mag-media img {
+  display: block;
   width: 100%;
-  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto 3 / 2;
+  transition: opacity 250ms ease;
+}
+.gg-mag-card:hover img {
+  opacity: 0.88;
+}
+.gg-mag-date {
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+.gg-journal-page .gg-mag-title {
+  margin: 0.65rem 0 0;
+  color: var(--mag-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+  transition: color 200ms ease;
+}
+.gg-journal-page .gg-mag-card:hover .gg-mag-title {
+  color: var(--journal-accent);
+}
+.gg-journal-page .gg-mag-excerpt {
+  display: -webkit-box;
+  margin: 0.7rem 0 0;
+  overflow: hidden;
+  color: var(--mag-ink);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.gg-mag-card:focus-visible,
+.gg-mag-bar a:focus-visible,
+.gg-mag-bar button:focus-visible,
+.gg-mag-search button:focus-visible {
+  outline: 2px solid var(--journal-accent);
+  outline-offset: 3px;
+}
+
+/* Statement between two hairlines */
+.gg-journal-page .gg-mag-statement {
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  padding: clamp(1.25rem, 2.6vw, 2.25rem) 0;
+  border-block: 1px solid var(--mag-line);
+  color: var(--mag-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.75vw, 2.45rem);
+  font-style: italic;
+  line-height: 1.32;
+}
+
+/* Filter / search results */
+.gg-mag-count {
+  margin: 1rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+.gg-mag-count + .gg-mag-row {
+  margin-top: 1rem;
+}
+.gg-mag-empty {
+  padding: 4rem 0;
+  text-align: center;
+}
+.gg-mag-empty button {
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--mag-ink);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .gg-mag-bar {
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+  }
+  .gg-mag-bar-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .gg-mag-topics {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid rgba(13, 38, 31, 0.2);
+  }
+  .gg-mag-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gg-mag-column--centre {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .gg-mag-row,
+  .gg-mag-row--five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gg-mag-row > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - var(--mag-gap) / 2);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .gg-mag-hero,
+  .gg-mag-row,
+  .gg-mag-row--five {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gg-mag-column--centre {
+    grid-column: auto;
+  }
+  .gg-mag-row > :last-child:nth-child(odd) {
+    grid-column: auto;
+    width: 100%;
+  }
+}
+
+/* Article page: show the cover and related photos whole, too. */
+div:has(+ .gg-article-body) > img {
+  height: auto !important;
+  max-height: none !important;
+}
+.gg-journal-home-grid:not(.gg-home-page *) .gg-journal-thumb {
+  aspect-ratio: auto !important;
+}
+.gg-journal-home-grid:not(.gg-home-page *) .gg-journal-thumb img {
+  height: auto;
+  aspect-ratio: auto 3 / 2;
+  object-fit: contain;
+}
+.gg-journal-home-grid:not(.gg-home-page *) .gg-journal-card:hover .gg-journal-thumb img {
+  transform: none;
+}
+
+/* Related articles on the article page */
+.gg-journal-home-grid:not(.gg-home-page *) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
 }
 
 /* ----------------------------------------------------------------------
@@ -298,57 +472,6 @@
 }
 
 /* ----------------------------------------------------------------------
-   06. EMPTY FILTER STATE
-   ---------------------------------------------------------------------- */
-
-.gg-journal-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 650px;
-  margin: 1rem auto;
-  padding: clamp(1.7rem, 4vw, 3rem);
-  border: 1px solid var(--journal-border);
-  background: var(--journal-paper-soft);
-}
-
-.gg-journal-empty h2 {
-  margin: 0;
-  color: var(--journal-green);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 500;
-}
-
-.gg-journal-empty p {
-  margin: 0.65rem 0 1rem;
-  color: var(--journal-muted);
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.gg-journal-reset {
-  min-height: 40px;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--journal-green);
-  background: var(--journal-green);
-  color: #fff;
-  font-family: var(--font-sans, Arial, sans-serif);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease;
-}
-
-.gg-journal-reset:hover {
-  border-color: var(--journal-accent);
-  background: var(--journal-accent);
-}
-
-/* ----------------------------------------------------------------------
    07. ARTICLE DETAIL PAGE — ORIGINAL CONTENT STYLES RETAINED
    ---------------------------------------------------------------------- */
 
@@ -430,79 +553,17 @@
    ---------------------------------------------------------------------- */
 
 @media (max-width: 1180px) {
-  .gg-journal-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 900px) {
   .gg-journal-page .gg-container {
     width: min(100% - 3rem, 1460px);
   }
-
-  .gg-journal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.1rem;
-  }
-
-  .gg-journal-page-title {
-    font-size: clamp(2.3rem, 6vw, 3.8rem);
-  }
 }
 
 @media (max-width: 600px) {
   .gg-journal-page .gg-container {
     width: calc(100% - 1.5rem);
-  }
-
-  .gg-journal-hero {
-    padding-top: 1.85rem;
-  }
-
-  .gg-journal-heading-row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-
-  .gg-journal-heading-copy > .gg-eyebrow {
-    margin-bottom: 0.55rem;
-    font-size: 0.59rem;
-  }
-
-  .gg-journal-page-title {
-    font-size: clamp(2.15rem, 9vw, 3.1rem);
-    line-height: 1.04;
-  }
-
-  .gg-journal-description {
-    margin-top: 0.7rem;
-    font-size: 0.88rem;
-    line-height: 1.65;
-  }
-
-  .gg-journal-count {
-    margin: 0;
-    font-size: 0.67rem;
-  }
-
-  .gg-journal-filter-bar {
-    gap: 1.2rem;
-    margin-top: 1.2rem;
-  }
-
-  .gg-journal-page .gg-filter-pill {
-    min-height: 45px;
-    font-size: 0.67rem;
-  }
-
-  .gg-journal-listing {
-    padding-block: 1.5rem 2.7rem;
-  }
-
-  .gg-journal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 0.75rem;
   }
 
   .gg-journal-thumb {
@@ -546,10 +607,6 @@
 }
 
 @media (max-width: 380px) {
-  .gg-journal-grid {
-    gap: 1.5rem 0.6rem;
-  }
-
   .gg-journal-title {
     font-size: 0.94rem;
   }
