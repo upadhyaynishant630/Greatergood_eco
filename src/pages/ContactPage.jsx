@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Mail, Send } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  Send,
+} from "lucide-react";
 
 import { contactData } from "@/data/contact";
 import { siteConfig } from "@/data/site";
@@ -19,30 +26,34 @@ const emptyForm = {
   estimatedQuantity: "",
   details: "",
   referralSource: "",
-  website: "", // honeypot
+  website: "", // Honeypot field.
 };
 
-/**
- * Contact Page matching contact us + faq/contact us.docx & postcard inspiration:
- * - Postcard split editorial frame (contact us/image2.jpg)
- * - Exact sections: Enquiry Type, Your Details, Business Info, Wholesale Requirements
- * - Automatically attaches shortlisted Sample Bag items
- * - Posts strictly to VITE_CONTACT_ENDPOINT; shows clear feedback if unconfigured (AGENTS.md)
- */
 export function ContactPage() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const { items: bagItems } = useInquiryBag();
 
-  const update = (field) => (e) => {
-    setValues((prev) => ({ ...prev, [field]: e.target.value }));
-    if (errors[field]) setErrors((err) => ({ ...err, [field]: undefined }));
-    if (status === "error" || status === "unconfigured") setStatus("idle");
+  const update = (field) => (event) => {
+    setValues((current) => ({ ...current, [field]: event.target.value }));
+    if (errors[field]) {
+      setErrors((current) => ({ ...current, [field]: undefined }));
+    }
+    if (status === "error" || status === "unconfigured") {
+      setStatus("idle");
+    }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const fieldError = (field) =>
+    errors[field] ? (
+      <p className="gg-contact-error" id={`c-${field}-error`} role="alert">
+        {errors[field]}
+      </p>
+    ) : null;
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     if (status === "sending") return;
 
     const found = validateContact({
@@ -56,7 +67,7 @@ export function ContactPage() {
 
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    if (values.website) return;
+    if (values.website.trim()) return;
 
     if (!siteConfig.contactEndpoint) {
       setStatus("unconfigured");
@@ -64,6 +75,7 @@ export function ContactPage() {
     }
 
     setStatus("sending");
+
     try {
       const response = await fetch(siteConfig.contactEndpoint, {
         method: "POST",
@@ -74,19 +86,22 @@ export function ContactPage() {
         body: JSON.stringify({
           ...values,
           website: undefined,
-          shortlistedSamples: bagItems.map((b) => ({
-            sku: b.sku,
-            name: b.name,
-            size: b.size,
-            color: b.color,
-            qty: b.qty,
+          shortlistedSamples: bagItems.map((item) => ({
+            sku: item.sku,
+            name: item.name,
+            size: item.size,
+            color: item.color,
+            qty: item.qty,
           })),
           source: "greatergoodeco-web",
         }),
       });
 
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setValues(emptyForm);
+      if (!response.ok) {
+        throw new Error(`Contact request failed with status ${response.status}`);
+      }
+
+      setValues({ ...emptyForm });
       setErrors({});
       setStatus("success");
     } catch {
@@ -95,118 +110,61 @@ export function ContactPage() {
   };
 
   return (
-    <div className="gg-paper-texture">
-      <section className="gg-editorial-hero" style={{ paddingBottom: "2.5rem" }}>
-        <div className="gg-container">
-          <span className="gg-eyebrow">{contactData.eyebrow}</span>
-          <h1 className="gg-display-title" style={{ marginTop: "0.55rem" }}>
-            {contactData.title}
-          </h1>
-          <p
-            className="gg-serif-body"
-            style={{
-              maxWidth: "58ch",
-              margin: "0.9rem auto 0",
-              color: "var(--gg-muted)",
-            }}
-          >
-            {contactData.lead}
-          </p>
-        </div>
-      </section>
+    <div className="gg-paper-texture gg-contact-page">
+      <section className="gg-contact-stage" aria-label="Contact Greatergood Eco">
+        <div className="gg-contact-frame">
+          <header className="gg-contact-hero">
+            <img
+              src={contactData.heroImage}
+              alt={contactData.heroImageAlt}
+              loading="eager"
+              fetchPriority="high"
+            />
+            <div className="gg-contact-hero-content">
+              <span className="gg-contact-hero-kicker">
+                {contactData.heroKicker}
+              </span>
+              <h1>{contactData.heroTitle}</h1>
+              <p>{contactData.heroSubtitle}</p>
+            </div>
+          </header>
 
-      <section className="gg-section" style={{ paddingTop: "2.5rem" }}>
-        <div className="gg-container">
-          <div className="gg-contact-postcard">
-            <div className="gg-contact-postcard-inner">
-              {/* Left Postcard Column */}
-              <div className="gg-contact-divider-col">
+          <div className="gg-contact-paper">
+            <div className="gg-contact-grid">
+              <aside
+                className="gg-contact-info"
+                aria-labelledby="contact-info-heading"
+              >
                 <div>
-                  <span className="gg-eyebrow">Direct Desk</span>
-                  <h2
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "2.15rem",
-                      color: "var(--gg-garden)",
-                      marginTop: "0.45rem",
-                    }}
-                  >
-                    Tell Us About Your Vision.
-                  </h2>
-                  <p
-                    className="gg-serif-body"
-                    style={{
-                      fontStyle: "italic",
-                      color: "var(--gg-tomato)",
-                      marginTop: "0.75rem",
-                      fontSize: "1.35rem",
-                    }}
-                  >
-                    Let&apos;s bring conscious plant-based craft to your wardrobe or brand.
-                  </p>
+                  <span className="gg-contact-eyebrow">Direct desk</span>
+                  <h2 id="contact-info-heading">{contactData.infoTitle}</h2>
+                  <p className="gg-contact-info-copy">{contactData.lead}</p>
 
-                  <div
-                    style={{
-                      marginTop: "1.75rem",
-                      paddingBlock: "1.25rem",
-                      borderTop: "1px solid var(--gg-border)",
-                      borderBottom: "1px solid var(--gg-border)",
-                      display: "grid",
-                      gap: "0.6rem",
-                    }}
-                  >
-                    <a
-                      href={`mailto:${contactData.email}`}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.55rem",
-                        color: "var(--gg-garden)",
-                        fontWeight: 700,
-                        textDecoration: "none",
-                      }}
-                    >
-                      <Mail size={16} style={{ color: "var(--gg-tomato)" }} />
-                      {contactData.email}
+                  <div className="gg-contact-details">
+                    <a href={`mailto:${contactData.email}`}>
+                      <Mail size={16} aria-hidden="true" />
+                      <span>{contactData.email}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
-                    <span style={{ fontSize: "0.86rem", color: "var(--gg-muted)" }}>
-                      {contactData.location}
-                    </span>
-                    <span style={{ fontSize: "0.82rem", color: "var(--gg-muted)" }}>
+                    <p>
+                      <MapPin size={16} aria-hidden="true" />
+                      <span>{contactData.location}</span>
+                    </p>
+                    <p className="gg-contact-response">
                       {contactData.responseSla}
-                    </span>
+                    </p>
                   </div>
 
                   {bagItems.length > 0 && (
-                    <div
-                      style={{
-                        marginTop: "1.25rem",
-                        padding: "1rem",
-                        background: "var(--gg-cream)",
-                        border: "1px solid var(--gg-border-strong)",
-                      }}
-                    >
-                      <strong
-                        style={{
-                          fontSize: "0.72rem",
-                          letterSpacing: "0.14em",
-                          textTransform: "uppercase",
-                          color: "var(--gg-tomato)",
-                        }}
-                      >
-                        Attached Sample Bag ({bagItems.length} styles)
-                      </strong>
-                      <ul
-                        style={{
-                          marginTop: "0.5rem",
-                          paddingLeft: "1rem",
-                          fontSize: "0.84rem",
-                          color: "var(--gg-garden)",
-                        }}
-                      >
-                        {bagItems.map((b) => (
-                          <li key={b.key}>
-                            {b.name} ({b.size}, {b.color}) × {b.qty}
+                    <div className="gg-contact-sample-bag">
+                      <span className="gg-contact-sample-label">
+                        Attached Sample Bag · {bagItems.length}{" "}
+                        {bagItems.length === 1 ? "style" : "styles"}
+                      </span>
+                      <ul>
+                        {bagItems.map((item) => (
+                          <li key={item.key}>
+                            {item.name} ({item.size}, {item.color}) × {item.qty}
                           </li>
                         ))}
                       </ul>
@@ -214,369 +172,373 @@ export function ContactPage() {
                   )}
                 </div>
 
-                <div style={{ marginTop: "2rem" }}>
-                  <span className="gg-eyebrow">Follow Us</span>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }}>
-                    {siteConfig.social.map((soc) => (
+                <div className="gg-contact-social-block">
+                  <span className="gg-contact-eyebrow">Follow along</span>
+                  <div className="gg-contact-socials">
+                    {siteConfig.social.map((social) => (
                       <a
-                        key={soc.id}
-                        href={soc.href}
+                        key={social.id}
+                        href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="gg-filter-pill"
-                        style={{ textDecoration: "none" }}
+                        aria-label={social.label}
+                        title={social.label}
                       >
-                        {soc.label}
+                        {social.label}
+                        <ArrowUpRight size={12} aria-hidden="true" />
                       </a>
                     ))}
                   </div>
                 </div>
-              </div>
+              </aside>
 
-              {/* Right Postcard Form Column (contact us.docx fields) */}
-              <div>
+              <section
+                className="gg-contact-form-column"
+                aria-labelledby="contact-form-heading"
+              >
+                <div className="gg-contact-form-heading">
+                  <span className="gg-contact-eyebrow">Write us a note</span>
+                  <h2 id="contact-form-heading">{contactData.formTitle}</h2>
+                  <p>{contactData.formLead}</p>
+                </div>
+
                 {status === "success" ? (
                   <div
+                    className="gg-contact-state gg-contact-state--success"
                     role="status"
-                    style={{
-                      padding: "2.5rem",
-                      background: "var(--gg-cream)",
-                      border: "1px solid var(--gg-garden)",
-                      textAlign: "center",
-                    }}
+                    aria-live="polite"
                   >
-                    <CheckCircle2
-                      size={38}
-                      style={{ color: "var(--gg-garden)", margin: "0 auto" }}
-                    />
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.8rem",
-                        marginTop: "0.9rem",
-                        color: "var(--gg-garden)",
-                      }}
-                    >
-                      Enquiry Received
-                    </h3>
-                    <p className="gg-serif-body" style={{ color: "var(--gg-muted)", marginTop: "0.5rem" }}>
-                      Thank you for writing to greatergood eco. Our wholesale &amp;
+                    <CheckCircle2 size={38} aria-hidden="true" />
+                    <h3>Enquiry received</h3>
+                    <p>
+                      Thank you for writing to greatergood eco. Our wholesale and
                       production team will reply within 2 business days.
                     </p>
                   </div>
                 ) : (
-                  <form noValidate onSubmit={handleSubmit}>
-                    {/* 1. What is your enquiry about */}
-                    <div>
-                      <span className="gg-field-label">What is your enquiry about? *</span>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", marginTop: "0.5rem" }}>
+                  <form
+                    className="gg-contact-form"
+                    noValidate
+                    onSubmit={handleSubmit}
+                  >
+                    <fieldset className="gg-contact-enquiry">
+                      <legend className="gg-contact-label">
+                        What is your enquiry about? <span aria-hidden="true">*</span>
+                      </legend>
+                      <div className="gg-contact-choices">
                         {contactData.enquiryTypes.map((type) => (
                           <button
                             key={type}
                             type="button"
-                            className="gg-filter-pill"
+                            className="gg-contact-choice"
                             data-active={values.enquiryType === type ? "true" : "false"}
-                            onClick={() =>
-                              setValues((v) => ({ ...v, enquiryType: type }))
-                            }
+                            aria-pressed={values.enquiryType === type}
+                            onClick={() => {
+                              setValues((current) => ({
+                                ...current,
+                                enquiryType: type,
+                              }));
+                              if (errors.service) {
+                                setErrors((current) => ({
+                                  ...current,
+                                  service: undefined,
+                                }));
+                              }
+                            }}
                           >
                             {type}
                           </button>
                         ))}
                       </div>
-                    </div>
+                      {fieldError("service")}
+                    </fieldset>
 
-                    {/* 2. Your Details */}
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.3rem",
-                        color: "var(--gg-garden)",
-                        marginTop: "1.75rem",
-                        marginBottom: "0.75rem",
-                      }}
-                    >
-                      Your Details
-                    </h3>
-                    <div className="gg-contact-form-grid">
-                      <div>
-                        <label htmlFor="c-name" className="gg-field-label">
-                          Full Name *
-                        </label>
-                        <input
-                          id="c-name"
-                          type="text"
-                          value={values.name}
-                          onChange={update("name")}
-                          placeholder="Your full name"
-                          className="gg-field-line"
-                        />
-                        {errors.name && (
-                          <p style={{ color: "var(--gg-tomato)", fontSize: "0.75rem", marginTop: "0.25rem" }}>
-                            {errors.name}
-                          </p>
-                        )}
-                      </div>
+                    <div className="gg-contact-form-section">
+                      <h3>Your details</h3>
+                      <div className="gg-contact-field-grid">
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-name">
+                            Full name <span aria-hidden="true">*</span>
+                          </label>
+                          <input
+                            id="c-name"
+                            name="name"
+                            type="text"
+                            autoComplete="name"
+                            value={values.name}
+                            onChange={update("name")}
+                            placeholder="Your full name"
+                            className="gg-contact-control"
+                            aria-invalid={Boolean(errors.name)}
+                            aria-describedby={errors.name ? "c-name-error" : undefined}
+                            required
+                          />
+                          {fieldError("name")}
+                        </div>
 
-                      <div>
-                        <label htmlFor="c-email" className="gg-field-label">
-                          Email Address *
-                        </label>
-                        <input
-                          id="c-email"
-                          type="email"
-                          value={values.email}
-                          onChange={update("email")}
-                          placeholder="you@brand.com"
-                          className="gg-field-line"
-                        />
-                        {errors.email && (
-                          <p style={{ color: "var(--gg-tomato)", fontSize: "0.75rem", marginTop: "0.25rem" }}>
-                            {errors.email}
-                          </p>
-                        )}
-                      </div>
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-email">
+                            Email address <span aria-hidden="true">*</span>
+                          </label>
+                          <input
+                            id="c-email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            value={values.email}
+                            onChange={update("email")}
+                            placeholder="you@brand.com"
+                            className="gg-contact-control"
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? "c-email-error" : undefined}
+                            required
+                          />
+                          {fieldError("email")}
+                        </div>
 
-                      <div>
-                        <label htmlFor="c-phone" className="gg-field-label">
-                          Phone / WhatsApp
-                        </label>
-                        <input
-                          id="c-phone"
-                          type="tel"
-                          value={values.phone}
-                          onChange={update("phone")}
-                          placeholder="+91 / International"
-                          className="gg-field-line"
-                        />
-                        {errors.phone && (
-                          <p style={{ color: "var(--gg-tomato)", fontSize: "0.75rem", marginTop: "0.25rem" }}>
-                            {errors.phone}
-                          </p>
-                        )}
-                      </div>
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-phone">
+                            Phone / WhatsApp
+                          </label>
+                          <input
+                            id="c-phone"
+                            name="phone"
+                            type="tel"
+                            autoComplete="tel"
+                            inputMode="tel"
+                            value={values.phone}
+                            onChange={update("phone")}
+                            placeholder="+91 / International"
+                            className="gg-contact-control"
+                            aria-invalid={Boolean(errors.phone)}
+                            aria-describedby={errors.phone ? "c-phone-error" : undefined}
+                          />
+                          {fieldError("phone")}
+                        </div>
 
-                      <div>
-                        <label htmlFor="c-company" className="gg-field-label">
-                          Company Name
-                        </label>
-                        <input
-                          id="c-company"
-                          type="text"
-                          value={values.company}
-                          onChange={update("company")}
-                          placeholder="Brand or boutique name"
-                          className="gg-field-line"
-                        />
-                      </div>
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-company">
+                            Company name
+                          </label>
+                          <input
+                            id="c-company"
+                            name="company"
+                            type="text"
+                            autoComplete="organization"
+                            value={values.company}
+                            onChange={update("company")}
+                            placeholder="Brand or boutique name"
+                            className="gg-contact-control"
+                            aria-invalid={Boolean(errors.company)}
+                            aria-describedby={errors.company ? "c-company-error" : undefined}
+                          />
+                          {fieldError("company")}
+                        </div>
 
-                      <div>
-                        <label htmlFor="c-country" className="gg-field-label">
-                          Country
-                        </label>
-                        <input
-                          id="c-country"
-                          type="text"
-                          value={values.country}
-                          onChange={update("country")}
-                          placeholder="e.g. India, UK, Germany, USA"
-                          className="gg-field-line"
-                        />
-                      </div>
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-country">
+                            Country
+                          </label>
+                          <input
+                            id="c-country"
+                            name="country"
+                            type="text"
+                            autoComplete="country-name"
+                            value={values.country}
+                            onChange={update("country")}
+                            placeholder="e.g. India, UK, Germany, USA"
+                            className="gg-contact-control"
+                          />
+                        </div>
 
-                      <div>
-                        <label htmlFor="c-website" className="gg-field-label">
-                          Website / Instagram
-                        </label>
-                        <input
-                          id="c-website"
-                          type="url"
-                          value={values.websiteUrl}
-                          onChange={update("websiteUrl")}
-                          placeholder="https://yourbrand.com"
-                          className="gg-field-line"
-                        />
-                      </div>
-                    </div>
-
-                    {/* 3. Wholesale Requirements */}
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.3rem",
-                        color: "var(--gg-garden)",
-                        marginTop: "1.75rem",
-                        marginBottom: "0.75rem",
-                      }}
-                    >
-                      Wholesale &amp; Manufacturing Requirements
-                    </h3>
-                    <div className="gg-contact-form-grid">
-                      <div>
-                        <label htmlFor="c-btype" className="gg-field-label">
-                          Business Type
-                        </label>
-                        <select
-                          id="c-btype"
-                          value={values.businessType}
-                          onChange={update("businessType")}
-                          className="gg-field-line"
-                        >
-                          <option value="">Select business type</option>
-                          {contactData.businessTypes.map((bt) => (
-                            <option key={bt} value={bt}>
-                              {bt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label htmlFor="c-cat" className="gg-field-label">
-                          Interested Product Category
-                        </label>
-                        <select
-                          id="c-cat"
-                          value={values.productCategory}
-                          onChange={update("productCategory")}
-                          className="gg-field-line"
-                        >
-                          <option value="">Select category</option>
-                          {contactData.productCategories.map((pc) => (
-                            <option key={pc} value={pc}>
-                              {pc}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label htmlFor="c-qty" className="gg-field-label">
-                          Estimated Order Quantity
-                        </label>
-                        <select
-                          id="c-qty"
-                          value={values.estimatedQuantity}
-                          onChange={update("estimatedQuantity")}
-                          className="gg-field-line"
-                        >
-                          <option value="">Select estimated volume</option>
-                          {contactData.orderQuantities.map((q) => (
-                            <option key={q} value={q}>
-                              {q}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label htmlFor="c-ref" className="gg-field-label">
-                          How Did You Hear About Us?
-                        </label>
-                        <select
-                          id="c-ref"
-                          value={values.referralSource}
-                          onChange={update("referralSource")}
-                          className="gg-field-line"
-                        >
-                          <option value="">Select source</option>
-                          {contactData.referralSources.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-website">
+                            Website / Instagram
+                          </label>
+                          <input
+                            id="c-website"
+                            name="websiteUrl"
+                            type="url"
+                            value={values.websiteUrl}
+                            onChange={update("websiteUrl")}
+                            placeholder="https://yourbrand.com"
+                            className="gg-contact-control"
+                          />
+                        </div>
                       </div>
                     </div>
 
-                    <div style={{ marginTop: "1.25rem" }}>
-                      <label htmlFor="c-details" className="gg-field-label">
-                        Tell Us More About Your Company &amp; Requirements *
+                    <div className="gg-contact-form-section">
+                      <h3>Wholesale &amp; manufacturing requirements</h3>
+                      <div className="gg-contact-field-grid">
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-btype">
+                            Business type
+                          </label>
+                          <select
+                            id="c-btype"
+                            name="businessType"
+                            value={values.businessType}
+                            onChange={update("businessType")}
+                            className="gg-contact-control"
+                          >
+                            <option value="">Select business type</option>
+                            {contactData.businessTypes.map((type) => (
+                              <option key={type} value={type}>
+                                {type}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-cat">
+                            Interested product category
+                          </label>
+                          <select
+                            id="c-cat"
+                            name="productCategory"
+                            value={values.productCategory}
+                            onChange={update("productCategory")}
+                            className="gg-contact-control"
+                          >
+                            <option value="">Select category</option>
+                            {contactData.productCategories.map((category) => (
+                              <option key={category} value={category}>
+                                {category}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-qty">
+                            Estimated order quantity
+                          </label>
+                          <select
+                            id="c-qty"
+                            name="estimatedQuantity"
+                            value={values.estimatedQuantity}
+                            onChange={update("estimatedQuantity")}
+                            className="gg-contact-control"
+                          >
+                            <option value="">Select estimated volume</option>
+                            {contactData.orderQuantities.map((quantity) => (
+                              <option key={quantity} value={quantity}>
+                                {quantity}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="gg-contact-field">
+                          <label className="gg-contact-label" htmlFor="c-ref">
+                            How did you hear about us?
+                          </label>
+                          <select
+                            id="c-ref"
+                            name="referralSource"
+                            value={values.referralSource}
+                            onChange={update("referralSource")}
+                            className="gg-contact-control"
+                          >
+                            <option value="">Select source</option>
+                            {contactData.referralSources.map((source) => (
+                              <option key={source} value={source}>
+                                {source}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="gg-contact-field gg-contact-message-field">
+                      <label className="gg-contact-label" htmlFor="c-details">
+                        Tell us more about your company &amp; requirements{" "}
+                        <span aria-hidden="true">*</span>
                       </label>
                       <textarea
                         id="c-details"
+                        name="details"
                         rows={4}
                         value={values.details}
                         onChange={update("details")}
                         placeholder="Share preferred fabrics (hemp, vegan silk, Kala cotton), target launch date, or customisation needs..."
-                        className="gg-field-line"
-                        style={{ resize: "vertical" }}
+                        className="gg-contact-control"
+                        aria-invalid={Boolean(errors.details)}
+                        aria-describedby={errors.details ? "c-details-error" : undefined}
+                        required
                       />
-                      {errors.details && (
-                        <p style={{ color: "var(--gg-tomato)", fontSize: "0.75rem", marginTop: "0.25rem" }}>
-                          {errors.details}
-                        </p>
-                      )}
+                      {fieldError("details")}
                     </div>
 
-                    {/* Honeypot */}
-                    <input
-                      type="text"
-                      name="website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={values.website}
-                      onChange={update("website")}
-                      style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
-                      aria-hidden="true"
-                    />
+                    <div className="gg-contact-honeypot" aria-hidden="true">
+                      <label htmlFor="c-website-trap">Leave this field empty</label>
+                      <input
+                        id="c-website-trap"
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={values.website}
+                        onChange={update("website")}
+                      />
+                    </div>
 
                     {status === "unconfigured" && (
-                      <div
-                        role="alert"
-                        style={{
-                          marginTop: "1.25rem",
-                          padding: "0.95rem 1.1rem",
-                          background: "var(--gg-tomato-soft)",
-                          border: "1px solid var(--gg-tomato)",
-                          display: "flex",
-                          gap: "0.6rem",
-                          alignItems: "flex-start",
-                          fontSize: "0.86rem",
-                        }}
-                      >
-                        <AlertCircle size={18} style={{ color: "var(--gg-tomato)", flexShrink: 0 }} />
-                        <span>
-                          No live form endpoint (<code>VITE_CONTACT_ENDPOINT</code>) is
-                          configured yet, so nothing was transmitted. Please email{" "}
-                          <a href={`mailto:${contactData.email}`} style={{ fontWeight: 700 }}>
+                      <div className="gg-contact-state gg-contact-state--alert" role="alert">
+                        <AlertCircle size={18} aria-hidden="true" />
+                        <p>
+                          The contact form is not connected to a submission endpoint yet,
+                          so your enquiry has not been sent. Please email{" "}
+                          <a href={`mailto:${contactData.email}`}>
                             {contactData.email}
                           </a>{" "}
-                          directly with your enquiry.
-                        </span>
+                          directly.
+                        </p>
                       </div>
                     )}
 
                     {status === "error" && (
-                      <div
-                        role="alert"
-                        style={{
-                          marginTop: "1.25rem",
-                          padding: "0.95rem 1.1rem",
-                          background: "var(--gg-tomato-soft)",
-                          border: "1px solid var(--gg-tomato)",
-                          fontSize: "0.86rem",
-                        }}
-                      >
-                        Could not deliver your enquiry right now. Please retry or email{" "}
-                        <a href={`mailto:${contactData.email}`}>{contactData.email}</a>.
+                      <div className="gg-contact-state gg-contact-state--alert" role="alert">
+                        <AlertCircle size={18} aria-hidden="true" />
+                        <p>
+                          We couldn’t deliver your enquiry right now. Please try again
+                          or email{" "}
+                          <a href={`mailto:${contactData.email}`}>
+                            {contactData.email}
+                          </a>.
+                        </p>
                       </div>
                     )}
 
-                    <div style={{ marginTop: "1.5rem" }}>
+                    <div className="gg-contact-submit-row">
                       <button
                         type="submit"
+                        className="gg-contact-submit"
                         disabled={status === "sending"}
-                        className="gg-btn gg-btn-primary gg-btn-pill"
-                        style={{ minWidth: "220px" }}
                       >
-                        <Send size={14} />{" "}
-                        {status === "sending" ? "Sending..." : "Send Postcard Enquiry"}
+                        <span>
+                          {status === "sending" ? "Sending your note..." : "Send enquiry"}
+                        </span>
+                        <Send size={15} aria-hidden="true" />
                       </button>
+                      <span className="gg-contact-submit-note">
+                        We’ll only use your details to respond to your enquiry.
+                      </span>
                     </div>
                   </form>
                 )}
-              </div>
+              </section>
+            </div>
+
+            <div className="gg-contact-signoff">
+              <span>MADE WITH PURPOSE</span>
+              <span className="gg-contact-signoff-mark" aria-hidden="true">
+                ✳
+              </span>
+              <span>THOUGHTFULLY CRAFTED IN INDIA</span>
             </div>
           </div>
         </div>
