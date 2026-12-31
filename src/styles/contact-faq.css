@@ -513,3 +513,908 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
   .gg-contact-submit { transition: none !important; }
   .gg-contact-frame:hover .gg-contact-hero > img { transform: none; }
 }
+
+
+/* ============================================================================
+   GREATERGOOD ECO — RESPONSIVE FIT + SUBTLE MOTION POLISH
+   Append-safe overrides: keeps the original editorial design, palette and layout.
+   ============================================================================ */
+
+/* Prevent grid/flex children and long text from forcing horizontal overflow. */
+.gg-faq-surface,
+.gg-contact-page,
+.gg-contact-stage,
+.gg-contact-frame,
+.gg-contact-paper,
+.gg-contact-grid,
+.gg-contact-info,
+.gg-contact-form-column,
+.gg-contact-form,
+.gg-contact-form-section,
+.gg-contact-field,
+.gg-faq-container {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gg-faq-surface,
+.gg-contact-page {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gg-faq-surface *,
+.gg-faq-surface *::before,
+.gg-faq-surface *::after,
+.gg-contact-page *,
+.gg-contact-page *::before,
+.gg-contact-page *::after {
+  box-sizing: border-box;
+}
+
+/* FAQ: balanced spacing and readable text at every viewport width. */
+.gg-faq-surface {
+  min-height: 0;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.gg-faq-container {
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+
+.gg-faq-search {
+  display: block;
+  min-height: 48px;
+  border-radius: 3px;
+  font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+  line-height: 1.45;
+}
+
+.gg-faq-search:focus-visible {
+  border-color: var(--gg-cream);
+  outline: 2px solid rgba(241, 239, 231, 0.7);
+  outline-offset: 3px;
+}
+
+.gg-faq-trigger {
+  min-width: 0;
+  font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+  letter-spacing: clamp(0.045em, 0.11vw, 0.12em);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.gg-faq-trigger > * {
+  flex: 0 0 auto;
+}
+
+.gg-faq-answer {
+  max-width: 72ch;
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+.gg-faq-row {
+  transition: border-color 220ms ease;
+}
+
+.gg-faq-row:hover {
+  border-bottom-color: rgba(241, 239, 231, 0.52);
+}
+
+/* Contact: preserve the postcard composition while making its frame fluid. */
+.gg-contact-stage {
+  width: 100%;
+  padding-inline: clamp(0.65rem, 3vw, 2rem);
+}
+
+.gg-contact-frame {
+  width: 100%;
+  max-width: 1320px;
+  border-radius: clamp(14px, 1.5vw, 20px);
+}
+
+.gg-contact-hero {
+  width: 100%;
+  min-height: clamp(235px, 30vw, 390px);
+}
+
+.gg-contact-hero > img {
+  display: block;
+  max-width: none;
+  backface-visibility: hidden;
+}
+
+.gg-contact-hero-content {
+  width: min(780px, 100%);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gg-contact-hero-kicker {
+  max-width: 100%;
+  font-size: clamp(0.56rem, 0.75vw, 0.69rem);
+  letter-spacing: clamp(0.08em, 0.16vw, 0.19em);
+  overflow-wrap: anywhere;
+}
+
+.gg-contact-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2rem, 5vw, 4.35rem);
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+.gg-contact-hero p {
+  max-width: 48ch;
+  font-size: clamp(0.98rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.gg-contact-paper {
+  padding-inline: clamp(1rem, 5.2vw, 5rem);
+}
+
+.gg-contact-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.gg-contact-info h2,
+.gg-contact-form-heading h2 {
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 3.1vw, 2.8rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.gg-contact-info-copy,
+.gg-contact-form-heading p,
+.gg-contact-details > a,
+.gg-contact-details > p,
+.gg-contact-submit-note,
+.gg-contact-state p {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.gg-contact-details > a,
+.gg-contact-details > p {
+  align-items: flex-start;
+  font-size: clamp(0.8rem, 0.9vw, 0.88rem);
+}
+
+.gg-contact-details > a > span,
+.gg-contact-details > p > span {
+  min-width: 0;
+}
+
+.gg-contact-field-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gg-contact-label {
+  font-size: clamp(0.64rem, 0.72vw, 0.7rem);
+  letter-spacing: clamp(0.06em, 0.1vw, 0.12em);
+  overflow-wrap: anywhere;
+}
+
+.gg-contact-choice {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.gg-contact-control {
+  max-width: 100%;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.gg-contact-control option {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.gg-contact-submit-row {
+  min-width: 0;
+}
+
+.gg-contact-submit {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.gg-contact-signoff {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Gentle entrance motion; no layout changes and no extra JavaScript required. */
+@keyframes gg-contact-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gg-contact-image-settle {
+  from {
+    opacity: 0.82;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.001);
+  }
+}
+
+@keyframes gg-contact-grain-drift {
+  from {
+    opacity: 0.24;
+    background-position: 0 0;
+  }
+  to {
+    opacity: 0.36;
+    background-position: 18px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gg-contact-frame {
+    animation: gg-contact-rise-in 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .gg-contact-stage::before {
+    animation: gg-contact-grain-drift 18s ease-in-out 500ms infinite alternate;
+  }
+
+  .gg-contact-hero > img {
+    animation: gg-contact-image-settle 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .gg-contact-hero-kicker {
+    animation: gg-contact-rise-in 620ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .gg-contact-hero h1 {
+    animation: gg-contact-rise-in 720ms 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .gg-contact-hero p {
+    animation: gg-contact-rise-in 720ms 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .gg-contact-info,
+  .gg-contact-form-column {
+    animation: gg-contact-rise-in 760ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .gg-faq-row {
+    transition: border-color 220ms ease, background-color 220ms ease;
+  }
+
+  .gg-contact-choice,
+  .gg-contact-socials a,
+  .gg-contact-submit {
+    will-change: transform;
+  }
+}
+
+/* Tablet: use the full readable width once the two-column layout gets tight. */
+@media (max-width: 900px) {
+  .gg-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.8rem, 4vw, 2.4rem);
+  }
+
+  .gg-contact-info {
+    padding-right: 0;
+  }
+
+  .gg-contact-info h2,
+  .gg-contact-form-heading h2 {
+    max-width: 22ch;
+  }
+}
+
+/* Mobile: larger form text, comfortable tap targets and no squeezed columns. */
+@media (max-width: 600px) {
+  .gg-faq-surface {
+    padding-block: 3rem;
+    padding-inline: 1rem;
+  }
+
+  .gg-faq-list {
+    margin-top: 1.5rem;
+  }
+
+  .gg-faq-trigger {
+    gap: 0.75rem;
+    padding-block: 1.05rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.055em;
+  }
+
+  .gg-faq-answer {
+    padding-bottom: 1.05rem;
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .gg-contact-stage {
+    padding: 0.85rem 0.55rem 1.2rem;
+  }
+
+  .gg-contact-frame {
+    border-radius: 13px;
+  }
+
+  .gg-contact-hero {
+    min-height: clamp(245px, 66vw, 320px);
+  }
+
+  .gg-contact-hero-content {
+    padding: 1.35rem 1.1rem 1.5rem;
+  }
+
+  .gg-contact-hero-kicker {
+    font-size: 0.55rem;
+    letter-spacing: 0.09em;
+    line-height: 1.55;
+  }
+
+  .gg-contact-hero h1 {
+    max-width: 12ch;
+    font-size: clamp(2rem, 9.5vw, 2.85rem);
+    line-height: 1.04;
+  }
+
+  .gg-contact-hero p {
+    max-width: 38ch;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .gg-contact-paper {
+    padding: 1.7rem 1.05rem 1.2rem;
+  }
+
+  .gg-contact-grid {
+    gap: 1.9rem;
+  }
+
+  .gg-contact-info h2,
+  .gg-contact-form-heading h2 {
+    font-size: clamp(1.85rem, 8vw, 2.2rem);
+    line-height: 1.08;
+  }
+
+  .gg-contact-info-copy {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .gg-contact-details {
+    gap: 0.8rem;
+    margin-top: 1.35rem;
+  }
+
+  .gg-contact-details > a,
+  .gg-contact-details > p {
+    font-size: 0.82rem;
+  }
+
+  .gg-contact-sample-bag ul {
+    font-size: 0.94rem;
+  }
+
+  .gg-contact-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .gg-contact-label {
+    font-size: 0.66rem;
+  }
+
+  /* 16px avoids automatic zooming when focusing inputs on iPhones. */
+  .gg-contact-control {
+    min-height: 48px;
+    padding-block: 0.7rem;
+    font-size: 16px;
+  }
+
+  textarea.gg-contact-control {
+    min-height: 120px;
+  }
+
+  .gg-contact-choice {
+    min-height: 40px;
+    padding: 0.5rem 0.78rem;
+    font-size: 0.72rem;
+  }
+
+  .gg-contact-form {
+    gap: 1.2rem;
+  }
+
+  .gg-contact-form-heading p {
+    font-size: 0.98rem;
+  }
+
+  .gg-contact-submit-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .gg-contact-submit {
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 1rem;
+    font-size: 0.68rem;
+  }
+
+  .gg-contact-submit-note {
+    max-width: none;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
+  .gg-contact-signoff {
+    gap: 0.45rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.09em;
+    line-height: 1.7;
+  }
+}
+
+/* Very narrow phones. */
+@media (max-width: 360px) {
+  .gg-contact-stage {
+    padding-inline: 0.4rem;
+  }
+
+  .gg-contact-paper {
+    padding-inline: 0.85rem;
+  }
+
+  .gg-contact-hero-content {
+    padding-inline: 0.95rem;
+  }
+
+  .gg-contact-hero-kicker {
+    font-size: 0.51rem;
+    letter-spacing: 0.065em;
+  }
+
+  .gg-contact-hero h1 {
+    font-size: clamp(1.85rem, 9vw, 2.25rem);
+  }
+
+  .gg-contact-choice {
+    padding-inline: 0.62rem;
+    font-size: 0.68rem;
+  }
+
+  .gg-contact-signoff {
+    font-size: 0.48rem;
+    letter-spacing: 0.065em;
+  }
+}
+
+/* Short desktop/laptop viewports: keep the hero compact without clipping copy. */
+@media (min-width: 901px) and (max-height: 720px) {
+  .gg-contact-stage {
+    padding-block: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .gg-contact-hero {
+    min-height: clamp(220px, 27vh, 300px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-contact-frame,
+  .gg-contact-stage::before,
+  .gg-contact-hero > img,
+  .gg-contact-hero-kicker,
+  .gg-contact-hero h1,
+  .gg-contact-hero p,
+  .gg-contact-info,
+  .gg-contact-form-column {
+    animation: none !important;
+  }
+
+  .gg-contact-hero > img,
+  .gg-contact-socials a,
+  .gg-contact-control,
+  .gg-contact-choice,
+  .gg-contact-submit,
+  .gg-faq-row {
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .gg-contact-frame:hover .gg-contact-hero > img {
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   FAQ PAGE: field-drawing design
+   Scoped to .gg-faqx, so the contact page is not affected.
+   ============================================================================ */
+.gg-faqx {
+  --faqx-text: var(--gg-cream, #f1efe7);
+  --faqx-soft: rgba(241, 239, 231, 0.82);
+  --faqx-line: rgba(241, 239, 231, 0.34);
+  position: relative;
+  overflow: clip;
+  background: var(--gg-garden-moss, #485c4e);
+  color: var(--faqx-text);
+}
+.gg-faqx *,
+.gg-faqx *::before,
+.gg-faqx *::after {
+  box-sizing: border-box;
+}
+.gg-faqx-column {
+  width: min(100% - 2rem, 680px);
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Heading: large capitals with "Questions" tucked underneath */
+.gg-faqx-header {
+  text-align: center;
+}
+.gg-faqx-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--faqx-soft);
+}
+.gg-faqx h1 {
+  margin: 0.9rem 0 0;
+  color: var(--faqx-text);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+}
+.gg-faqx h1 span {
+  display: block;
+  font-size: clamp(1.9rem, 5.4vw, 3.7rem);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.gg-faqx h1 em {
+  display: block;
+  position: relative;
+  margin-top: -0.12em;
+  padding-left: 1.6em;
+  color: #e6d9b8;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  font-style: italic;
+  font-weight: 400;
+}
+.gg-faqx-header p {
+  max-width: 52ch;
+  margin: 1.1rem auto 0;
+  color: var(--faqx-soft);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Search and topics, kept quiet so the list stays the focus */
+.gg-faqx-search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+  border-bottom: 1px solid var(--faqx-line);
+}
+.gg-faqx-search svg {
+  flex: none;
+  opacity: 0.8;
+}
+.gg-faqx-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--faqx-text);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+}
+.gg-faqx-search input::placeholder {
+  color: rgba(241, 239, 231, 0.68);
+}
+.gg-faqx-search:focus-within {
+  border-bottom-color: var(--faqx-text);
+}
+.gg-faqx-search input:focus {
+  outline: none;
+}
+/* Topic filter: seven arched tiles, like little field gates */
+.gg-faqx-topics {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: min(1020px, calc(100vw - 2rem));
+  margin-top: 1.9rem;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.gg-faqx-topics button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.5rem 0.4rem 0.7rem;
+  border: 1px solid var(--faqx-line);
+  border-radius: 50% 50% 10px 10px / 46px 46px 10px 10px;
+  background: rgba(241, 239, 231, 0.04);
+  color: var(--faqx-text);
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    translate 220ms ease;
+}
+.gg-faqx-topics svg {
+  flex: none;
+}
+.gg-faqx-topic-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.gg-faqx-topic-count {
+  display: grid;
+  min-width: 26px;
+  height: 20px;
+  place-items: center;
+  padding-inline: 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.75;
+}
+.gg-faqx-topics button:hover {
+  border-color: var(--faqx-text);
+  translate: 0 -3px;
+}
+.gg-faqx-topics button[aria-pressed="true"] {
+  border-color: var(--gg-cream, #f1efe7);
+  background: var(--gg-cream, #f1efe7);
+  color: var(--gg-garden, #14362c);
+}
+
+/* Questions */
+.gg-faqx-list {
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--faqx-line);
+}
+.gg-faqx-row {
+  border-bottom: 1px solid var(--faqx-line);
+}
+.gg-faqx-row h2 {
+  margin: 0;
+  font: inherit;
+}
+.gg-faqx-row button {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--faqx-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.14rem, 1.7vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.gg-faqx-row button span {
+  min-width: 0;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.gg-faqx-row button svg {
+  flex: none;
+  transition: transform 260ms ease;
+}
+.gg-faqx-row[data-open="true"] button svg {
+  transform: rotate(45deg);
+}
+.gg-faqx-row button:hover {
+  color: #fff;
+}
+.gg-faqx-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.gg-faqx-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.gg-faqx-row[data-open="true"] .gg-faqx-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.gg-faqx-panel p {
+  margin: 0;
+  text-wrap: pretty;
+  padding: 0 2rem 1.2rem 0.15rem;
+  color: var(--faqx-soft);
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.gg-faqx-empty {
+  margin: 0;
+  padding-block: 2rem;
+  font-family: var(--font-serif);
+  text-align: center;
+}
+.gg-faqx-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+.gg-faqx-actions .gg-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.gg-faqx-more {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--faqx-text);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+.gg-faqx button:focus-visible,
+.gg-faqx a:focus-visible {
+  outline: 2px solid var(--faqx-text);
+  outline-offset: 3px;
+}
+
+/* Line drawing along the bottom */
+.gg-faqx-landscape {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 23vw, 340px);
+  margin-top: 0.5rem;
+  fill: none;
+  stroke: #cfd3b4;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gg-faqx-panel {
+    transition:
+      grid-template-rows 280ms ease,
+      visibility 280ms;
+  }
+  .gg-faqx-header,
+  .gg-faqx-search,
+  .gg-faqx-topics,
+  .gg-faqx-list {
+    animation: gg-contact-rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .gg-faqx-search {
+    animation-delay: 90ms;
+  }
+  .gg-faqx-topics {
+    animation-delay: 160ms;
+  }
+  .gg-faqx-list {
+    animation-delay: 230ms;
+  }
+}
+
+@media (max-width: 520px) {
+  .gg-faqx h1 em {
+    padding-left: 1em;
+  }
+}
+
+@media (max-width: 900px) {
+  .gg-faqx-topics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gg-faqx-topics button:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* Phones: two tiles a row, icon beside the name */
+@media (max-width: 600px) {
+  .gg-faqx-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gg-faqx-topics button {
+    min-height: 58px;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 12px;
+  }
+  .gg-faqx-topic-name {
+    justify-content: flex-start;
+    min-width: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    text-align: left;
+  }
+  .gg-faqx-topic-count {
+    flex: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .gg-faqx-topics svg {
+    display: none;
+  }
+}
+
+/* Phones: shift the drawing so the workshop stays in view */
+@media (max-width: 640px) {
+  .gg-faqx-landscape {
+    width: 150%;
+    margin-left: -48%;
+  }
+}
