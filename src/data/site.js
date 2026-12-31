@@ -52,6 +52,11 @@ export const navigation = [
     hasDropdown: true,
     children: [
       {
+        label: "Overview",
+        summary: "The whole journey, from fibre to finished garment.",
+        to: "/sustainability",
+      },
+      {
         label: "Certifications",
         summary: "8 international standards: GOTS, GRS, SA 8000, SMETA & ISO.",
         to: "/certifications",

@@ -1,179 +1,165 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { fabricsHubCopy, fabricsList } from "@/data/fabrics";
+import { dyesData } from "@/data/sustainability";
+
+const two = (n) => String(n).padStart(2, "0");
+
+/* Garment photos are tall: show their upper part inside the wide band. */
+const PHOTO_FOCUS = { bamboo: "50% 25%", "vegan-silk": "50% 25%" };
 
 /**
- * Fabrics Overview Page matching sustainability/fabrics.docx:
- * - Preserves greatergoodeco.com/fabrics content faithfully
- * - Links to each of the 7 dedicated fabric subpages
+ * Fabrics main page: one full-width photo band for every fibre
+ * (name top-left with short lines, as in the design reference),
+ * a fibre index that follows the scroll, and how we source.
  */
 export function FabricsPage() {
+  const pageRef = useRef(null);
+  const indexRef = useRef(null);
+  const [active, setActive] = useState(fabricsList[0].slug);
+
+  // Keep the index exactly under the site's sticky navigation bar.
+  useEffect(() => {
+    const nav = document.querySelector(".gg-navbar");
+    if (!nav || typeof ResizeObserver === "undefined") return undefined;
+    const update = () => pageRef.current?.style.setProperty("--fbx-nav", `${nav.offsetHeight}px`);
+    const observer = new ResizeObserver(update);
+    observer.observe(nav);
+    update();
+    return () => observer.disconnect();
+  }, []);
+
+  // Mark the fibre that is in the middle of the screen.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.dataset.slug);
+        });
+      },
+      { rootMargin: "-50% 0px -49% 0px" },
+    );
+    pageRef.current?.querySelectorAll("[data-slug]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // On narrow screens the index scrolls sideways: keep the current fibre visible.
+  useEffect(() => {
+    const list = indexRef.current;
+    const link = list?.querySelector('[aria-current="true"]');
+    if (!link) return;
+    list.scrollLeft = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+  }, [active]);
+
+  const sourcing = [
+    {
+      title: fabricsHubCopy.prioritiesTitle,
+      items: fabricsHubCopy.priorities,
+      note: fabricsHubCopy.certificationsNote,
+    },
+    {
+      title: fabricsHubCopy.techniquesTitle,
+      items: fabricsHubCopy.techniques,
+      note: fabricsHubCopy.disclaimer,
+    },
+  ];
+
   return (
-    <div className="gg-paper-texture">
-      <section className="gg-editorial-hero">
-        <div className="gg-container">
-          <span className="gg-eyebrow">{fabricsHubCopy.eyebrow}</span>
-          <h1 className="gg-display-title" style={{ marginTop: "0.55rem" }}>
-            {fabricsHubCopy.title}
-          </h1>
-          <p
-            className="gg-serif-body"
-            style={{
-              maxWidth: "64ch",
-              margin: "1rem auto 0",
-              color: "var(--gg-muted)",
-            }}
-          >
-            {fabricsHubCopy.lead}
-          </p>
+    <div className="gg-fbx" ref={pageRef}>
+      <header className="gg-fbx-intro">
+        <p className="gg-fbx-kicker">{fabricsHubCopy.eyebrow}</p>
+        <h1>{fabricsHubCopy.title}</h1>
+        <p className="gg-fbx-lead">{fabricsHubCopy.lead}</p>
+      </header>
+
+      <div className="gg-fbx-body">
+        <nav className="gg-fbx-index" aria-label={fabricsHubCopy.eyebrow}>
+          <ol ref={indexRef}>
+            {fabricsList.map((fab, i) => (
+              <li key={fab.slug}>
+                <a href={`#fibre-${fab.slug}`} aria-current={active === fab.slug}>
+                  <small aria-hidden="true">{two(i + 1)}</small>
+                  {fab.name}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        {fabricsList.map((fab, i) => {
+          const metric = fab.keyMetrics[0];
+          return (
+            <section
+              key={fab.slug}
+              id={`fibre-${fab.slug}`}
+              data-slug={fab.slug}
+              className="gg-fbx-band"
+              aria-labelledby={`fibre-${fab.slug}-name`}
+            >
+              <img
+                className="gg-fbx-photo"
+                src={fab.heroImage}
+                alt=""
+                style={{ objectPosition: PHOTO_FOCUS[fab.slug] }}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+
+              <div className="gg-fbx-frame">
+                <div className="gg-fbx-copy">
+                 
+                  <h2 id={`fibre-${fab.slug}-name`}>{fab.name}</h2>
+                  <ul>
+                    {(fab.bandLines ?? [fab.tagline]).map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <Link to="/fabrics/$slug" params={{ slug: fab.slug }} className="gg-fbx-btn">
+                    {fabricsHubCopy.bandLink} <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <figure className="gg-fbx-lens">
+                  <img
+                    src={fab.gallery[0] ?? fab.heroImage}
+                    alt={`${fab.name} close-up`}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <span>{metric.label}</span>
+                    <strong>{metric.value}</strong>
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <section className="gg-fbx-source">
+        <div className="gg-fbx-cards">
+          {sourcing.map((card) => (
+            <article key={card.title}>
+              <h2>{card.title}</h2>
+              <ol>
+                {card.items.map((item, i) => (
+                  <li key={item}>
+                    <span aria-hidden="true">{two(i + 1)}</span>
+                    {item}
+                  </li>
+                ))}
+              </ol>
+              <p>{card.note}</p>
+            </article>
+          ))}
         </div>
-      </section>
 
-      <section className="gg-section">
-        <div className="gg-container">
-          <div className="gg-fabric-detail-grid" style={{ marginTop: 0 }}>
-            <div className="gg-fabric-panel">
-              <span className="gg-eyebrow">Our Sourcing Prioritises</span>
-              <h2
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.65rem",
-                  marginTop: "0.5rem",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                Seed-to-Cloth Integrity
-              </h2>
-              <ul style={{ listStyle: "none", padding: 0 }}>
-                {fabricsHubCopy.priorities.map((p) => (
-                  <li
-                    key={p}
-                    style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}
-                  >
-                    <Check size={16} style={{ color: "var(--gg-tomato)" }} />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-              <p
-                style={{
-                  marginTop: "1rem",
-                  fontSize: "0.92rem",
-                  color: "var(--gg-muted)",
-                  lineHeight: 1.6,
-                }}
-              >
-                {fabricsHubCopy.certificationsNote}
-              </p>
-            </div>
-
-            <div className="gg-fabric-panel">
-              <span className="gg-eyebrow">Heritage Craftsmanship</span>
-              <h2
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.65rem",
-                  marginTop: "0.5rem",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                Traditional Techniques
-              </h2>
-              <ul style={{ listStyle: "none", padding: 0 }}>
-                {fabricsHubCopy.techniques.map((t) => (
-                  <li
-                    key={t}
-                    style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}
-                  >
-                    <Check size={16} style={{ color: "var(--gg-tomato)" }} />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-              <p
-                style={{
-                  marginTop: "1rem",
-                  padding: "0.85rem",
-                  background: "var(--gg-cream)",
-                  border: "1px solid var(--gg-border)",
-                  fontSize: "0.84rem",
-                  color: "var(--gg-muted)",
-                }}
-              >
-                {fabricsHubCopy.disclaimer}
-              </p>
-            </div>
-          </div>
-
-          <div style={{ marginTop: "4rem" }}>
-            <span className="gg-eyebrow">7 Core Textile Subpages</span>
-            <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-              Explore Each Fabric &amp; Its Collection
-            </h2>
-
-            <div className="gg-fabrics-grid">
-              {fabricsList.map((fab) => (
-                <Link
-                  key={fab.slug}
-                  to="/fabrics/$slug"
-                  params={{ slug: fab.slug }}
-                  className="gg-fabric-card"
-                >
-                  <div className="gg-fabric-card-img">
-                    <img src={fab.heroImage} alt={fab.name} loading="lazy" />
-                  </div>
-                  <div className="gg-fabric-card-body">
-                    <span
-                      style={{
-                        fontSize: "0.68rem",
-                        fontWeight: 700,
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "var(--gg-tomato)",
-                      }}
-                    >
-                      {fab.subtitle}
-                    </span>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.65rem",
-                        color: "var(--gg-garden)",
-                      }}
-                    >
-                      {fab.name}
-                    </h3>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-serif)",
-                        fontSize: "1.02rem",
-                        lineHeight: 1.55,
-                        color: "var(--gg-muted)",
-                        flex: 1,
-                      }}
-                    >
-                      {fab.tagline}
-                    </p>
-                    <span
-                      style={{
-                        marginTop: "0.65rem",
-                        fontSize: "0.72rem",
-                        fontWeight: 700,
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "var(--gg-garden)",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.35rem",
-                      }}
-                    >
-                      Read Fabric Dossier &amp; Shop <ArrowRight size={13} />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+        <div className="gg-fbx-closing">
+          <p>{dyesData.closing.title}</p>
+          <Link to="/private-label" className="gg-fbx-btn">
+            {dyesData.closing.contactLabel} <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>

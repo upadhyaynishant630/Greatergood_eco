@@ -10,6 +10,7 @@ describe("Greatergood Eco app routing", () => {
     "/shop",
     "/product/belted-pleated-shirtdress",
     "/about",
+    "/sustainability",
     "/our-values",
     "/fabrics",
     "/fabrics/hemp",

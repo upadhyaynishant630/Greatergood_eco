@@ -23,6 +23,7 @@ import { Route as PrivateLabelRouteImport } from './routes/private-label'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StockistsRouteImport } from './routes/stockists'
+import { Route as SustainabilityRouteImport } from './routes/sustainability'
 import { Route as TermsConditionsRouteImport } from './routes/terms-conditions'
 import { Route as CertificationsIndexRouteImport } from './routes/certifications.index'
 import { Route as CertificationsSlugRouteImport } from './routes/certifications.$slug'
@@ -102,6 +103,11 @@ const StockistsRoute = StockistsRouteImport.update({
   path: '/stockists',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SustainabilityRoute = SustainabilityRouteImport.update({
+  id: '/sustainability',
+  path: '/sustainability',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsConditionsRoute = TermsConditionsRouteImport.update({
   id: '/terms-conditions',
   path: '/terms-conditions',
@@ -158,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/stockists': typeof StockistsRoute
+  '/sustainability': typeof SustainabilityRoute
   '/terms-conditions': typeof TermsConditionsRoute
   '/certifications/$slug': typeof CertificationsSlugRoute
   '/fabrics/$slug': typeof FabricsSlugRoute
@@ -182,6 +189,7 @@ export interface FileRoutesByTo {
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/stockists': typeof StockistsRoute
+  '/sustainability': typeof SustainabilityRoute
   '/terms-conditions': typeof TermsConditionsRoute
   '/certifications/$slug': typeof CertificationsSlugRoute
   '/fabrics/$slug': typeof FabricsSlugRoute
@@ -207,6 +215,7 @@ export interface FileRoutesById {
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/stockists': typeof StockistsRoute
+  '/sustainability': typeof SustainabilityRoute
   '/terms-conditions': typeof TermsConditionsRoute
   '/certifications/$slug': typeof CertificationsSlugRoute
   '/fabrics/$slug': typeof FabricsSlugRoute
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shop'
     | '/stockists'
+    | '/sustainability'
     | '/terms-conditions'
     | '/certifications/$slug'
     | '/fabrics/$slug'
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shop'
     | '/stockists'
+    | '/sustainability'
     | '/terms-conditions'
     | '/certifications/$slug'
     | '/fabrics/$slug'
@@ -281,6 +292,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shop'
     | '/stockists'
+    | '/sustainability'
     | '/terms-conditions'
     | '/certifications/$slug'
     | '/fabrics/$slug'
@@ -306,6 +318,7 @@ export interface RootRouteChildren {
   ReturnsRoute: typeof ReturnsRoute
   ShopRoute: typeof ShopRoute
   StockistsRoute: typeof StockistsRoute
+  SustainabilityRoute: typeof SustainabilityRoute
   TermsConditionsRoute: typeof TermsConditionsRoute
   CertificationsSlugRoute: typeof CertificationsSlugRoute
   FabricsSlugRoute: typeof FabricsSlugRoute
@@ -416,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StockistsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sustainability': {
+      id: '/sustainability'
+      path: '/sustainability'
+      fullPath: '/sustainability'
+      preLoaderRoute: typeof SustainabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms-conditions': {
       id: '/terms-conditions'
       path: '/terms-conditions'
@@ -490,6 +510,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReturnsRoute: ReturnsRoute,
   ShopRoute: ShopRoute,
   StockistsRoute: StockistsRoute,
+  SustainabilityRoute: SustainabilityRoute,
   TermsConditionsRoute: TermsConditionsRoute,
   CertificationsSlugRoute: CertificationsSlugRoute,
   FabricsSlugRoute: FabricsSlugRoute,

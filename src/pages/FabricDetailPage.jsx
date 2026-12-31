@@ -1,15 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, Feather, Leaf, Recycle, Sprout } from "lucide-react";
 
-import { fabricsList, getFabricBySlug } from "@/data/fabrics";
+import { fabricPageCopy, fabricsList, getFabricBySlug } from "@/data/fabrics";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/product/ProductCard";
+import { IconStory, PhotoHero, RoundPair, StoryLink, Swatches } from "@/components/story/Story";
+
+const SECTION_ICONS = [Sprout, Feather, Leaf, Recycle];
 
 /**
- * Individual Fabric Subpage matching fabrics.docx:
- * - Separate subpage for Hemp, Recycled Cotton, Eucalyptus, Bamboo,
- *   Himalayan Wool, Hand Spun Cotton, and Vegan Silk
- * - "below each fabric explanation shop product in this fabric"
+ * One page per fabric: landscape hero, round photo pair, icon story,
+ * swatches, numbers, products and the other fabrics.
  */
 export function FabricDetailPage({ slug }) {
   const fabric = getFabricBySlug(slug);
@@ -25,197 +26,107 @@ export function FabricDetailPage({ slug }) {
     );
   }
 
-  const matchingProducts = products.filter((p) => p.fabricKey === fabric.slug);
+  const matching = products.filter((p) => p.fabricKey === fabric.slug);
+  const photos = [fabric.heroImage, ...fabric.gallery];
+  const videos = fabric.videos ?? [];
+  const swatches = photos.map((image, i) => ({ image, video: videos[i], label: fabric.name }));
 
   return (
-    <div className="gg-paper-texture">
-      <div className="gg-container" style={{ paddingBlock: "clamp(2rem, 5vw, 4rem)" }}>
-        <Link
-          to="/fabrics"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.45rem",
-            fontSize: "0.74rem",
-            fontWeight: 700,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "var(--gg-muted)",
-            textDecoration: "none",
-            marginBottom: "1.75rem",
-          }}
-        >
-          <ArrowLeft size={14} /> All 7 Sustainable Fabrics
+    <div className="gg-st">
+      <PhotoHero
+        image={fabric.heroImage}
+        alt={`${fabric.name} fabric`}
+        eyebrow={fabric.subtitle}
+        title={`${fabricPageCopy.heroPrefix} ${fabric.name}`}
+        lead={fabric.tagline}
+      >
+        <Link to="/fabrics" className="gg-st-back">
+          <ArrowLeft size={14} aria-hidden="true" /> {fabricPageCopy.back}
         </Link>
+      </PhotoHero>
 
-        {/* Hero Split */}
-        <div className="gg-founder-grid">
-          <div className="gg-founder-photo" style={{ aspectRatio: "4 / 4" }}>
-            <img src={fabric.heroImage} alt={fabric.name} />
-          </div>
-
-          <div>
-            <span className="gg-eyebrow">{fabric.subtitle}</span>
-            <h1 className="gg-display-title" style={{ marginTop: "0.5rem" }}>
-              {fabric.name} Fabric
-            </h1>
-            <p
-              className="gg-serif-body"
-              style={{ marginTop: "1rem", color: "var(--gg-ink)" }}
-            >
-              {fabric.overview}
-            </p>
-
-            {/* Key Metrics Grid */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                gap: "0.85rem",
-                marginTop: "1.75rem",
-              }}
-            >
-              {fabric.keyMetrics.map((m) => (
-                <div
-                  key={m.label}
-                  style={{
-                    padding: "1rem",
-                    background: "var(--gg-cream-soft)",
-                    border: "1px solid var(--gg-border)",
-                  }}
-                >
-                  <span
-                    style={{
-                      display: "block",
-                      fontSize: "0.68rem",
-                      letterSpacing: "0.14em",
-                      textTransform: "uppercase",
-                      color: "var(--gg-tomato)",
-                      fontWeight: 700,
-                    }}
-                  >
-                    {m.label}
-                  </span>
-                  <strong
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "1.32rem",
-                      color: "var(--gg-garden)",
-                    }}
-                  >
-                    {m.value}
-                  </strong>
-                </div>
-              ))}
-            </div>
-          </div>
+      <section className="gg-st-block gg-st-center">
+        <div className="gg-st-wrap">
+          <h2 className="gg-st-heading">{`${fabric.name} ${fabricPageCopy.introSuffix}`}</h2>
+          <RoundPair images={fabric.gallery.length > 1 ? fabric.gallery : photos} alt={fabric.name} />
+          <p className="gg-st-lead">{fabric.overview}</p>
         </div>
+      </section>
 
-        {/* Detailed Properties & Sustainability Sections */}
-        <div className="gg-fabric-detail-grid" style={{ marginTop: "3.5rem" }}>
-          {fabric.sections.map((sec) => (
-            <div key={sec.title} className="gg-fabric-panel">
-              <h2
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.55rem",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                {sec.title}
-              </h2>
-              <ul>
-                {sec.bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <IconStory
+        image={fabric.gallery[0] ?? fabric.heroImage}
+        title={fabricPageCopy.storyTitle}
+        items={fabric.sections.map((sec, i) => ({
+          icon: SECTION_ICONS[i % SECTION_ICONS.length],
+          title: sec.title,
+          bullets: sec.bullets,
+        }))}
+      />
+
+      <Swatches title={`${fabric.name} ${fabricPageCopy.swatchTitle}`} items={swatches} />
+
+      <section className="gg-st-numbers" aria-label={fabricPageCopy.numbersTitle}>
+        <div className="gg-st-wrap">
+          <h2 className="gg-st-heading">{fabricPageCopy.numbersTitle}</h2>
+          <dl>
+            {fabric.keyMetrics.map((m) => (
+              <div key={m.label}>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+      </section>
 
-        {/* BELOW FABRIC EXPLANATION: Shop Products in This Fabric (fabrics.docx) */}
-        <section
-          style={{
-            marginTop: "4.5rem",
-            paddingTop: "3.5rem",
-            borderTop: "1px solid var(--gg-border-strong)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "1rem",
-              marginBottom: "2rem",
-            }}
-          >
-            <div>
-              <span className="gg-eyebrow">Shop By Material</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.4rem" }}>
-                Shop Products in {fabric.name}
-              </h2>
-            </div>
-
-            <Link
-              to="/shop"
-              search={{ fabric: fabric.slug }}
-              className="gg-btn gg-btn-outline"
-            >
-              Filter in Full Shop <ArrowRight size={14} />
-            </Link>
+      <section className="gg-st-block">
+        <div className="gg-st-wrap">
+          <div className="gg-st-row">
+            <h2 className="gg-st-heading">{`${fabricPageCopy.productsTitle} ${fabric.name}`}</h2>
+            <StoryLink to="/shop" search={{ fabric: fabric.slug }}>
+              {fabricPageCopy.shopLink}
+            </StoryLink>
           </div>
 
-          {matchingProducts.length > 0 ? (
-            <div className="gg-products-grid-4">
-              {matchingProducts.map((p) => (
+          {matching.length > 0 ? (
+            <div className="gg-st-products">
+              {matching.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
             </div>
           ) : (
-            <div
-              style={{
-                padding: "2.5rem",
-                background: "var(--gg-cream-soft)",
-                border: "1px solid var(--gg-border)",
-                textAlign: "center",
-              }}
-            >
-              <p className="gg-serif-body" style={{ color: "var(--gg-muted)" }}>
-                {fabric.name} is available for custom Private Label &amp; White Label
-                collections (500 pcs / style MOQ).
+            <div className="gg-st-empty">
+              <p>
+                {fabric.name} is available for custom Private Label &amp; White Label collections
+                (500 pcs / style MOQ).
               </p>
-              <Link
-                to="/private-label"
-                className="gg-btn gg-btn-primary"
-                style={{ marginTop: "1rem" }}
-              >
-                Request {fabric.name} Swatches
-              </Link>
+              <StoryLink to="/private-label">Request {fabric.name} Swatches</StoryLink>
             </div>
           )}
-        </section>
+        </div>
+      </section>
 
-        {/* Quick switcher across all 7 fabrics */}
-        <section style={{ marginTop: "3.5rem" }}>
-          <span className="gg-eyebrow">Explore Other Fibres</span>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "1rem" }}>
+      <nav className="gg-st-block gg-st-tint" aria-label={fabricPageCopy.othersTitle}>
+        <div className="gg-st-wrap">
+          <h2 className="gg-st-heading">{fabricPageCopy.othersTitle}</h2>
+          <ul className="gg-st-arches">
             {fabricsList.map((f) => (
-              <Link
-                key={f.slug}
-                to="/fabrics/$slug"
-                params={{ slug: f.slug }}
-                className="gg-filter-pill"
-                data-active={f.slug === fabric.slug ? "true" : "false"}
-                style={{ textDecoration: "none" }}
-              >
-                {f.name}
-              </Link>
+              <li key={f.slug}>
+                <Link
+                  to="/fabrics/$slug"
+                  params={{ slug: f.slug }}
+                  aria-current={f.slug === fabric.slug ? "page" : undefined}
+                >
+                  <span className="gg-st-arch">
+                    <img src={f.heroImage} alt="" loading="lazy" />
+                  </span>
+                  <span>{f.name}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </section>
-      </div>
+          </ul>
+        </div>
+      </nav>
     </div>
   );
 }

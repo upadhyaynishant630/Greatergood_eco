@@ -242,6 +242,15 @@ export const ethicalFactoryData = {
   eyebrow: "People & Governance",
   title: "Ethical Manufacturing & SMETA 4-Pillar Audited Factory",
   lead: "Our collections are brought to life in a SMETA 4-Pillar audited manufacturing facility in India, ensuring every stage aligns with global standards for worker welfare, fair living wages, safety, and operational integrity.",
+  // Video swatches of the factory floor, e.g. ["/videos/factory-1.mp4"]
+  videos: [],
+  page: {
+    photoAlt: "greatergood factory floor",
+    introTitle: "Where our collections are made",
+    storyTitle: "The SMETA 4-Pillar Standard",
+    floorTitle: "Inside the factory",
+    cta: "Read Full SMETA 4-Pillar Breakdown",
+  },
   images: [
     "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-1.jpg",
     "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-2.jpg",
@@ -283,4 +292,83 @@ export const ethicalFactoryData = {
       ],
     },
   ],
+};
+
+
+export const sustainabilityStory = {
+  "hero": {
+    "eyebrow": "Sustainability",
+    "title": "From fibre to finished garment",
+    "lead": "Sustainability is not a surface layer. It shapes our pattern cutting, packaging, dye chemistry and more.",
+    "cta": "Start the journey",
+    "image": "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-1.jpg",
+    "imageAlt": "greatergood manufacturing facility in India"
+  },
+  "statements": [
+    "Along the way, you follow a fibre from the field into the workshop, where it changes form.",
+    "Choose with care. Know what you wear, and who made it."
+  ],
+  "indexLabel": "Chapters on this page",
+  "chapters": [
+    {
+      "id": "values",
+      "label": "Our Values",
+      "title": "Wear better, spend better, breathe better, feel better.",
+      "body": "We encourage consumers and supply-chain partners alike to take inspiration from nature and protect the resources Mother Earth has given us.",
+      "to": "/our-values",
+      "cta": "Read our values",
+      "image": "https://greatergoodeco.com/wp-content/uploads/2026/02/Wear-the-Future-Built-to-Last.-Made-Sustainably.jpg",
+      "imageAlt": "Garments made to last"
+    },
+    {
+      "id": "fabrics",
+      "label": "Fabrics",
+      "title": "It starts with a conscious choice of fibre.",
+      "body": "We work with carefully selected natural and plant-based textiles, sourced from trusted ethical partners.",
+      "to": "/fabrics",
+      "cta": "Explore the fabrics",
+      "image": "https://greatergoodeco.com/wp-content/uploads/2026/02/Hemp-twill-fabric_003.jpg",
+      "imageAlt": "Hemp twill fabric"
+    },
+    {
+      "id": "dyes",
+      "label": "Dyes",
+      "title": "Colour that considers the fibre.",
+      "body": "Botanical, low-impact AZO-free and undyed options make up our palette.",
+      "to": "/dyes",
+      "cta": "See the dyes",
+      "image": "https://greatergoodeco.com/wp-content/uploads/2026/02/kala-cotton_009.jpg",
+      "imageAlt": "Hand spun cotton cloth"
+    },
+    {
+      "id": "factory",
+      "label": "Ethical Factory",
+      "title": "Made in a SMETA 4-Pillar audited factory.",
+      "body": "Our collections come to life in India, with attention to worker welfare, fair living wages, safety and integrity.",
+      "to": "/ethical",
+      "cta": "Visit the factory",
+      "image": "https://greatergoodeco.com/wp-content/uploads/2026/08/Factory-Page-2.jpg",
+      "imageAlt": "Inside the factory"
+    },
+    {
+      "id": "impact",
+      "label": "Impact",
+      "title": "Cut with care, packed to disappear.",
+      "body": "Zero-waste pattern cutting, plant-based fibres that shed no synthetic plastics, and compostable packaging.",
+      "to": "/impact",
+      "cta": "See our impact",
+      "image": "https://greatergoodeco.com/wp-content/uploads/2026/02/Zero-waste.jpg",
+      "imageAlt": "Zero-waste fabric cutting"
+    },
+    {
+      "id": "certifications",
+      "label": "Certifications",
+      "title": "Standards you can check.",
+      "body": "Explore the certifications and audit frameworks, what each one covers and why it matters.",
+      "to": "/certifications",
+      "cta": "View certifications",
+      "image": "https://greatergoodeco.com/wp-content/uploads/2026/02/Ethical-fabric.jpeg",
+      "imageAlt": "Hands cutting fabric"
+    }
+  ]
 };

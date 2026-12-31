@@ -99,6 +99,7 @@ export function Navbar() {
                       className="gg-nav-link"
                       aria-expanded={megaOpen}
                       data-active={
+                        pathname.startsWith("/sustainability") ||
                         pathname.startsWith("/certifications") ||
                         pathname.startsWith("/fabrics") ||
                         pathname.startsWith("/dyes") ||

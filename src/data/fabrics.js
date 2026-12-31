@@ -1,15 +1,21 @@
-/**
- * Fabrics Hub + All 7 Individual Fabric Subpages (from fabrics.docx & greatergoodeco.com):
- * 1. Hemp
- * 2. Recycled Cotton
- * 3. Eucalyptus
- * 4. Bamboo
- * 5. Himalayan Wool
- * 6. Hand Spun Cotton (Khadi & Kala Cotton)
- * 7. Vegan Silk
- */
+
+
+export const fabricPageCopy = {
+  heroPrefix: "Benefits of",
+  back: "All 7 Sustainable Fabrics",
+  introSuffix: "from fibre to fabric",
+  storyTitle: "What makes this fibre good",
+  swatchTitle: "swatches",
+  numbersTitle: "In numbers",
+  productsTitle: "Shop Products in",
+  shopLink: "Filter in Full Shop",
+  othersTitle: "Explore Other Fibres",
+};
 
 export const fabricsHubCopy = {
+  prioritiesTitle: "Seed-to-Cloth Integrity",
+  techniquesTitle: "Traditional Techniques",
+  bandLink: "Read Fabric Dossier & Shop",
   eyebrow: "Material Traceability",
   title: "Sustainable Fabrics We Manufacture With",
   lead: "At the heart of every collection is a conscious choice of fabric. We work with carefully selected natural and plant-based textiles sourced from trusted ethical partners who share our commitment to sustainability, craftsmanship, and transparency.",
@@ -35,6 +41,9 @@ export const fabricsHubCopy = {
 export const fabricsList = [
   {
     slug: "hemp",
+    bandLines: ["Natural bast fibre from the Cannabis sativa plant", "3–4× stronger than cotton", "Breathable year-round drape"],
+    // Video swatches: put file paths here, e.g. ["/videos/hemp-1.mp4"]
+    videos: [],
     name: "Hemp",
     subtitle: "Natural Bast Fibre • Cannabis Sativa",
     tagline: "3–4x stronger than cotton, carbon-negative cultivation, and breathable year-round drape.",
@@ -89,6 +98,9 @@ export const fabricsList = [
   },
   {
     slug: "recycled-cotton",
+    bandLines: ["Pre- and post-consumer circular fibre", "Diverts textile waste from landfills", "Saves up to 10,000 litres of water per kilogram"],
+    // Video swatches: put file paths here, e.g. ["/videos/recycled-cotton-1.mp4"]
+    videos: [],
     name: "Recycled Cotton",
     subtitle: "Pre- & Post-Consumer Circular Fibre",
     tagline: "Diverts textile waste from landfills and saves up to 10,000 litres of water per kilogram.",
@@ -133,6 +145,9 @@ export const fabricsList = [
   },
   {
     slug: "eucalyptus",
+    bandLines: ["Closed-loop regenerated cellulose (Lyocell)", "99% closed-loop non-toxic solvent system", "Silky, fluid drape"],
+    // Video swatches: put file paths here, e.g. ["/videos/eucalyptus-1.mp4"]
+    videos: [],
     name: "Eucalyptus",
     subtitle: "Closed-Loop Regenerated Cellulose (Lyocell)",
     tagline: "Silky fluid drape crafted in a 99% closed-loop non-toxic NMMO solvent system.",
@@ -176,6 +191,9 @@ export const fabricsList = [
   },
   {
     slug: "bamboo",
+    bandLines: ["Fast-growing regenerated pulp fibre", "Silk-like softness", "Effortless moisture management"],
+    // Video swatches: put file paths here, e.g. ["/videos/bamboo-1.mp4"]
+    videos: [],
     name: "Bamboo",
     subtitle: "Fast-Growing Regenerated Pulp Fibre",
     tagline: "Silk-like softness and effortless moisture management from naturally regenerating groves.",
@@ -220,6 +238,9 @@ export const fabricsList = [
   },
   {
     slug: "himalayan-wool",
+    bandLines: ["High-altitude heritage protein fibre", "From free-grazing Himalayan sheep", "Heirloom warmth"],
+    // Video swatches: put file paths here, e.g. ["/videos/himalayan-wool-1.mp4"]
+    videos: [],
     name: "Himalayan Wool",
     subtitle: "High-Altitude Heritage Protein Fibre",
     tagline: "Free-grazing Himalayan sheep wool shaped by altitude for heirloom warmth and zero pilling.",
@@ -257,6 +278,9 @@ export const fabricsList = [
   },
   {
     slug: "hand-spun-cotton",
+    bandLines: ["Khadi and rain-fed Kala cotton", "Charkha-spun and handloom-woven", "No electricity used in spinning or weaving"],
+    // Video swatches: put file paths here, e.g. ["/videos/hand-spun-cotton-1.mp4"]
+    videos: [],
     name: "Hand Spun Cotton",
     subtitle: "Khadi & Rain-Fed Indigenous Kala Cotton",
     tagline: "Zero-electricity charkha-spun and handloom-woven heritage cloth from Gujarat & Indian artisans.",
@@ -294,6 +318,9 @@ export const fabricsList = [
   },
   {
     slug: "vegan-silk",
+    bandLines: ["Cupro made from cottonseed linters", "Lustrous, silk-grade drape", "100% cruelty-free"],
+    // Video swatches: put file paths here, e.g. ["/videos/vegan-silk-1.mp4"]
+    videos: [],
     name: "Vegan Silk",
     subtitle: "Closed-Loop Cotton Linter Cupro (Bemberg™)",
     tagline: "Lustrous silk-grade drape crafted from upcycled cottonseed linters — 100% cruelty-free.",
