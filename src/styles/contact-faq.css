@@ -1159,9 +1159,9 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
 .gg-faqx-topics {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.55rem;
-  width: min(1020px, calc(100vw - 2rem));
-  margin-top: 1.9rem;
+  gap: 0.45rem;
+  width: min(860px, calc(100vw - 2rem));
+  margin-top: 1.4rem;
   margin-left: 50%;
   transform: translateX(-50%);
 }
@@ -1170,10 +1170,10 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
-  padding: 1.5rem 0.4rem 0.7rem;
+  gap: 0.3rem;
+  padding: 0.85rem 0.25rem 0.5rem;
   border: 1px solid var(--faqx-line);
-  border-radius: 50% 50% 10px 10px / 46px 46px 10px 10px;
+  border-radius: 50% 50% 8px 8px / 28px 28px 8px 8px;
   background: rgba(241, 239, 231, 0.04);
   color: var(--faqx-text);
   cursor: pointer;
@@ -1185,6 +1185,8 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
 }
 .gg-faqx-topics svg {
   flex: none;
+  width: 17px;
+  height: 17px;
 }
 .gg-faqx-topic-name {
   display: flex;
@@ -1192,24 +1194,24 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
   align-items: center;
   justify-content: center;
   font-family: var(--font-sans);
-  font-size: 0.66rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
+  letter-spacing: 0.05em;
+  line-height: 1.45;
   text-align: center;
   text-transform: uppercase;
   text-wrap: balance;
 }
 .gg-faqx-topic-count {
   display: grid;
-  min-width: 26px;
-  height: 20px;
+  min-width: 22px;
+  height: 17px;
   place-items: center;
   padding-inline: 0.35rem;
   border: 1px solid currentColor;
   border-radius: 999px;
   font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 600;
   line-height: 1;
   opacity: 0.75;
@@ -1387,11 +1389,11 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .gg-faqx-topics button {
-    min-height: 58px;
+    min-height: 46px;
     flex-direction: row;
-    gap: 0.5rem;
-    padding: 0.55rem 0.65rem;
-    border-radius: 12px;
+    gap: 0.45rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: 10px;
   }
   .gg-faqx-topic-name {
     justify-content: flex-start;

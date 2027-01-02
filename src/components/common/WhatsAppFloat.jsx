@@ -60,7 +60,7 @@ export function WhatsAppFloat() {
           position: fixed;
           right: max(24px, env(safe-area-inset-right));
           bottom: max(24px, env(safe-area-inset-bottom));
-          z-index: 90;
+          z-index: 100;
 
           display: flex;
           flex-direction: column;
@@ -353,8 +353,8 @@ export function WhatsAppFloat() {
 
         @media (max-width: 480px) {
           .gg-wa-widget {
-            right: max(15px, env(safe-area-inset-right));
-            bottom: max(15px, env(safe-area-inset-bottom));
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
             gap: 12px;
           }
 

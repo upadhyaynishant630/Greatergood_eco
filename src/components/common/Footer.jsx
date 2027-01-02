@@ -180,7 +180,12 @@ export function Footer() {
                 ))}
               </div>
 
-              <div className="gg-footer-developed ">
+              <a
+                className="gg-footer-developed"
+                href="https://virtuemedia.in"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span>Developed by</span>
                 <img
                   src="/virtuemedia.png"
@@ -190,7 +195,7 @@ export function Footer() {
                   decoding="async"
                 />
                 <strong>Virtue Media</strong>
-              </div>
+              </a>
             </div>
           </div>
         </div>

@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
-  ChevronDown,
   Globe,
   Heart,
   HelpCircle,
   Leaf,
+  Minus,
+  Plus,
   RefreshCw,
   ShieldCheck,
   Truck,
@@ -21,25 +22,45 @@ import { ProductImpactCharts } from "@/components/product/ProductImpactCharts";
 import { ProductCard } from "@/components/product/ProductCard";
 
 /**
- * Product Detail Page matching product page.docx & mockups:
- * - Left thumbnails + main stage with Prev/Next arrows
- * - Color swatches, Sizes S-XXL, Inquiry Sample Bag CTA, Trust icons, Accordions
- * - "Details that make it unique" split showcase
- * - Interactive Pie Charts ("how much better than conventional product & fabrics")
- * - Environmental Benefits
- * - FAQ page link
- * - Redirect to corresponding fabric page
+ * Product detail page, laid out like the reference document:
+ * - large soft image tile with the buying column beside it
+ * - one wide panel with a close-up and the garment details as label / value rows
+ * - thin line-drawing pie charts
+ * - environmental benefits, FAQ link and the fabric page link
+ * - "See also" row of three pieces
  */
 export function ProductPage({ slug }) {
+  // A new key per product resets the photo, colour and size when moving between pieces.
+  return <ProductView key={slug} slug={slug} />;
+}
+
+const SHORTLIST_KEY = "gg_shortlist";
+
+const readShortlist = () => {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(SHORTLIST_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
+
+function ProductView({ slug }) {
   const product = getProductBySlug(slug);
   const { addItem } = useInquiryBag();
 
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedColor, setSelectedColor] = useState(product?.colorName || "");
-  const [selectedSize, setSelectedSize] = useState("M");
+  const [selectedSize, setSelectedSize] = useState(
+    product?.sizes.includes("M") ? "M" : product?.sizes[0] || "",
+  );
   const [wishlisted, setWishlisted] = useState(false);
   const [added, setAdded] = useState(false);
   const [openAccordion, setOpenAccordion] = useState("description");
+
+  useEffect(() => {
+    setWishlisted(readShortlist().includes(slug));
+  }, [slug]);
 
   if (!product) {
     return (
@@ -57,12 +78,14 @@ export function ProductPage({ slug }) {
 
   const images = product.images?.length ? product.images : [];
   const fabricInfo = getFabricBySlug(product.fabricKey);
-  const related = products
-    .filter((p) => p.category === product.category && p.slug !== product.slug)
-    .slice(0, 4);
+  const others = products.filter((p) => p.slug !== product.slug);
+  // Same category first, then fill the row of three with other pieces.
+  const related = [
+    ...others.filter((p) => p.category === product.category),
+    ...others.filter((p) => p.category !== product.category),
+  ].slice(0, 3);
 
-  const prevImage = () =>
-    setImgIdx((i) => (i - 1 + images.length) % images.length);
+  const prevImage = () => setImgIdx((i) => (i - 1 + images.length) % images.length);
   const nextImage = () => setImgIdx((i) => (i + 1) % images.length);
 
   const handleAdd = () => {
@@ -73,6 +96,17 @@ export function ProductPage({ slug }) {
     });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
+  };
+
+  const toggleWishlist = () => {
+    const next = !wishlisted;
+    setWishlisted(next);
+    try {
+      const rest = readShortlist().filter((s) => s !== slug);
+      window.localStorage.setItem(SHORTLIST_KEY, JSON.stringify(next ? [...rest, slug] : rest));
+    } catch {
+      /* storage can be blocked; the button still works for this visit */
+    }
   };
 
   const accordions = [
@@ -106,158 +140,113 @@ export function ProductPage({ slug }) {
     },
   ];
 
+  const specs = [
+    ["SKU Reference", product.sku],
+    ["Fabric Composition", product.fabricComposition],
+    ["Inner Lining", product.lining],
+    ["Fabric Weight", `${product.gsm} GSM`],
+    ["Dye Chemistry", "100% AZO-Free / Botanical Low-Impact Dye"],
+    ["Origin & Audit", "Handcrafted in India • SMETA 4-Pillar & ISO 9001"],
+  ];
+
+  const benefits = [
+    {
+      Icon: Leaf,
+      title: "Zero Microplastic Pollution",
+      text: `Unlike polyester garments that shed up to 700,000 synthetic microfibres per wash, this ${product.fabricComposition} piece leaves zero plastic residue in waterways.`,
+    },
+    {
+      Icon: Globe,
+      title: "Closed-Loop & Rain-Fed Stewardship",
+      text: `Saves ~${product.impact?.waterLitersSaved?.toLocaleString()} litres of freshwater versus conventional irrigated cotton while keeping farmland free of synthetic pesticides.`,
+    },
+    {
+      Icon: ShieldCheck,
+      title: "Soil-Safe & Skin-Pure Chemistry",
+      text: "Dyed without carcinogenic AZO compounds or heavy metals, and shipped in compostable cornstarch, seed-paper, and upcycled scrap-cloth pouches.",
+    },
+  ];
+
   return (
     <div className="gg-paper-texture">
-      <div className="gg-container" style={{ paddingBlock: "clamp(2rem, 4vw, 3.5rem)" }}>
-        {/* Breadcrumb */}
-        <div style={{ marginBottom: "1.5rem" }}>
-          <Link
-            to="/shop"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.45rem",
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "var(--gg-muted)",
-              textDecoration: "none",
-            }}
-          >
-            <ArrowLeft size={14} /> Back to Shop Catalog
-          </Link>
-        </div>
+      <div className="gg-container gg-pd">
+        <Link to="/shop" className="gg-pd-back">
+          <ArrowLeft size={14} /> Back to Shop Catalog
+        </Link>
 
-        {/* Main Split PDP (product page/image1.jpg) */}
-        <div className="gg-pdp-main">
-          {/* Gallery */}
-          <div className="gg-pdp-gallery">
-            <div className="gg-pdp-thumbs">
+        <div className="gg-pd-top">
+          <div className="gg-pd-gallery">
+            <div className="gg-pd-stage">
+              <img src={images[imgIdx]} alt={product.name} />
+              {images.length > 1 && (
+                <div className="gg-pd-arrows">
+                  <button type="button" onClick={prevImage} aria-label="Previous image">
+                    <ArrowLeft size={16} />
+                  </button>
+                  <button type="button" onClick={nextImage} aria-label="Next image">
+                    <ArrowRight size={16} />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="gg-pd-thumbs">
               {images.map((src, idx) => (
                 <button
                   key={src}
                   type="button"
-                  className="gg-pdp-thumb-btn"
-                  data-active={imgIdx === idx ? "true" : "false"}
+                  aria-pressed={imgIdx === idx}
                   onClick={() => setImgIdx(idx)}
                   aria-label={`View angle ${idx + 1}`}
                 >
-                  <img src={src} alt={`${product.name} angle ${idx + 1}`} />
+                  <img src={src} alt="" />
                 </button>
               ))}
             </div>
-
-            <div className="gg-pdp-stage">
-              <img src={images[imgIdx]} alt={product.name} />
-              {images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    className="gg-pdp-arrow gg-pdp-arrow--prev"
-                    onClick={prevImage}
-                    aria-label="Previous image"
-                  >
-                    <ArrowLeft size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="gg-pdp-arrow gg-pdp-arrow--next"
-                    onClick={nextImage}
-                    aria-label="Next image"
-                  >
-                    <ArrowRight size={16} />
-                  </button>
-                </>
-              )}
-            </div>
           </div>
 
-          {/* Purchase / Wholesale Spec Column */}
-          <div>
-            <span className="gg-pdp-sku">
+          <div className="gg-pd-info">
+            <span className="gg-pd-sku">
               SKU: {product.sku} • {product.isNew ? "NEW IN" : "COLLECTION PIECE"}
             </span>
-            <h1 className="gg-pdp-title">{product.name}</h1>
-            <p className="gg-pdp-fabric-sub">{product.fabricComposition}</p>
-
-            <div className="gg-pdp-wholesale-terms">
-              <span className="gg-pdp-moq">{product.moq}</span>
-            </div>
-
-            <p
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "1.08rem",
-                lineHeight: 1.65,
-                color: "var(--gg-ink)",
-                marginTop: "1rem",
-              }}
-            >
+            <h1 className="gg-pd-title">{product.name}</h1>
+            <p className="gg-pd-fabric">{product.fabricComposition}</p>
+            <p className="gg-pd-moq">{product.moq}</p>
+            <p className="gg-pd-lead">
               {product.details[0] ||
                 "Mindfully tailored from biodegradable plant-based cloth inside our SMETA 4-Pillar audited atelier."}
             </p>
 
-            {/* Color Swatches */}
-            <div style={{ marginTop: "1.4rem" }}>
-              <span
-                style={{
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                Colorway:{" "}
-                <strong style={{ color: "var(--gg-tomato)" }}>
-                  {selectedColor || product.colorName}
-                </strong>
+            <div className="gg-pd-option">
+              <span>
+                Colorway: <strong>{selectedColor || product.colorName}</strong>
               </span>
-              <div className="gg-pdp-swatches">
+              <div className="gg-pd-swatches">
                 {product.altColors.map((sw) => (
                   <button
                     key={sw.name}
                     type="button"
-                    className="gg-pdp-swatch-btn"
-                    data-active={
-                      (selectedColor || product.colorName) === sw.name
-                        ? "true"
-                        : "false"
-                    }
+                    aria-pressed={(selectedColor || product.colorName) === sw.name}
                     onClick={() => setSelectedColor(sw.name)}
                     aria-label={`Select color ${sw.name}`}
                     title={sw.name}
                   >
-                    <span
-                      className="gg-pdp-swatch-inner"
-                      style={{ backgroundColor: sw.hex }}
-                    />
+                    <span style={{ backgroundColor: sw.hex }} />
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Size Selector */}
-            <div style={{ marginTop: "1.35rem" }}>
-              <span
-                style={{
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--gg-garden)",
-                }}
-              >
+            <div className="gg-pd-option">
+              <span>
                 Size Range ({product.sizeRange}): <strong>{selectedSize}</strong>
               </span>
-              <div className="gg-pdp-sizes">
+              <div className="gg-pd-sizes">
                 {product.sizes.map((sz) => (
                   <button
                     key={sz}
                     type="button"
-                    className="gg-pdp-size-btn"
-                    data-active={selectedSize === sz ? "true" : "false"}
+                    aria-pressed={selectedSize === sz}
                     onClick={() => setSelectedSize(sz)}
                   >
                     {sz}
@@ -266,276 +255,117 @@ export function ProductPage({ slug }) {
               </div>
             </div>
 
-            {/* Actions */}
-            <div
-              style={{
-                display: "flex",
-                gap: "0.75rem",
-                marginTop: "1.75rem",
-                alignItems: "stretch",
-              }}
-            >
-              <button
-                type="button"
-                onClick={handleAdd}
-                className="gg-btn gg-btn-primary"
-                style={{ flex: 1 }}
-              >
+            <div className="gg-pd-actions">
+              <button type="button" onClick={handleAdd} className="gg-btn gg-btn-primary">
                 {added ? (
                   <>
                     <Check size={16} /> Added to Sample Bag
                   </>
                 ) : (
-                  "Add to Wholesale Sample Bag"
+                  "Add to Sample Bag"
                 )}
               </button>
-
               <button
                 type="button"
-                onClick={() => setWishlisted((w) => !w)}
-                aria-label="Save to shortlist"
+                onClick={toggleWishlist}
+                aria-pressed={wishlisted}
                 className="gg-btn gg-btn-outline"
-                style={{ paddingInline: "1rem" }}
               >
-                <Heart
-                  size={18}
-                  fill={wishlisted ? "var(--gg-tomato)" : "none"}
-                  color={wishlisted ? "var(--gg-tomato)" : "currentColor"}
-                />
+                <Heart size={16} fill={wishlisted ? "currentColor" : "none"} />
+                {wishlisted ? "Shortlisted" : "Add to Shortlist"}
               </button>
             </div>
 
-            {/* Trust Icons Row (product page/image1.jpg) */}
-            <div className="gg-pdp-trust-row">
-              <div className="gg-pdp-trust-item">
-                <Truck size={18} />
-                <span>Worldwide EXW / FOB</span>
-              </div>
-              <div className="gg-pdp-trust-item">
-                <RefreshCw size={18} />
-                <span>Zero-Waste Packing</span>
-              </div>
-              <div className="gg-pdp-trust-item">
-                <ShieldCheck size={18} />
-                <span>SMETA & GOTS Audited</span>
-              </div>
-            </div>
-
-            {/* Accordions */}
-            <div className="gg-accordion">
+            <div className="gg-pd-accordion">
               {accordions.map((acc) => {
                 const isOpen = openAccordion === acc.id;
                 return (
-                  <div key={acc.id} className="gg-accordion-item">
+                  <div key={acc.id}>
                     <button
                       type="button"
-                      className="gg-accordion-trigger"
                       aria-expanded={isOpen}
                       onClick={() => setOpenAccordion(isOpen ? "" : acc.id)}
                     >
                       <span>{acc.title}</span>
-                      <ChevronDown
-                        size={16}
-                        style={{
-                          transform: isOpen ? "rotate(180deg)" : "none",
-                          transition: "transform 200ms ease",
-                        }}
-                      />
+                      {isOpen ? <Minus size={16} /> : <Plus size={16} />}
                     </button>
-                    {isOpen && <div className="gg-accordion-body">{acc.content}</div>}
+                    {isOpen && <p>{acc.content}</p>}
                   </div>
                 );
               })}
             </div>
+
+            <ul className="gg-pd-trust">
+              <li>
+                <Truck size={18} /> Worldwide EXW / FOB
+              </li>
+              <li>
+                <RefreshCw size={18} /> Zero-Waste Packing
+              </li>
+              <li>
+                <ShieldCheck size={18} /> SMETA & GOTS Audited
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* BELOW EVERY PRODUCT 1: Details That Make It Unique (product page/image1.jpg & image2.jpg) */}
-        <section className="gg-pdp-details-split">
-          <div style={{ aspectRatio: "4 / 5", overflow: "hidden", border: "1px solid var(--gg-border)" }}>
-            <img
-              src={images[1] || images[0]}
-              alt={`${product.name} detail view`}
-              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%" }}
-            />
-          </div>
-
+        <section className="gg-pd-detail">
+          <figure>
+            <img src={images[1] || images[0]} alt={`${product.name} detail view`} />
+          </figure>
           <div>
             <span className="gg-eyebrow">Below Every Garment</span>
-            <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-              Details That Make It Unique
-            </h2>
-            <p
-              className="gg-serif-body"
-              style={{ marginTop: "0.75rem", color: "var(--gg-muted)" }}
-            >
-              Every element of {product.name} is engineered for breathable drape,
-              repairability, and soil-safe end-of-life compostability.
+            <h2 className="gg-section-title">Details That Make It Unique</h2>
+            <p className="gg-pd-detail-intro">
+              Every element of {product.name} is engineered for breathable drape, repairability, and
+              soil-safe end-of-life compostability.
             </p>
-
-            <div className="gg-spec-table">
-              <div className="gg-spec-row">
-                <span className="gg-spec-label">SKU Reference</span>
-                <span>{product.sku}</span>
-              </div>
-              <div className="gg-spec-row">
-                <span className="gg-spec-label">Fabric Composition</span>
-                <span>{product.fabricComposition}</span>
-              </div>
-              <div className="gg-spec-row">
-                <span className="gg-spec-label">Inner Lining</span>
-                <span>{product.lining}</span>
-              </div>
-              <div className="gg-spec-row">
-                <span className="gg-spec-label">Fabric Weight</span>
-                <span>{product.gsm} GSM</span>
-              </div>
-              <div className="gg-spec-row">
-                <span className="gg-spec-label">Dye Chemistry</span>
-                <span>100% AZO-Free / Botanical Low-Impact Dye</span>
-              </div>
-              <div className="gg-spec-row">
-                <span className="gg-spec-label">Origin & Audit</span>
-                <span>Handcrafted in India • SMETA 4-Pillar & ISO 9001</span>
-              </div>
-            </div>
+            <dl>
+              {specs.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* BELOW EVERY PRODUCT 2: Interactive Pie Charts (product page.docx) */}
         <ProductImpactCharts product={product} />
 
-        {/* BELOW EVERY PRODUCT 3: Environmental Benefits + FAQ Link (product page.docx) */}
-        <section style={{ marginTop: "3.5rem" }}>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: "1rem",
-            }}
-          >
+        <section className="gg-pd-benefits">
+          <header className="gg-pd-head">
             <div>
               <span className="gg-eyebrow">Verified Positive Impact</span>
-              <h2 className="gg-section-title" style={{ marginTop: "0.4rem" }}>
-                Environmental Benefits of This Piece
-              </h2>
+              <h2 className="gg-section-title">Environmental Benefits of This Piece</h2>
             </div>
-
             <Link to="/faq" className="gg-btn gg-btn-outline">
               <HelpCircle size={15} /> Read Wholesale & Fabric FAQs
             </Link>
-          </div>
-
-          <div className="gg-pdp-benefits-grid">
-            <div className="gg-pdp-benefit-card">
-              <Leaf size={22} style={{ color: "var(--gg-tomato)" }} />
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.35rem",
-                  marginTop: "0.75rem",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                Zero Microplastic Pollution
-              </h3>
-              <p
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "1.02rem",
-                  lineHeight: 1.6,
-                  color: "var(--gg-muted)",
-                  marginTop: "0.45rem",
-                }}
-              >
-                Unlike polyester garments that shed up to 700,000 synthetic microfibres
-                per wash, this {product.fabricComposition} piece leaves zero plastic
-                residue in waterways.
-              </p>
-            </div>
-
-            <div className="gg-pdp-benefit-card">
-              <Globe size={22} style={{ color: "var(--gg-tomato)" }} />
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.35rem",
-                  marginTop: "0.75rem",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                Closed-Loop & Rain-Fed Stewardship
-              </h3>
-              <p
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "1.02rem",
-                  lineHeight: 1.6,
-                  color: "var(--gg-muted)",
-                  marginTop: "0.45rem",
-                }}
-              >
-                Saves ~{product.impact?.waterLitersSaved?.toLocaleString()} litres of
-                freshwater versus conventional irrigated cotton while keeping farmland
-                free of synthetic pesticides.
-              </p>
-            </div>
-
-            <div className="gg-pdp-benefit-card">
-              <ShieldCheck size={22} style={{ color: "var(--gg-tomato)" }} />
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.35rem",
-                  marginTop: "0.75rem",
-                  color: "var(--gg-garden)",
-                }}
-              >
-                Soil-Safe & Skin-Pure Chemistry
-              </h3>
-              <p
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "1.02rem",
-                  lineHeight: 1.6,
-                  color: "var(--gg-muted)",
-                  marginTop: "0.45rem",
-                }}
-              >
-                Dyed without carcinogenic AZO compounds or heavy metals, and shipped in
-                compostable cornstarch, seed-paper, and upcycled scrap-cloth pouches.
-              </p>
-            </div>
-          </div>
+          </header>
+          <ul>
+            {benefits.map(({ Icon, title, text }) => (
+              <li key={title}>
+                <Icon size={24} strokeWidth={1.2} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* BELOW EVERY PRODUCT 4: Redirect to Fabric Page (product page.docx) */}
         {fabricInfo && (
-          <section className="gg-pdp-fabric-redirect surface-tomato">
-            <div style={{ maxWidth: "660px" }}>
+          <section className="gg-pd-fabric-link">
+            <div>
               <span className="gg-eyebrow">Deep Dive Into The Material</span>
-              <h2
-                className="gg-section-title"
-                style={{ marginTop: "0.45rem", color: "var(--gg-cream-soft)" }}
-              >
+              <h2 className="gg-section-title">
                 Crafted in {fabricInfo.name} — {fabricInfo.subtitle}
               </h2>
-              <p
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "1.12rem",
-                  lineHeight: 1.6,
-                  color: "rgba(241, 239, 231, 0.9)",
-                  marginTop: "0.6rem",
-                }}
-              >
-                {fabricInfo.tagline} Explore full fibre micron specs, water savings,
-                compostability timelines, and all other pieces in this fabric.
+              <p>
+                {fabricInfo.tagline} Explore full fibre micron specs, water savings, compostability
+                timelines, and all other pieces in this fabric.
               </p>
             </div>
-
             <Link
               to="/fabrics/$slug"
               params={{ slug: fabricInfo.slug }}
@@ -546,14 +376,10 @@ export function ProductPage({ slug }) {
           </section>
         )}
 
-        {/* Related Pieces */}
         {related.length > 0 && (
-          <section style={{ marginTop: "4.5rem" }}>
-            <span className="gg-eyebrow">Complete The Edit</span>
-            <h2 className="gg-section-title" style={{ marginTop: "0.4rem", marginBottom: "1.75rem" }}>
-              Related Silhouettes
-            </h2>
-            <div className="gg-products-grid-4">
+          <section className="gg-pd-related">
+            <h2 className="gg-section-title">See Also</h2>
+            <div>
               {related.map((item) => (
                 <ProductCard key={item.slug} product={item} />
               ))}

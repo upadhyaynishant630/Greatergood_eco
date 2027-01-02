@@ -1,162 +1,96 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, HardHat, Leaf, Shirt, ShieldCheck } from "lucide-react";
 import { certificationsList, certificationsOverview } from "@/data/certifications";
+import { getFabricBySlug } from "@/data/fabrics";
+import { ethicalFactoryData } from "@/data/sustainability";
+import { IconStory, PhotoHero, RoundPair } from "@/components/story/Story";
 
-/**
- * Main Certifications Page matching sustainability/certifications.docx:
- * - 4 pillars of responsible garment manufacturing
- * - All 8 individual certificate cards linking to /certifications/:slug
- */
-export function CertificationsPage() {
+const PILLAR_ICONS = [ShieldCheck, Leaf, HardHat, Shirt];
+
+const photo = (slug) => getFabricBySlug(slug).heroImage;
+
+/** Round stamp with the standard's code around the edge. */
+function Seal({ id, code }) {
+  // Short codes are repeated more often so the ring reads evenly.
+  const ring = Array(Math.max(2, Math.round(30 / (code.length + 3))))
+    .fill(`${code} •`)
+    .join(" ");
   return (
-    <div className="gg-paper-texture">
-      <section className="gg-editorial-hero">
-        <div className="gg-container">
-          <span className="gg-eyebrow">{certificationsOverview.eyebrow}</span>
-          <h1 className="gg-display-title" style={{ marginTop: "0.55rem" }}>
-            {certificationsOverview.title}
-          </h1>
-          <p
-            className="gg-serif-body"
-            style={{
-              maxWidth: "64ch",
-              margin: "1rem auto 0",
-              color: "var(--gg-muted)",
-            }}
-          >
-            {certificationsOverview.lead}
-          </p>
+    <svg className="gg-civ-seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <defs>
+        <path id={`seal-${id}`} d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" />
+      </defs>
+      <circle cx="60" cy="60" r="57" />
+      <circle cx="60" cy="60" r="33" />
+      <text>
+        <textPath href={`#seal-${id}`} textLength="270">
+          {ring}
+        </textPath>
+      </text>
+      <path d="M47 61l9 9 18-19" />
+    </svg>
+  );
+}
+
+/** Certifications in the story layout: hero, four pillars, then one seal per standard. */
+export function CertificationsPage() {
+  const { images } = ethicalFactoryData;
+
+  return (
+    <div className="gg-st gg-civ">
+      <PhotoHero
+        image={images[0]}
+        alt="greatergood factory floor"
+        eyebrow={certificationsOverview.eyebrow}
+        title={certificationsOverview.title}
+      >
+        <a className="gg-st-btn gg-st-btn-solid" href="#standards">
+          Inspect Every Standard <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      </PhotoHero>
+
+      <section className="gg-st-block gg-st-center">
+        <div className="gg-st-wrap">
+          <p className="gg-st-kicker">Four Pillars Covered</p>
+          <h2 className="gg-st-heading">
+            How Our 8 Standards Protect Quality, People &amp; Planet
+          </h2>
+          <RoundPair images={[images[1], photo("hemp")]} alt="Audited production" />
+          <p className="gg-st-lead">{certificationsOverview.lead}</p>
         </div>
       </section>
 
-      <section className="gg-section">
-        <div className="gg-container">
-          <span className="gg-eyebrow">Four Pillars Covered</span>
-          <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-            How Our 8 Standards Protect Quality, People &amp; Planet
-          </h2>
+      <IconStory
+        image={images[2]}
+        title="The Four Pillars"
+        items={certificationsOverview.pillars.map((pillar, i) => ({
+          icon: PILLAR_ICONS[i % PILLAR_ICONS.length],
+          title: pillar.title,
+          bullets: [pillar.summary, pillar.standards.join("  •  ")],
+        }))}
+      />
 
-          <div className="gg-pillars-grid">
-            {certificationsOverview.pillars.map((pil) => (
-              <div key={pil.title} className="gg-pillar-card">
-                <h3
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "1.45rem",
-                    color: "var(--gg-garden)",
-                  }}
-                >
-                  {pil.title}
-                </h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "1.02rem",
-                    lineHeight: 1.6,
-                    color: "var(--gg-muted)",
-                    flex: 1,
-                  }}
-                >
-                  {pil.summary}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.5rem" }}>
-                  {pil.standards.map((st) => (
-                    <span
-                      key={st}
-                      style={{
-                        fontSize: "0.68rem",
-                        fontWeight: 700,
-                        letterSpacing: "0.1em",
-                        padding: "0.25rem 0.6rem",
-                        background: "var(--gg-tomato-soft)",
-                        color: "var(--gg-tomato)",
-                      }}
-                    >
-                      {st}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+      <section id="standards" className="gg-st-block gg-st-center gg-civ-anchor">
+        <div className="gg-st-wrap">
+          <p className="gg-st-kicker">Dedicated Certificate Subpages</p>
+          <h2 className="gg-st-heading">Inspect Every Standard in Detail</h2>
 
-          <div style={{ marginTop: "4rem" }}>
-            <span className="gg-eyebrow">Dedicated Certificate Subpages</span>
-            <h2 className="gg-section-title" style={{ marginTop: "0.45rem" }}>
-              Inspect Every Standard in Detail
-            </h2>
-
-            <div className="gg-cert-matrix">
-              {certificationsList.map((cert) => (
-                <Link
-                  key={cert.slug}
-                  to="/certifications/$slug"
-                  params={{ slug: cert.slug }}
-                  className="gg-cert-card"
-                >
-                  <div>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: "0.7rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.16em",
-                          textTransform: "uppercase",
-                          color: "var(--gg-tomato)",
-                        }}
-                      >
-                        {cert.pillar}
-                      </span>
-                      <ShieldCheck size={20} style={{ color: "var(--gg-garden)" }} />
-                    </div>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.85rem",
-                        color: "var(--gg-garden)",
-                        marginTop: "0.4rem",
-                      }}
-                    >
-                      {cert.code} — {cert.name}
-                    </h3>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-serif)",
-                        fontSize: "1.08rem",
-                        lineHeight: 1.6,
-                        color: "var(--gg-muted)",
-                        marginTop: "0.65rem",
-                      }}
-                    >
-                      {cert.shortDesc}
-                    </p>
-                  </div>
-
-                  <span
-                    style={{
-                      marginTop: "1.35rem",
-                      fontSize: "0.74rem",
-                      fontWeight: 700,
-                      letterSpacing: "0.14em",
-                      textTransform: "uppercase",
-                      color: "var(--gg-garden)",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                    }}
-                  >
-                    Read Full Standard Guide <ArrowRight size={14} />
+          <ul className="gg-civ-certs">
+            {certificationsList.map((cert) => (
+              <li key={cert.slug}>
+                <Link to="/certifications/$slug" params={{ slug: cert.slug }}>
+                  <Seal id={cert.slug} code={cert.code} />
+                  <span className="gg-st-kicker">{cert.pillar}</span>
+                  <h3>{cert.code}</h3>
+                  <strong>{cert.name}</strong>
+                  <p>{cert.shortDesc}</p>
+                  <span className="gg-civ-more">
+                    Read Full Standard Guide <ArrowRight size={13} aria-hidden="true" />
                   </span>
                 </Link>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

@@ -1,121 +1,92 @@
-import { ArrowRight, Droplets, Leaf, ShieldCheck } from "lucide-react";
+import { Droplets, Leaf, ShieldCheck, Shirt } from "lucide-react";
+import { getFabricBySlug } from "@/data/fabrics";
 import { dyesData } from "@/data/sustainability";
+import { IconStory, PhotoHero, RoundPair } from "@/components/story/Story";
 
-const pillarIcons = [ShieldCheck, Leaf, Droplets];
+const PILLAR_ICONS = [ShieldCheck, Leaf, Droplets];
+const METHOD_ICONS = [Leaf, Droplets, Shirt];
 
+const two = (n) => String(n).padStart(2, "0");
+
+/* Photographs come from the fabric library. */
+const photo = (slug) => getFabricBySlug(slug).heroImage;
+
+/**
+ * Dyes page in the same story layout as the fabric and factory pages,
+ * with a ribbon of the botanical shades under the hero.
+ */
 export function DyesPage() {
+  const { commitments, pillars, palette, swatches, methods, care } = dyesData;
+
   return (
-    <div className="gg-paper-texture gg-dyes-page">
-      <section className="gg-editorial-hero gg-dyes-hero">
-        <div className="gg-container gg-dyes-hero-grid">
-          <div className="gg-dyes-hero-copy">
-            <span className="gg-eyebrow">{dyesData.eyebrow}</span>
-            <h1 className="gg-display-title">{dyesData.title}</h1>
-            <p className="gg-serif-body">{dyesData.lead}</p>
-            <a href="#dyes-commitments-title" className="gg-btn gg-btn-primary">
-              Explore the palette <ArrowRight size={15} />
-            </a>
-            <p className="gg-dyes-hero-note">{dyesData.heroNote}</p>
-          </div>
-
-          <div className="gg-dyes-hero-art" aria-hidden="true">
-            <span className="gg-dyes-art-label">COLOUR STUDY / 01</span>
-            <div className="gg-dyes-art-orbit">
-              {dyesData.swatches.map((swatch) => (
-                <span
-                  key={swatch.name}
-                  className="gg-dyes-art-swatch"
-                  style={{ backgroundColor: swatch.hex }}
-                />
-              ))}
-            </div>
-            <span className="gg-dyes-art-caption">Earth / Plant / Fibre</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="gg-section gg-dyes-commitments" aria-labelledby="dyes-commitments-title">
-        <div className="gg-container">
-          <div className="gg-dyes-section-heading">
-            <span className="gg-eyebrow">{dyesData.commitments.eyebrow}</span>
-            <h2 id="dyes-commitments-title" className="gg-section-title">
-              {dyesData.commitments.title}
-            </h2>
-            <p className="gg-serif-body">{dyesData.commitments.lead}</p>
-          </div>
-
-          <div className="gg-dyes-pillar-grid">
-            {dyesData.pillars.map((pillar, index) => {
-              const Icon = pillarIcons[index] ?? Droplets;
-
-              return (
-                <article key={pillar.title} className="gg-dyes-pillar-card">
-                  <div className="gg-dyes-pillar-topline">
-                    <span className="gg-dyes-pillar-icon">
-                      <Icon size={21} strokeWidth={1.7} />
-                    </span>
-                    <span className="gg-dyes-pillar-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.body}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+    <div className="gg-st gg-dye">
+      <PhotoHero
+        image={photo("hand-spun-cotton")}
+        alt="Hand spun cotton cloth"
+        eyebrow={dyesData.eyebrow}
+        title={dyesData.title}
+        lead={dyesData.heroNote}
+      />
 
      
 
-      <section className="gg-section gg-dyes-methods" aria-labelledby="dyes-methods-title">
-        <div className="gg-container">
-          <div className="gg-dyes-section-heading">
-            <span className="gg-eyebrow">{dyesData.methods.eyebrow}</span>
-            <h2 id="dyes-methods-title" className="gg-section-title">
-              {dyesData.methods.title}
-            </h2>
-            <p className="gg-serif-body">{dyesData.methods.lead}</p>
-          </div>
+      <section className="gg-st-block gg-st-center">
+        <div className="gg-st-wrap">
+          <p className="gg-st-kicker">{commitments.eyebrow}</p>
+          <h2 className="gg-st-heading">{commitments.title}</h2>
+          <RoundPair images={[photo("eucalyptus"), photo("recycled-cotton")]} alt="Dyed fabric" />
+          <p className="gg-st-lead">{`${dyesData.lead} ${commitments.lead}`}</p>
 
-          <div className="gg-dyes-method-grid">
-            {dyesData.methods.items.map((method, index) => (
-              <article key={method.title} className="gg-dyes-method-card">
-                <span className="gg-dyes-method-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{method.title}</h3>
-                <p>{method.body}</p>
-              </article>
-            ))}
-          </div>
-
-          <p className="gg-dyes-variation-note">{dyesData.methods.variationNote}</p>
-        </div>
-      </section>
-
-      <section className="gg-section gg-dyes-care-section" aria-labelledby="dyes-care-title">
-        <div className="gg-container gg-dyes-care-grid">
-          <div className="gg-dyes-care-copy">
-            <span className="gg-eyebrow">{dyesData.care.eyebrow}</span>
-            <h2 id="dyes-care-title" className="gg-section-title">
-              {dyesData.care.title}
-            </h2>
-            <p className="gg-serif-body">{dyesData.care.lead}</p>
-          </div>
-          <ul className="gg-dyes-care-list">
-            {dyesData.care.tips.map((tip, index) => (
-              <li key={tip}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {tip}
-              </li>
-            ))}
+          <ul className="gg-dye-pillars">
+            {pillars.map((pillar, i) => {
+              const Icon = PILLAR_ICONS[i % PILLAR_ICONS.length];
+              return (
+                <li key={pillar.title}>
+                  <span aria-hidden="true">
+                    <Icon size={26} strokeWidth={1.25} />
+                  </span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.body}</p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
 
-    
+      <IconStory
+        image={photo("hemp")}
+        title={methods.title}
+        items={methods.items.map((method, i) => ({
+          icon: METHOD_ICONS[i % METHOD_ICONS.length],
+          title: method.title,
+          bullets: [method.body],
+        }))}
+      />
+      <div className="gg-dye-note">
+        <div className="gg-st-wrap">
+          <p>{methods.lead}</p>
+          <p>{methods.variationNote}</p>
+        </div>
+      </div>
+
+      <section className="gg-st-block gg-st-center" aria-labelledby="dye-care-title">
+        <div className="gg-st-wrap">
+          <p className="gg-st-kicker">{care.eyebrow}</p>
+          <h2 id="dye-care-title" className="gg-st-heading">
+            {care.title}
+          </h2>
+          <p className="gg-st-lead">{care.lead}</p>
+          <ol className="gg-dye-care">
+            {care.tips.map((tip, i) => (
+              <li key={tip}>
+                <span aria-hidden="true">{two(i + 1)}</span>
+                <p>{tip}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
     </div>
   );
 }
