@@ -516,7 +516,7 @@
   overflow: hidden;
   padding: clamp(1.4rem, 3vw, 2.25rem);
   border: 1px solid rgba(241, 239, 231, 0.26);
-  border-radius: 4px 96px 4px 4px;
+  border-radius: 0;
   background:
     radial-gradient(ellipse at 70% 24%, rgba(215, 177, 141, 0.22), transparent 35%),
     linear-gradient(145deg, #244a3b, #14362c 72%);
@@ -1008,7 +1008,7 @@
 .gg-dyes-page .gg-dyes-hero-art {
   min-width: 0;
   gap: 1rem;
-  border-radius: 6px 120px 6px 6px;
+  border-radius: 0;
   box-shadow: var(--shadow-lift), inset 0 0 0 10px rgba(241, 239, 231, 0.04);
 }
 .gg-dyes-page .gg-dyes-art-swatch { transition: transform 420ms var(--ease-editorial); }
@@ -1032,7 +1032,7 @@
 .gg-dyes-page .gg-dyes-pillar-card {
   position: relative;
   overflow: hidden;
-  border-radius: 4px 36px 4px 4px;
+  border-radius: 0;
   transition: transform 260ms var(--ease-editorial), box-shadow 260ms var(--ease-editorial);
 }
 .gg-dyes-page .gg-dyes-pillar-card::before {
@@ -1127,7 +1127,7 @@
 @media (max-width: 520px) {
   .gg-dyes-page .gg-dyes-hero { padding-block: 3rem; }
   .gg-dyes-page .gg-section { padding-block: 3rem; }
-  .gg-dyes-page .gg-dyes-hero-art { border-radius: 6px 72px 6px 6px; }
+  .gg-dyes-page .gg-dyes-hero-art { border-radius: 0; }
   .gg-dyes-page .gg-dyes-hero .gg-btn { width: 100%; justify-content: center; }
   .gg-dyes-page .gg-dyes-method-card { padding: 1.25rem; }
   .gg-dyes-page .gg-dyes-care-list li { padding: 0.9rem 1rem; }
@@ -1229,8 +1229,6 @@
   padding: 0;
   background: transparent;
   box-shadow: none;
-  clip-path: polygon(0.4% 1%, 24% 0.2%, 51% 0.9%, 77% 0, 99.5% 0.8%, 99% 27%, 100% 55%, 99.2% 99%,
-    74% 99.4%, 48% 98.6%, 22% 100%, 0.6% 98.8%, 1% 68%, 0 39%);
 }
 .gg-about-page .gg-scrap-spot--main:hover,
 .gg-about-page .gg-scrap-spot--main:focus-visible {
@@ -1238,10 +1236,6 @@
   transform: none;
   box-shadow: none;
 }
-.gg-about-page .gg-scrap-spot--main:focus-visible {
-  clip-path: none;
-}
-
 /* ---------- Note, sprig, badge, postmarks ---------- */
 .gg-scrap-sprig {
   position: absolute;

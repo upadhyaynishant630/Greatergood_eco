@@ -514,7 +514,7 @@ div:has(+ .gg-article-body) > img {
   height: auto;
   margin: 2rem auto;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .gg-article-body figure {

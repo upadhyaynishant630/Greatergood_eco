@@ -50,7 +50,7 @@
   position: relative;
   height: clamp(420px, calc(100svh - 215px), 760px);
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--gg-cream-deep);
 }
 
@@ -80,7 +80,7 @@
   overflow: hidden;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--gg-cream-soft);
   cursor: pointer;
   opacity: 0.65;
@@ -312,7 +312,7 @@
   align-items: center;
   margin-top: 1rem;
   padding: clamp(1.25rem, 4vw, 3.5rem);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--gg-cream-deep);
 }
 
@@ -322,7 +322,7 @@
   max-width: 430px;
   aspect-ratio: 4 / 5;
   margin-inline: auto;
-  border-radius: 8px;
+  border-radius: 0;
   object-fit: cover;
   object-position: center 18%;
 }
@@ -468,7 +468,7 @@
 .gg-pd-benefits li {
   padding: 1.5rem;
   border: 1px solid var(--gg-border);
-  border-radius: 10px;
+  border-radius: 0;
   color: var(--gg-tomato);
 }
 
@@ -495,7 +495,7 @@
   gap: 1.5rem;
   margin-top: 3rem;
   padding: clamp(1.75rem, 4vw, 3rem);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--gg-tomato);
   color: var(--gg-cream);
 }
@@ -537,7 +537,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--gg-cream-deep);
 }
 

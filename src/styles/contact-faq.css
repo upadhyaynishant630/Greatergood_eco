@@ -93,7 +93,7 @@
   margin-inline: auto;
   overflow: hidden;
   border: 1px solid rgba(241, 239, 231, 0.62);
-  border-radius: 20px;
+  border-radius: 0;
   background: var(--gg-cream-soft);
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.23), 0 6px 22px rgba(0, 0, 0, 0.09);
 }
@@ -477,7 +477,7 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
 
 @media (max-width: 600px) {
   .gg-contact-stage { padding: 1rem 0.65rem 1.5rem; }
-  .gg-contact-frame { border-radius: 14px; }
+  .gg-contact-frame { border-radius: 0; }
   .gg-contact-hero { min-height: 245px; }
   .gg-contact-hero-content { padding: 1.35rem 1.15rem 1.55rem; }
   .gg-contact-hero-kicker { max-width: 100%; font-size: 0.54rem; letter-spacing: 0.12em; }
@@ -613,7 +613,7 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
 .gg-contact-frame {
   width: 100%;
   max-width: 1320px;
-  border-radius: clamp(14px, 1.5vw, 20px);
+  border-radius: 0;
 }
 
 .gg-contact-hero {
@@ -859,7 +859,7 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
   }
 
   .gg-contact-frame {
-    border-radius: 13px;
+    border-radius: 0;
   }
 
   .gg-contact-hero {
@@ -1173,7 +1173,7 @@ textarea.gg-contact-control { min-height: 116px; padding-top: 0.72rem; resize: v
   gap: 0.3rem;
   padding: 0.85rem 0.25rem 0.5rem;
   border: 1px solid var(--faqx-line);
-  border-radius: 50% 50% 8px 8px / 28px 28px 8px 8px;
+  border-radius: 0;
   background: rgba(241, 239, 231, 0.04);
   color: var(--faqx-text);
   cursor: pointer;

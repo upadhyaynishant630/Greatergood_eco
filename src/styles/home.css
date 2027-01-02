@@ -280,7 +280,7 @@
   min-width: 0;
   color: var(--gg-collection-ink);
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 0;
   -webkit-tap-highlight-color: transparent;
   animation: gg-collection-rise 720ms var(--gg-collection-ease) both;
   transition: transform 420ms var(--gg-collection-ease), color 240ms ease;
@@ -306,7 +306,7 @@
   isolation: isolate;
   background: var(--gg-home-cream-deep, #e9e3d8);
   border: 1px solid rgba(55, 60, 48, 0.075);
-  border-radius: 4px;
+  border-radius: 0;
   box-shadow: 0 5px 16px rgba(38, 34, 29, 0.055);
   transition: box-shadow 420ms ease, border-color 420ms ease, transform 420ms var(--gg-collection-ease);
 }
@@ -523,7 +523,7 @@
   text-decoration: none;
   background: rgba(249, 247, 240, 0.48);
   border: 1px solid rgba(73, 53, 45, 0.075);
-  border-radius: 4px;
+  border-radius: 0;
   box-shadow: 0 4px 14px rgba(55, 45, 33, 0.025);
   -webkit-tap-highlight-color: transparent;
   animation: gg-collection-rise 760ms var(--gg-collection-ease) both;
@@ -556,7 +556,7 @@
   isolation: isolate;
   background: #d4cabc;
   border: 1px solid rgba(73, 53, 45, 0.08);
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .gg-home-page .gg-home-fabric-image img {
@@ -701,7 +701,7 @@
   box-sizing: border-box;
   border: 1px solid rgba(73, 53, 45, 0.24);
   background: rgba(250, 248, 241, 0.78);
-  border-radius: 3px;
+  border-radius: 0;
   box-shadow: 0 2px 5px rgba(49, 42, 32, 0.025), 0 16px 42px rgba(49, 42, 32, 0.075), 0 35px 65px rgba(49, 42, 32, 0.035);
   overflow: hidden;
   transition: box-shadow 400ms ease, border-color 400ms ease;
@@ -717,7 +717,7 @@
   aspect-ratio: 4 / 4.45;
   object-fit: cover;
   object-position: center 42%;
-  border-radius: 2px;
+  border-radius: 0;
   transform: scale(1);
   transition: transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 600ms ease;
 }
@@ -754,7 +754,7 @@
   min-height: clamp(340px, 42vw, 560px);
   aspect-ratio: 4 / 4.45;
   border: 1px solid rgba(73, 53, 45, 0.18);
-  border-radius: 3px;
+  border-radius: 0;
   background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.32), transparent 32%), linear-gradient(135deg, #ded5c7 0%, #bbb6a6 48%, #788274 100%);
   overflow: hidden;
 }
@@ -810,7 +810,7 @@
   overflow: hidden;
   isolation: isolate;
   background: var(--gg-home-cream-deep, #e9e5d9);
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .gg-home-page .gg-journal-thumb img {
@@ -1034,7 +1034,7 @@
   flex: 0 0 clamp(220px, 27vw, 330px);
   overflow: hidden;
   border: 1px solid var(--gg-home-line);
-  border-radius: 4px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 12px 32px rgba(43, 41, 36, 0.08);
 }
@@ -1441,7 +1441,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(57, 48, 39, 0.12);
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--gg-home-cream, #ebe5d9);
   color: inherit;
   text-decoration: none;
@@ -1615,7 +1615,7 @@
   padding: 2rem;
   overflow: hidden;
   border: 1px solid rgba(244, 240, 231, 0.16);
-  border-radius: 8px;
+  border-radius: 0;
   background: linear-gradient(145deg, #48413a 0%, #3a342d 50%, #302b25 100%);
   color: #f4f0e7;
   box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42);
@@ -1912,7 +1912,7 @@
 
 .gg-home-page .gg-home-category-tile {
   aspect-ratio: 4 / 5.05;
-  border-radius: 4px;
+  border-radius: 0;
   box-shadow: 0 9px 24px rgba(38, 34, 29, 0.085);
 }
 
